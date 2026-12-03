@@ -1,0 +1,15 @@
+{
+  "data_root": "/scratch/eecs553f26s001_class_root/eecs553f26s001_class/rtiller/dfr_data/dominoes_src",
+  "pair": "mnist-mnist",
+  "corr": 1.0,
+  "variant": "original",
+  "seed": 1,
+  "out_dir": "logs/dominoes/dom_mnist-mnist_p100_ep5_seed1",
+  "epochs": 5,
+  "batch_size": 32,
+  "lr": 0.01,
+  "weight_decay": 0.001,
+  "momentum": 0.9,
+  "ckpt_every": 10,
+  "device": "auto"
+}

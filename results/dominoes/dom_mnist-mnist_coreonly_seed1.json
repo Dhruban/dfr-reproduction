@@ -1,0 +1,50 @@
+{
+  "run": "dom_mnist-mnist_coreonly_seed1",
+  "pair": "mnist-mnist",
+  "corr": 0.95,
+  "variant": "coreonly",
+  "seed": 1,
+  "epochs_trained": 500,
+  "epochs_planned": 500,
+  "train_minutes": 17.3,
+  "group_counts": {
+    "train": [
+      4793,
+      252,
+      236,
+      4493
+    ],
+    "val": [
+      610,
+      610,
+      610,
+      610
+    ],
+    "test": [
+      504,
+      504,
+      504,
+      504
+    ]
+  },
+  "train": {
+    "wga": 1.0,
+    "mean": 1.0,
+    "group_accs": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "original": {
+    "wga": 0.9960317611694336,
+    "mean": 0.9990079402923584,
+    "group_accs": [
+      1.0,
+      1.0,
+      1.0,
+      0.9960317611694336
+    ]
+  }
+}

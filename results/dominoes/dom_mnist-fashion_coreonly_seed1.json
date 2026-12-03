@@ -1,0 +1,50 @@
+{
+  "run": "dom_mnist-fashion_coreonly_seed1",
+  "pair": "mnist-fashion",
+  "corr": 0.95,
+  "variant": "coreonly",
+  "seed": 1,
+  "epochs_trained": 500,
+  "epochs_planned": 500,
+  "train_minutes": 18.2,
+  "group_counts": {
+    "train": [
+      4560,
+      240,
+      240,
+      4560
+    ],
+    "val": [
+      600,
+      600,
+      600,
+      600
+    ],
+    "test": [
+      500,
+      500,
+      500,
+      500
+    ]
+  },
+  "train": {
+    "wga": 1.0,
+    "mean": 1.0,
+    "group_accs": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "original": {
+    "wga": 0.9679999947547913,
+    "mean": 0.9710000157356262,
+    "group_accs": [
+      0.972000002861023,
+      0.972000002861023,
+      0.972000002861023,
+      0.9679999947547913
+    ]
+  }
+}

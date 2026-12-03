@@ -1,0 +1,33 @@
+[Wed Dec  2 10:46:38 EST 2026] job 99979 on gl1014.arc-ts.umich.edu, GPU: Tesla V100-PCIE-16GB
+SEED=1 EPOCHS=5 IDS="0 1 2 3"
+id 0: ok
+id 1: FAILED (see logs/dominoes/*/stdout.txt)
+id 2: ok
+id 3: FAILED (see logs/dominoes/*/stdout.txt)
+memory.used [MiB], memory.total [MiB]
+0 MiB, 16384 MiB
+== dom_mnist-mnist_p100_ep5_seed1
+[2026-12-02 10:46:51] epoch 1/5 lr 9.05e-03 train loss 0.0655 acc 0.9769 | val worst 0.0131 mean 0.5311 groups [0.979, 0.013, 0.133, 1.0] | 3.59 s/epoch
+[2026-12-02 10:47:00] epoch 5/5 lr 0.00e+00 train loss 0.0011 acc 0.9998 | val worst 0.0000 mean 0.5033 groups [1.0, 0.013, 0.0, 1.0] | 2.31 s/epoch
+[2026-12-02 10:47:00] trained dom_mnist-mnist_p100_ep5_seed1: 0.2 min of training (5 epochs)
+== dom_mnist-mnist_p99_ep5_seed1
+[2026-12-02 10:42:02] epoch 1/5 lr 9.05e-03 train loss 0.0975 acc 0.9661 | val worst 0.1443 mean 0.6955 groups [0.99, 0.144, 0.648, 1.0] | 3.76 s/epoch
+[2026-12-02 10:42:10] epoch 5/5 lr 0.00e+00 train loss 0.0030 acc 0.9996 | val worst 0.8836 mean 0.9488 groups [0.997, 0.915, 0.884, 1.0] | 2.07 s/epoch
+[2026-12-02 10:42:10] trained dom_mnist-mnist_p99_ep5_seed1: 0.2 min of training (5 epochs)
+== dom_mnist-mnist_p95_ep5_seed1
+[2026-12-02 10:47:25] epoch 1/5 lr 9.05e-03 train loss 0.1317 acc 0.9500 | val worst 0.8721 mean 0.9488 groups [0.982, 0.872, 0.944, 0.997] | 2.78 s/epoch
+[2026-12-02 10:47:34] epoch 5/5 lr 0.00e+00 train loss 0.0041 acc 0.9991 | val worst 0.9902 mean 0.9947 groups [0.997, 0.993, 0.99, 0.998] | 2.30 s/epoch
+[2026-12-02 10:47:34] trained dom_mnist-mnist_p95_ep5_seed1: 0.2 min of training (5 epochs)
+== dom_mnist-mnist_coreonly_ep5_seed1
+      dataset  correlation  n_seeds  paper_original  original  paper_coreonly  coreonly  paper_decoded  decoded  paper_optimal  optimal
+  mnist-mnist         1.00        1               0       0.0               0       0.0             99     89.5            100      NaN
+  mnist-mnist         0.99        1              99      90.5              99       2.0             99     97.4            100      NaN
+  mnist-mnist         0.95        1              99      98.6             100      92.9             99     99.6            100      NaN
+mnist-fashion         1.00        0               0       NaN               0       NaN             90      NaN             97      NaN
+mnist-fashion         0.99        0              72       NaN              78       NaN             94      NaN             97      NaN
+mnist-fashion         0.95        0              83       NaN              92       NaN             95      NaN             97      NaN
+  mnist-cifar         1.00        0               0       NaN               0       NaN             62      NaN             90      NaN
+  mnist-cifar         0.99        0               0       NaN              62       NaN             81      NaN             90      NaN
+  mnist-cifar         0.95        0              82       NaN              85       NaN             90      NaN             90      NaN
+wrote results/dominoes/short/figure2_ours.pdf/.png
+[Wed Dec  2 10:48:00 EST 2026] job finished (fail=1)

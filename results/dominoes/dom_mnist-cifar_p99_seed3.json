@@ -1,0 +1,78 @@
+{
+  "run": "dom_mnist-cifar_p99_seed3",
+  "pair": "mnist-cifar",
+  "corr": 0.99,
+  "variant": "original",
+  "seed": 3,
+  "epochs_trained": 500,
+  "epochs_planned": 500,
+  "train_minutes": 14.8,
+  "group_counts": {
+    "train": [
+      3960,
+      40,
+      40,
+      3960
+    ],
+    "val": [
+      500,
+      500,
+      500,
+      500
+    ],
+    "test": [
+      500,
+      500,
+      500,
+      500
+    ]
+  },
+  "train": {
+    "wga": 1.0,
+    "mean": 1.0,
+    "group_accs": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "original": {
+    "wga": 0.0,
+    "mean": 0.5019999742507935,
+    "group_accs": [
+      1.0,
+      0.00800000037997961,
+      0.0,
+      1.0
+    ]
+  },
+  "coreonly": {
+    "wga": 0.0,
+    "mean": 0.5,
+    "group_accs": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "decoded": {
+    "wga": 0.866,
+    "mean": 0.8725,
+    "group_accs": [
+      0.88,
+      0.874,
+      0.87,
+      0.866
+    ],
+    "C": 100.0,
+    "tune_wga": {
+      "0.1": 0.696,
+      "10.0": 0.82,
+      "100.0": 0.824,
+      "1000.0": 0.816
+    },
+    "nonzero_coefs": 63
+  }
+}

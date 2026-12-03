@@ -1,0 +1,1 @@
+trained dom_mnist-fashion_p95_seed1: 17.9 min of training (500 epochs)

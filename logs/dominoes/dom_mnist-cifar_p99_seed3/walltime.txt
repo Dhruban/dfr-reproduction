@@ -1,0 +1,1 @@
+trained dom_mnist-cifar_p99_seed3: 14.8 min of training (500 epochs)
