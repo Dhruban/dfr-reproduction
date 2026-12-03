@@ -24,7 +24,22 @@ URL="https://huggingface.co/datasets/pangwei/wilds-celeba/resolve/37429ebc202f69
 ARCHIVE_BYTES=1309066631
 META_SHA256=e5dc58d9f22ee4e76639b51cd52a528e46b118b27fbe1f7a5d6576039a9e559f   # authors' celeba_metadata.csv
 
+# The archive (1.2 GB) plus the extracted images (1.7 GB) need about 3.5 GB free on the scratch
+# filesystem. "No space left on device" during tar means that filesystem (or its quota) is full.
 mkdir -p "$(dirname "$CELEBA_DIR")"
+FREE_GB=$(df -BG --output=avail "$(dirname "$CELEBA_DIR")" | tail -1 | tr -dc '0-9')
+echo "free space on $(df --output=target "$(dirname "$CELEBA_DIR")" | tail -1): ${FREE_GB} GB"
+if [ "${FREE_GB:-0}" -lt 4 ]; then
+  echo "less than 4 GB free; check: df -h \$DATA_ROOT ; scratch-quota ; and clear old files before retrying"; exit 1
+fi
+
+# A complete extraction has all 202,599 JPEGs. An interrupted one (e.g. "No space left on device")
+# leaves a partial folder, which must not be mistaken for a finished one: remove it and extract again.
+count_jpg() { find "$1/img_align_celeba" -maxdepth 1 -name '*.jpg' 2>/dev/null | wc -l; }
+if [ -d "$CELEBA_DIR/img_align_celeba" ] && [ "$(count_jpg "$CELEBA_DIR")" -ne 202599 ]; then
+  echo "[$(date)] partial extraction found ($(count_jpg "$CELEBA_DIR") of 202599 images); removing it"
+  rm -rf "$CELEBA_DIR/img_align_celeba"
+fi
 if [ ! -d "$CELEBA_DIR/img_align_celeba" ] && [ -d data/celeba/img_align_celeba ]; then
   # CelebA came along inside the scp'd repository folder (data/celeba). Datasets belong on scratch,
   # not in the 80 GB home quota, so move it there instead of downloading again.
@@ -38,8 +53,12 @@ if [ ! -d "$CELEBA_DIR/img_align_celeba" ]; then
   test "$(stat -c %s "$CELEBA_DIR/celebA_v1.0.tar.gz")" -eq "$ARCHIVE_BYTES" \
     || { echo "archive size differs from $ARCHIVE_BYTES bytes; delete it and retry"; exit 1; }
   echo "[$(date)] extracting"
+  # the archive is kept if extraction fails, so a retry does not download again
   tar -xzf "$CELEBA_DIR/celebA_v1.0.tar.gz" -C "$CELEBA_DIR"
   rm -f "$CELEBA_DIR/celebA_v1.0.tar.gz"
+fi
+if [ "$(count_jpg "$CELEBA_DIR")" -ne 202599 ]; then
+  echo "extraction incomplete: $(count_jpg "$CELEBA_DIR") of 202599 images; see the tar error above"; exit 1
 fi
 
 cp "$REPO/celeba_metadata.csv" "$CELEBA_DIR/metadata.csv"

@@ -22,7 +22,12 @@ if [ ! -d "$HOME/dfr_env" ]; then
 fi
 source "$HOME/dfr_env/bin/activate"
 
-pip install torch==2.14.0 torchvision==0.29.0 --index-url https://download.pytorch.org/whl/cu126
+# The anaconda module ships an old pip that rejects some current wheels ("inconsistent Name") and then
+# tries to build from source, which fails when only the PyTorch index is visible. So: upgrade pip, and
+# use the PyTorch index as an EXTRA index (PyPI still supplies the ordinary dependencies). The explicit
+# +cu126 pins make sure the CUDA 12.6 builds are chosen, not PyPI's default build.
+python -m pip install --upgrade pip
+pip install torch==2.14.0+cu126 torchvision==0.29.0+cu126 --extra-index-url https://download.pytorch.org/whl/cu126
 pip install scikit-learn==1.7.2 pandas==2.3.3 tensorboard==2.21.0 tqdm==4.70.1 pillow==12.3.0 \
             matplotlib==3.10.9 numpy==2.2.6 scipy==1.15.3
 
