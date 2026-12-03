@@ -59,3 +59,9 @@ C1 to C11 are listed in `dominoes/README.md` and in the docstrings of `data.py`,
 - 500 epochs is about 153k steps per model.
 - If a V100 does about 4 to 6 s/epoch, that is 35 to 50 min per model alone.
 - Four models share one GPU in a single job. The D4 timing job replaces this estimate.
+
+### 2026-12-03: design of extension D9 (training dynamics), no runs
+- Wrote `notes/EXTENSION_D_training_dynamics.md`: does the network learn core features early while its classifier still uses the spurious feature?
+- **No historical checkpoints exist.** `checkpoint.pt` is overwritten every 10 epochs, and only epoch 500 survives, so intermediate epochs need reruns with weight snapshots. Free data that already exists: the validation curves in `log.txt` (epoch 1, then every 10) and the exact epoch-0 initial weights, which can be rebuilt on CPU from the seed.
+- **Measured locally (Mac CPU, seed 1, p = 0.99):** an untrained ResNet-20 already gives Decoded = 85.7% (MNIST-MNIST) and 52.4% (MNIST-CIFAR). The extension must report gains relative to epoch 0.
+- The three-seed results and the one-model-per-job script are not on GitHub yet; they need pushing before implementation.
