@@ -1,0 +1,57 @@
+[Wed Dec  2 18:44:10 EST 2026] start dom_mnist-cifar_p95_seed1 (job 121477)
+[2026-12-02 18:44:16] GPU: Tesla V100-PCIE-16GB; torch 2.14.0+cu126
+[2026-12-02 18:44:22] data mnist-cifar corr=0.95 variant=original seed=1: group counts {'train': [3800, 200, 200, 3800], 'val': [500, 500, 500, 500], 'test': [500, 500, 500, 500]}
+[2026-12-02 18:44:25] epoch 1/500 lr 1.00e-02 train loss 0.2574 acc 0.9193 | val worst 0.0040 mean 0.4995 groups [0.988, 0.004, 0.014, 0.992] | 3.21 s/epoch
+[2026-12-02 18:44:41] epoch 10/500 lr 9.99e-03 train loss 0.0627 acc 0.9786 | val worst 0.1900 mean 0.6910 groups [0.922, 0.19, 0.656, 0.996] | 1.72 s/epoch
+[2026-12-02 18:44:58] epoch 20/500 lr 9.96e-03 train loss 0.0278 acc 0.9895 | val worst 0.1260 mean 0.6315 groups [0.994, 0.422, 0.126, 0.984] | 1.71 s/epoch
+[2026-12-02 18:45:15] epoch 30/500 lr 9.91e-03 train loss 0.0036 acc 0.9991 | val worst 0.2300 mean 0.6640 groups [0.998, 0.438, 0.23, 0.99] | 1.71 s/epoch
+[2026-12-02 18:45:32] epoch 40/500 lr 9.84e-03 train loss 0.0151 acc 0.9956 | val worst 0.2040 mean 0.7270 groups [0.996, 0.816, 0.204, 0.892] | 1.71 s/epoch
+[2026-12-02 18:45:50] epoch 50/500 lr 9.76e-03 train loss 0.0030 acc 0.9996 | val worst 0.2360 mean 0.6975 groups [1.0, 0.566, 0.236, 0.988] | 1.72 s/epoch
+[2026-12-02 18:46:07] epoch 60/500 lr 9.65e-03 train loss 0.0010 acc 1.0000 | val worst 0.2700 mean 0.6625 groups [0.992, 0.27, 0.39, 0.998] | 1.72 s/epoch
+[2026-12-02 18:46:24] epoch 70/500 lr 9.52e-03 train loss 0.0011 acc 1.0000 | val worst 0.3460 mean 0.6710 groups [0.994, 0.346, 0.346, 0.998] | 1.72 s/epoch
+[2026-12-02 18:46:42] epoch 80/500 lr 9.38e-03 train loss 0.0009 acc 1.0000 | val worst 0.2640 mean 0.6790 groups [0.998, 0.46, 0.264, 0.994] | 1.72 s/epoch
+[2026-12-02 18:46:59] epoch 90/500 lr 9.22e-03 train loss 0.0360 acc 0.9879 | val worst 0.1840 mean 0.6820 groups [1.0, 0.554, 0.184, 0.99] | 1.71 s/epoch
+[2026-12-02 18:47:16] epoch 100/500 lr 9.05e-03 train loss 0.0109 acc 0.9971 | val worst 0.1360 mean 0.7355 groups [0.924, 0.136, 0.882, 1.0] | 1.71 s/epoch
+[2026-12-02 18:47:33] epoch 110/500 lr 8.85e-03 train loss 0.0013 acc 0.9999 | val worst 0.3960 mean 0.7270 groups [0.994, 0.396, 0.518, 1.0] | 1.71 s/epoch
+[2026-12-02 18:47:50] epoch 120/500 lr 8.64e-03 train loss 0.0009 acc 1.0000 | val worst 0.4020 mean 0.7570 groups [0.996, 0.64, 0.402, 0.99] | 1.71 s/epoch
+[2026-12-02 18:48:07] epoch 130/500 lr 8.42e-03 train loss 0.0010 acc 1.0000 | val worst 0.5040 mean 0.7585 groups [0.994, 0.54, 0.504, 0.996] | 1.72 s/epoch
+[2026-12-02 18:48:25] epoch 140/500 lr 8.19e-03 train loss 0.0220 acc 0.9931 | val worst 0.1420 mean 0.7195 groups [0.934, 0.142, 0.804, 0.998] | 1.71 s/epoch
+[2026-12-02 18:48:42] epoch 150/500 lr 7.94e-03 train loss 0.0071 acc 0.9984 | val worst 0.3860 mean 0.7160 groups [0.996, 0.486, 0.386, 0.996] | 1.71 s/epoch
+[2026-12-02 18:48:59] epoch 160/500 lr 7.68e-03 train loss 0.0009 acc 1.0000 | val worst 0.5400 mean 0.7885 groups [0.994, 0.624, 0.54, 0.996] | 1.71 s/epoch
+[2026-12-02 18:49:16] epoch 170/500 lr 7.41e-03 train loss 0.0009 acc 1.0000 | val worst 0.4060 mean 0.7465 groups [0.996, 0.588, 0.406, 0.996] | 1.70 s/epoch
+[2026-12-02 18:49:33] epoch 180/500 lr 7.13e-03 train loss 0.0190 acc 0.9940 | val worst 0.2660 mean 0.6850 groups [1.0, 0.48, 0.266, 0.994] | 1.71 s/epoch
+[2026-12-02 18:49:50] epoch 190/500 lr 6.84e-03 train loss 0.0021 acc 0.9999 | val worst 0.4560 mean 0.7375 groups [0.99, 0.456, 0.506, 0.998] | 1.71 s/epoch
+[2026-12-02 18:50:07] epoch 200/500 lr 6.55e-03 train loss 0.0008 acc 1.0000 | val worst 0.4380 mean 0.7400 groups [0.99, 0.438, 0.536, 0.996] | 1.71 s/epoch
+[2026-12-02 18:50:25] epoch 210/500 lr 6.24e-03 train loss 0.0010 acc 1.0000 | val worst 0.4880 mean 0.7620 groups [0.99, 0.488, 0.574, 0.996] | 1.71 s/epoch
+[2026-12-02 18:50:42] epoch 220/500 lr 5.94e-03 train loss 0.0009 acc 1.0000 | val worst 0.4960 mean 0.7555 groups [0.994, 0.536, 0.496, 0.996] | 1.71 s/epoch
+[2026-12-02 18:50:59] epoch 230/500 lr 5.63e-03 train loss 0.0009 acc 1.0000 | val worst 0.4880 mean 0.8000 groups [0.984, 0.488, 0.732, 0.996] | 1.71 s/epoch
+[2026-12-02 18:51:16] epoch 240/500 lr 5.31e-03 train loss 0.0134 acc 0.9971 | val worst 0.4240 mean 0.7250 groups [0.988, 0.424, 0.49, 0.998] | 1.71 s/epoch
+[2026-12-02 18:51:33] epoch 250/500 lr 5.00e-03 train loss 0.0017 acc 1.0000 | val worst 0.4540 mean 0.7450 groups [1.0, 0.53, 0.454, 0.996] | 1.71 s/epoch
+[2026-12-02 18:51:50] epoch 260/500 lr 4.69e-03 train loss 0.0006 acc 1.0000 | val worst 0.4660 mean 0.7325 groups [0.996, 0.47, 0.466, 0.998] | 1.71 s/epoch
+[2026-12-02 18:52:08] epoch 270/500 lr 4.37e-03 train loss 0.0008 acc 1.0000 | val worst 0.4860 mean 0.7565 groups [0.998, 0.486, 0.544, 0.998] | 1.70 s/epoch
+[2026-12-02 18:52:25] epoch 280/500 lr 4.06e-03 train loss 0.0008 acc 1.0000 | val worst 0.4740 mean 0.7515 groups [0.998, 0.536, 0.474, 0.998] | 1.71 s/epoch
+[2026-12-02 18:52:42] epoch 290/500 lr 3.76e-03 train loss 0.0008 acc 1.0000 | val worst 0.5000 mean 0.7640 groups [0.998, 0.562, 0.5, 0.996] | 1.71 s/epoch
+[2026-12-02 18:52:59] epoch 300/500 lr 3.45e-03 train loss 0.0145 acc 0.9966 | val worst 0.0000 mean 0.6520 groups [0.88, 0.0, 0.728, 1.0] | 1.72 s/epoch
+[2026-12-02 18:53:16] epoch 310/500 lr 3.16e-03 train loss 0.0009 acc 1.0000 | val worst 0.4820 mean 0.7445 groups [0.996, 0.482, 0.502, 0.998] | 1.71 s/epoch
+[2026-12-02 18:53:34] epoch 320/500 lr 2.87e-03 train loss 0.0008 acc 1.0000 | val worst 0.5480 mean 0.7760 groups [0.994, 0.566, 0.548, 0.996] | 1.71 s/epoch
+[2026-12-02 18:53:51] epoch 330/500 lr 2.59e-03 train loss 0.0009 acc 1.0000 | val worst 0.5380 mean 0.7755 groups [0.994, 0.538, 0.574, 0.996] | 1.70 s/epoch
+[2026-12-02 18:54:08] epoch 340/500 lr 2.32e-03 train loss 0.0007 acc 1.0000 | val worst 0.5320 mean 0.7780 groups [0.996, 0.588, 0.532, 0.996] | 1.71 s/epoch
+[2026-12-02 18:54:25] epoch 350/500 lr 2.06e-03 train loss 0.0009 acc 1.0000 | val worst 0.4980 mean 0.7725 groups [0.992, 0.498, 0.602, 0.998] | 1.70 s/epoch
+[2026-12-02 18:54:42] epoch 360/500 lr 1.81e-03 train loss 0.0008 acc 1.0000 | val worst 0.5300 mean 0.7635 groups [0.992, 0.53, 0.536, 0.996] | 1.70 s/epoch
+[2026-12-02 18:54:59] epoch 370/500 lr 1.58e-03 train loss 0.0008 acc 1.0000 | val worst 0.5220 mean 0.7695 groups [0.994, 0.566, 0.522, 0.996] | 1.71 s/epoch
+[2026-12-02 18:55:16] epoch 380/500 lr 1.36e-03 train loss 0.0009 acc 1.0000 | val worst 0.4900 mean 0.7710 groups [0.992, 0.49, 0.604, 0.998] | 1.71 s/epoch
+[2026-12-02 18:55:33] epoch 390/500 lr 1.15e-03 train loss 0.0009 acc 1.0000 | val worst 0.4700 mean 0.7780 groups [0.986, 0.47, 0.658, 0.998] | 1.71 s/epoch
+[2026-12-02 18:55:51] epoch 400/500 lr 9.55e-04 train loss 0.0010 acc 1.0000 | val worst 0.5340 mean 0.7705 groups [0.994, 0.534, 0.556, 0.998] | 1.71 s/epoch
+[2026-12-02 18:56:08] epoch 410/500 lr 7.78e-04 train loss 0.0009 acc 1.0000 | val worst 0.5900 mean 0.7935 groups [0.992, 0.59, 0.594, 0.998] | 1.71 s/epoch
+[2026-12-02 18:56:25] epoch 420/500 lr 6.18e-04 train loss 0.0007 acc 1.0000 | val worst 0.5600 mean 0.7825 groups [0.994, 0.56, 0.578, 0.998] | 1.71 s/epoch
+[2026-12-02 18:56:42] epoch 430/500 lr 4.76e-04 train loss 0.0008 acc 1.0000 | val worst 0.5800 mean 0.7905 groups [0.992, 0.592, 0.58, 0.998] | 1.71 s/epoch
+[2026-12-02 18:56:59] epoch 440/500 lr 3.51e-04 train loss 0.0007 acc 1.0000 | val worst 0.5560 mean 0.7885 groups [0.992, 0.556, 0.608, 0.998] | 1.71 s/epoch
+[2026-12-02 18:57:16] epoch 450/500 lr 2.45e-04 train loss 0.0008 acc 1.0000 | val worst 0.5560 mean 0.7760 groups [0.994, 0.556, 0.556, 0.998] | 1.71 s/epoch
+[2026-12-02 18:57:34] epoch 460/500 lr 1.57e-04 train loss 0.0009 acc 1.0000 | val worst 0.5200 mean 0.7655 groups [0.992, 0.552, 0.52, 0.998] | 1.72 s/epoch
+[2026-12-02 18:57:51] epoch 470/500 lr 8.86e-05 train loss 0.0007 acc 1.0000 | val worst 0.5360 mean 0.7775 groups [0.992, 0.536, 0.584, 0.998] | 1.72 s/epoch
+[2026-12-02 18:58:08] epoch 480/500 lr 3.94e-05 train loss 0.0008 acc 1.0000 | val worst 0.4960 mean 0.7735 groups [0.996, 0.604, 0.496, 0.998] | 1.72 s/epoch
+[2026-12-02 18:58:25] epoch 490/500 lr 9.87e-06 train loss 0.0007 acc 1.0000 | val worst 0.5560 mean 0.7780 groups [0.992, 0.566, 0.556, 0.998] | 1.71 s/epoch
+[2026-12-02 18:58:43] epoch 500/500 lr 0.00e+00 train loss 0.0008 acc 1.0000 | val worst 0.5360 mean 0.7790 groups [0.992, 0.536, 0.59, 0.998] | 1.72 s/epoch
+[2026-12-02 18:58:43] trained dom_mnist-cifar_p95_seed1: 14.4 min of training (500 epochs)
+dom_mnist-cifar_p95_seed1: worst-group test acc (%) {'original': 59.2, 'coreonly': 69.0, 'decoded': 91.2}; wrote results/dominoes/dom_mnist-cifar_p95_seed1.json
+[Wed Dec  2 18:59:00 EST 2026] done dom_mnist-cifar_p95_seed1

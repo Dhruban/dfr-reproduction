@@ -1,0 +1,21 @@
+[Thu Dec  3 05:12:51 EST 2026] job 152503 on gl1000.arc-ts.umich.edu, GPU: Tesla V100-PCIE-16GB
+SEED=3 EPOCHS=500 IDS="11"
+id 11: ok
+memory.used [MiB], memory.total [MiB]
+0 MiB, 16384 MiB
+== dom_mnist-cifar_coreonly_seed3
+[2026-12-03 05:27:35] epoch 490/500 lr 9.87e-06 train loss 0.0009 acc 1.0000 | val worst 0.9360 mean 0.9480 groups [0.942, 0.952, 0.936, 0.962] | 1.89 s/epoch
+[2026-12-03 05:27:54] epoch 500/500 lr 0.00e+00 train loss 0.0009 acc 1.0000 | val worst 0.9360 mean 0.9455 groups [0.938, 0.946, 0.936, 0.962] | 1.90 s/epoch
+[2026-12-03 05:27:54] trained dom_mnist-cifar_coreonly_seed3: 15.0 min of training (500 epochs)
+      dataset  correlation  n_seeds  paper_original  original  paper_coreonly  coreonly  paper_decoded  decoded  paper_optimal  optimal
+  mnist-mnist         1.00        3               0       0.0               0       0.0             99     99.6            100     99.7
+  mnist-mnist         0.99        3              99      99.1              99      99.3             99     99.3            100     99.7
+  mnist-mnist         0.95        3              99      99.5             100      99.7             99     99.5            100     99.7
+mnist-fashion         1.00        3               0       0.0               0       0.0             90     92.9             97     95.9
+mnist-fashion         0.99        3              72      57.1              78      56.9             94     93.1             97     95.9
+mnist-fashion         0.95        3              83      84.7              92      93.4             95     94.9             97     95.9
+  mnist-cifar         1.00        3               0       0.0               0       0.0             62     58.9             90     93.2
+  mnist-cifar         0.99        3               0       0.1              62       0.2             81     86.8             90     93.2
+  mnist-cifar         0.95        3              82      55.5              85      62.7             90     91.1             90     93.2
+wrote results/dominoes/figure2_ours.pdf/.png
+[Thu Dec  3 05:28:06 EST 2026] job finished (fail=0)

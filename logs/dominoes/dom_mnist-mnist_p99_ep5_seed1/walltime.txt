@@ -1,0 +1,1 @@
+trained dom_mnist-mnist_p99_ep5_seed1: 0.2 min of training (5 epochs)

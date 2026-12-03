@@ -1,0 +1,1 @@
+trained dom_mnist-cifar_p95_seed2: 15.0 min of training (500 epochs)

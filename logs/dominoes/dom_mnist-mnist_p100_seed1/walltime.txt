@@ -1,0 +1,1 @@
+trained dom_mnist-mnist_p100_seed1: 17.3 min of training (500 epochs)

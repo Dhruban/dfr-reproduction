@@ -1,0 +1,1 @@
+python dominoes/train.py --data_root /scratch/eecs553f26s001_class_root/eecs553f26s001_class/rtiller/dfr_data/dominoes_src --pair mnist-fashion --corr 0.95 --variant original --seed 1 --epochs 500 --out_dir logs/dominoes/dom_mnist-fashion_p95_seed1

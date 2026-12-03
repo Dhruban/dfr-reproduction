@@ -1,0 +1,1 @@
+trained dom_mnist-cifar_p100_seed2: 14.5 min of training (500 epochs)
