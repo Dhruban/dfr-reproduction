@@ -84,6 +84,31 @@ def decode(fv, yv, gv, ft, yt, gt, seed):
                 tune_wga={str(k): v for k, v in tune.items()}, nonzero_coefs=int((clf.coef_ != 0).sum()))
 
 
+def evaluate_model(model, data, variant, seed, device):
+    """The Figure 2 metrics of one model on one Dominoes dataset (shared with eval_dynamics.py).
+
+    Returns ({"train", "original"[, "coreonly", "decoded"]: dict(wga, mean, group_accs, ...)},
+    (val_features, test_features) or None).  For a coreonly model "original" is already the
+    Core-Only test set, i.e. the Optimal bar.
+    """
+    te, va, tr = data["test"], data["val"], data["train"]
+
+    def score(x, split):
+        pred = predict(model, x, device).argmax(1)
+        accs, wga, mean = group_acc(pred, split["y"], split["g"])
+        return dict(wga=wga, mean=mean, group_accs=accs)
+
+    res = {}
+    res["train"] = score(tr["x"], tr)
+    res["original"] = score(te["x"], te)  # for a coreonly run this is already Core-Only data = Optimal
+    if variant != "original":
+        return res, None
+    res["coreonly"] = score(core_only(te["x"]), te)
+    fv, ft = extract(model, va["x"], device), extract(model, te["x"], device)
+    res["decoded"] = decode(fv, va["y"].numpy(), va["g"].numpy(), ft, te["y"].numpy(), te["g"].numpy(), seed)
+    return res, (fv, ft)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--run_dir", required=True)
@@ -107,18 +132,10 @@ def main():
                epochs_trained=ck["epoch"], epochs_planned=targs["epochs"], train_minutes=round(ck.get("elapsed", 0) / 60, 1),
                group_counts={k: torch.bincount(v["g"], minlength=4).tolist() for k, v in data.items()})
 
-    def score(x, split):
-        pred = predict(model, x, device).argmax(1)
-        accs, wga, mean = group_acc(pred, split["y"], split["g"])
-        return dict(wga=wga, mean=mean, group_accs=accs)
-
-    tr = data["train"]
-    res["train"] = score(tr["x"], tr)
-    res["original"] = score(te["x"], te)  # for a coreonly run this is already Core-Only data = Optimal
-    if targs["variant"] == "original":
-        res["coreonly"] = score(core_only(te["x"]), te)
-        fv, ft = extract(model, va["x"], device), extract(model, te["x"], device)
-        res["decoded"] = decode(fv, va["y"].numpy(), va["g"].numpy(), ft, te["y"].numpy(), te["g"].numpy(), targs["seed"])
+    metrics, feats = evaluate_model(model, data, targs["variant"], targs["seed"], device)
+    res.update(metrics)
+    if feats is not None:
+        fv, ft = feats
         np.savez_compressed(os.path.join(args.run_dir, "features.npz"), val_x=fv, val_y=va["y"].numpy(),
                             val_g=va["g"].numpy(), test_x=ft, test_y=te["y"].numpy(), test_g=te["g"].numpy())
 

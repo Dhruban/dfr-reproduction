@@ -16,6 +16,17 @@ limit loses at most --ckpt_every epochs.
 
 Writes to --out_dir: args.json, command.sh, log.txt (appended), checkpoint.pt (resume),
 final_checkpoint.pt, walltime.txt.
+
+Training-dynamics extension (D9; off by default, so the Figure 2 reproduction is unchanged):
+--snapshot_epochs writes weights-only snapshots of the model DURING the normal 500-epoch run
+(same cosine schedule, T_max = --epochs) to --snapshot_dir (default <out_dir>/snapshots).
+Spec: comma list of epochs, integer ranges a-b[:step], fractions such as 0.25 (= a quarter of
+the way through epoch 1, after round(0.25 * steps_per_epoch) optimiser steps), or `dense`
+(see DENSE_SNAPSHOTS).  Epoch t means "after t epochs": t = 0 is the initialisation, an integer
+t is taken after the scheduler step that ends epoch t, so t = --epochs equals
+final_checkpoint.pt.  Saving a snapshot copies the state_dict to the CPU and writes it; it draws
+no random numbers and changes no model, optimiser or scheduler state (dominoes/test_dynamics.py
+checks that the weights after training are bit-identical with and without snapshots).
 """
 import argparse
 import json
@@ -31,6 +42,52 @@ import torch.nn.functional as F
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data import PAIRS, build  # noqa: E402
 from resnet20 import ResNet20  # noqa: E402
+
+
+# dense early sampling: 4 points inside epoch 1, every epoch to 10, then progressively sparser
+DENSE_SNAPSHOTS = "0,0.125,0.25,0.5,0.75,1-10,12-20:2,25-50:5,60-500:10"
+
+
+def parse_snapshots(spec, epochs):
+    """'0,0.25,1-10,20-500:10' or 'dense' -> sorted list of float epochs in [0, epochs]."""
+    if not spec:
+        return []
+    spec = spec.replace("dense", DENSE_SNAPSHOTS)
+    out = set()
+    for tok in (t.strip() for t in spec.split(",")):
+        if not tok:
+            continue
+        if "-" in tok:
+            rng, _, step = tok.partition(":")
+            a, b = (int(v) for v in rng.split("-"))
+            out.update(float(e) for e in range(a, b + 1, int(step or 1)))
+        else:
+            out.add(float(tok))
+    bad = [t for t in out if t < 0 or t > epochs]
+    if bad:
+        raise ValueError(f"snapshot epochs outside [0, {epochs}]: {sorted(bad)}")
+    return sorted(out)
+
+
+def snapshot_name(t):
+    return f"ep{t:08.3f}.pt"  # ep0000.125.pt, ep0500.000.pt
+
+
+def snapshot_plan(times, steps_per_epoch):
+    """-> {(epoch_index, steps_done_in_epoch): t}; epoch_index is 0-based, steps_done in 1..steps."""
+    plan = {}
+    for t in times:
+        if t == 0:
+            continue
+        k = math.floor(t)
+        if t == k:
+            plan[(k - 1, steps_per_epoch)] = t
+        else:
+            step = round((t - k) * steps_per_epoch)
+            if not 1 <= step < steps_per_epoch:
+                raise ValueError(f"fractional snapshot {t} falls on step {step} of {steps_per_epoch}")
+            plan[(k, step)] = t
+    return plan
 
 
 def pick_device(name):
@@ -74,13 +131,19 @@ def main():
     ap.add_argument("--momentum", type=float, default=0.9)
     ap.add_argument("--ckpt_every", type=int, default=10)
     ap.add_argument("--device", default="auto")
+    ap.add_argument("--snapshot_epochs", default="", help="D9 only: e.g. 'dense' or '0,0.25,0.5,1-10,20-500:10'")
+    ap.add_argument("--snapshot_dir", default=None, help="default <out_dir>/snapshots")
     args = ap.parse_args()
+    snap_times = parse_snapshots(args.snapshot_epochs, args.epochs)
+    snap_dir = args.snapshot_dir or os.path.join(args.out_dir, "snapshots")
 
     os.makedirs(args.out_dir, exist_ok=True)
     ckpt_path = os.path.join(args.out_dir, "checkpoint.pt")
     final_path = os.path.join(args.out_dir, "final_checkpoint.pt")
     if os.path.exists(final_path):
-        print(f"{final_path} exists: training already finished, nothing to do")
+        missing = [t for t in snap_times if not os.path.exists(os.path.join(snap_dir, snapshot_name(t)))]
+        print(f"{final_path} exists: training already finished, nothing to do"
+              + (f" (WARNING: {len(missing)} requested snapshots missing, e.g. {missing[:5]})" if missing else ""))
         return
     log_f = open(os.path.join(args.out_dir, "log.txt"), "a")
 
@@ -126,13 +189,28 @@ def main():
         os.replace(path + ".tmp", path)
 
     n = len(ytr)
+    steps_per_epoch = math.ceil(n / args.batch_size)
+    plan = snapshot_plan(snap_times, steps_per_epoch)
+    if snap_times:
+        os.makedirs(snap_dir, exist_ok=True)
+        log(f"{len(snap_times)} snapshots planned in {snap_dir} ({steps_per_epoch} steps/epoch): {snap_times}")
+
+    def snapshot(t, global_step):
+        path = os.path.join(snap_dir, snapshot_name(t))
+        sd = {k: v.detach().to("cpu", copy=True) for k, v in model.state_dict().items()}
+        torch.save(dict(model=sd, epoch=t, global_step=global_step, lr=opt.param_groups[0]["lr"],
+                        steps_per_epoch=steps_per_epoch, args=vars(args)), path + ".tmp")
+        os.replace(path + ".tmp", path)
+
+    if 0.0 in snap_times and start_epoch == 0:
+        snapshot(0.0, 0)
     t0 = time.time()
     t_epoch, last_logged = time.time(), start_epoch
     for epoch in range(start_epoch, args.epochs):
         model.train()
         perm = torch.randperm(n, generator=gen).to(device)
         tot_loss, tot_correct = torch.zeros((), device=device), torch.zeros((), device=device)
-        for i in range(0, n, args.batch_size):
+        for step, i in enumerate(range(0, n, args.batch_size), start=1):
             idx = perm[i:i + args.batch_size]
             xb = xtr[idx].float().div_(255)
             yb = ytr[idx]
@@ -143,8 +221,12 @@ def main():
             opt.step()
             tot_loss += loss.detach() * len(idx)
             tot_correct += (logits.argmax(1) == yb).sum()
+            if plan and (epoch, step) in plan and step < steps_per_epoch:  # fractional-epoch snapshot
+                snapshot(plan[(epoch, step)], epoch * steps_per_epoch + step)
         sched.step()
         done = epoch + 1
+        if (epoch, steps_per_epoch) in plan:  # end-of-epoch snapshot, after the scheduler step
+            snapshot(plan[(epoch, steps_per_epoch)], done * steps_per_epoch)
         if done % args.ckpt_every == 0 or done == args.epochs or done == start_epoch + 1:
             sec = (time.time() - t_epoch) / (done - last_logged)
             pv = predict(model, data["val"]["x"], device).argmax(1)

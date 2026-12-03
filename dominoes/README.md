@@ -63,3 +63,115 @@ SEED=1 IDS="8 9 10 11" sbatch --account=$ACCOUNT dominoes/train_dominoes.sbatch 
 - **C11.** Decoding chooses C on a stratified half of the validation set by worst-group accuracy, then refits on the whole validation set, as in the authors' DFR code. Features are standardised.
 
 The Core-Only model is trained, validated and tested on images whose top half is black. Its worst-group test accuracy is the Optimal bar.
+
+## D9 extension: training dynamics (beyond the paper)
+
+**Question.** Does the network learn the core feature early in training, even while its classifier still relies on the spurious one? The design, checks, costs and open concerns are in `notes/EXTENSION_D_training_dynamics.md`.
+
+**How it works**
+- Same recipe as above, with no change to the 500-epoch cosine schedule.
+- `train.py --snapshot_epochs dense` keeps 71 weights-only snapshots: 4 inside epoch 1, every epoch to 10, then sparser up to every 10 epochs.
+- Each GPU job trains **one** model. A separate **CPU** job evaluates the snapshots with the unchanged Figure 2 evaluator: Original, Core-Only and Decoded worst-group, mean and per-group accuracy, plus Optimal(t) for Core-Only runs.
+- All outputs are kept apart from Figure 2: `logs/dominoes_dynamics/`, `results/dominoes_dynamics/`, and snapshots under `$DATA_ROOT/dominoes_dynamics_snapshots/`. Run names start with `dyn_`.
+
+| file | role |
+|---|---|
+| `dyn_train.sbatch` | one model per GPU job (`ID` 0–11, `SEED`); training and snapshots only |
+| `dyn_eval.sbatch` | CPU job: `eval_dynamics.py` (resumable) + `plot_dynamics.py` |
+| `dyn_submit.sh` | per ID: training job + CPU eval job that waits for it (`afterok`); skips finished training |
+| `eval_dynamics.py` | per-snapshot JSON, `<run>_curve.csv`, `final_check.json` |
+| `plot_dynamics.py` | `dynamics_{long,summary,t90}.csv`, `dynamics_wga.{pdf,png}`, `dynamics_groups.{pdf,png}` |
+| `dyn_stage0.py` / `dyn_stage0.sbatch` | free validation curves from the reproduction logs; epoch-0 baselines |
+| `test_dynamics.py` | local CPU checks (bit-identical trajectory, resume, evaluator agreement) |
+
+### Pilot on Great Lakes: MNIST-Fashion and MNIST-CIFAR at 100%, seed 1 (IDs 4 and 8)
+
+Run everything from the repository root on a login node:
+
+```bash
+git fetch origin && git checkout dominoes && git pull --ff-only
+source ~/dfr_env/bin/activate
+export DATA_ROOT=/scratch/<...>/dfr_data ACCOUNT=eecs553f26s001_class
+mkdir -p slurm_logs
+```
+
+Then:
+
+1. **Check that the class account can use the CPU partition.** The output should list `standard`, or be blank, which means every partition is allowed. If neither, use the GPU fallback under "Recovery" below:
+
+   ```bash
+   sacctmgr -n show assoc user=$USER account=$ACCOUNT format=partition%30
+   ```
+
+2. **Pilot:** two GPU jobs (one model each), each followed by a CPU evaluation job:
+
+   ```bash
+   SEED=1 bash dominoes/dyn_submit.sh 4 8
+   ```
+
+3. **Optional, CPU only:** stage-0 epoch-0 baselines for all 36 reproduction runs:
+
+   ```bash
+   sbatch --account=$ACCOUNT dominoes/dyn_stage0.sbatch
+   ```
+
+4. **Monitor:**
+
+   ```bash
+   squeue -u $USER
+   tail -f slurm_logs/dyn_train_*.out
+   ```
+
+**After the jobs finish, check:**
+
+```bash
+cat results/dominoes_dynamics/dyn_mnist-*_p100_seed1/final_check.json | grep -E '"(weights_equal|metrics_equal|log_identical_to_reproduction|val_wga_abs_diff_max)"'
+```
+
+```bash
+ls $DATA_ROOT/dominoes_dynamics_snapshots/dyn_mnist-cifar_p100_seed1 | wc -l
+```
+
+The second command should print 71.
+
+```bash
+column -s, -t results/dominoes_dynamics/dynamics_t90.csv
+```
+
+**What to expect:**
+- `weights_equal` and `metrics_equal` should be `true`.
+- `log_identical_to_reproduction` is `true` only if GPU training is deterministic. Otherwise, read `val_wga_abs_diff_*` and `wga_this_minus_reproduction` as run-to-run variation.
+
+**Then commit:**
+
+```bash
+git add logs/dominoes_dynamics results/dominoes_dynamics slurm_logs && git commit -m "D9 pilot: dyn_mnist-{fashion,cifar}_p100_seed1"
+```
+
+```bash
+git pull --rebase && git push
+```
+
+**Recovery:**
+- **If a training job hits its 1-hour limit:** rerun the same `dyn_submit.sh` line. Training resumes from its last 10-epoch checkpoint, and evaluation skips snapshots already done.
+- **If the CPU partition is not available:** run the evaluation as a sequential step on a GPU node (still one process):
+
+  ```bash
+  ID=8 SEED=1 DEVICE=cuda sbatch --account=$ACCOUNT --partition=gpu --gres=gpu:1 dominoes/dyn_eval.sbatch
+  ```
+
+### Larger matrix (after the pilot; not launched)
+
+```bash
+SEED=1 bash dominoes/dyn_submit.sh 7 11             # Optimal(t) for the pilot pairs
+```
+
+```bash
+SEED=1 bash dominoes/dyn_submit.sh 5 6 9 10         # 99% and 95%
+```
+
+```bash
+for s in 2 3; do SEED=$s bash dominoes/dyn_submit.sh 4 5 6 7 8 9 10 11; done
+```
+
+Measured training time is 14–19 min per model, so the 24 Fashion + CIFAR runs take about 6.5 GPU-h.
