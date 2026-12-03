@@ -1,0 +1,37 @@
+#!/bin/bash
+# Task C1: one-time environment build on a Great Lakes LOGIN node (the plan measured about 6 minutes).
+# Compute nodes have no internet, so this cannot run inside a job.
+#
+#   cd ~/dfr-reproduction && bash celeba_setup_env.sh
+#
+# What it does, following the work plan:
+#   1. venv at ~/dfr_env on top of module python3.10-anaconda/2023.03
+#   2. torch 2.14.0 + torchvision 0.29.0 built for CUDA 12.6 (the default build fails on V100s)
+#   3. the other packages, pinned to the versions in environment/requirements_lock.txt
+#   4. the authors' repository at the commit in environment/authors_repo_commit.txt
+set -euo pipefail
+
+cd "$(dirname "$0")"
+REPO=${REPO:-$HOME/deep_feature_reweighting}
+COMMIT=$(tr -d '[:space:]' < environment/authors_repo_commit.txt)
+
+module load python3.10-anaconda/2023.03
+
+if [ ! -d "$HOME/dfr_env" ]; then
+  python -m venv "$HOME/dfr_env"
+fi
+source "$HOME/dfr_env/bin/activate"
+
+pip install torch==2.14.0 torchvision==0.29.0 --index-url https://download.pytorch.org/whl/cu126
+pip install scikit-learn==1.7.2 pandas==2.3.3 tensorboard==2.21.0 tqdm==4.70.1 pillow==12.3.0 \
+            matplotlib==3.10.9 numpy==2.2.6 scipy==1.15.3
+
+if [ ! -d "$REPO/.git" ]; then
+  git clone https://github.com/PolinaKirichenko/deep_feature_reweighting "$REPO"
+fi
+git -C "$REPO" checkout --quiet "$COMMIT"
+echo "authors' repo: $(git -C "$REPO" rev-parse HEAD)  ($REPO)"
+
+echo "expected (environment/versions.txt): $(cat environment/versions.txt)"
+python -c "import torch, torchvision, sklearn, numpy; print('installed: torch', torch.__version__, '| torchvision', torchvision.__version__, '| sklearn', sklearn.__version__, '| numpy', numpy.__version__)"
+echo "Login nodes have no GPU, so CUDA is checked at the start of every job (see celeba_train_dfr.sbatch)."
