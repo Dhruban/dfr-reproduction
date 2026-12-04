@@ -119,15 +119,16 @@ tests, compute estimates and deviations. The CelebA training loop is the authors
 (`celeba_train.py`). 50 epochs take about 7–9 h on a V100, so each model runs as a chain of GPU jobs that
 continue from a full-state checkpoint. DFR is the authors' unmodified script, run with a fixed seed (`celeba_dfr.py`).
 
+**To run it, follow [`notes/CELEBA_HANDOFF.md`](notes/CELEBA_HANDOFF.md)** (account-independent setup, preflight, pilot, monitoring, troubleshooting). In short:
+
 ```bash
-# once, on a login node (compute nodes have no internet)
-cd <this repository> && source celeba_env.sh
-bash celeba_setup_env.sh        # venv packages, the authors' repo, ImageNet ResNet-50 weights
+cd <this repository> && source celeba_env.sh   # ACCOUNT etc. from your own settings (nothing hard-coded)
+bash celeba_setup_env.sh        # login node; never modifies an existing env/repo; caches ImageNet weights
 bash celeba_get_data.sh         # CelebA to $DATA_ROOT/celeba + the authors' metadata + full verification
-mkdir -p slurm_logs
-SEED=1 bash celeba_submit.sh pilot          # validation: 2 epochs over 2 chained jobs, then DFR (~1 GPU-h)
-SEED=1 bash celeba_submit.sh base basenm    # reproduction: per model 2 chained training jobs, then DFR
-cat results/celeba/table9_celeba.csv        # the table, refreshed by every DFR job
+python celeba_preflight.py      # checks account, partition, sbatch --test-only, data, packages, weights; submits nothing
+bash celeba_submit.sh pilot     # validation: 2 one-epoch jobs (resume), then DFR (~1 GPU-h)
+bash celeba_submit.sh base basenm
+cat results/celeba/table9_celeba.csv
 ```
 
 | file | what it does |
@@ -136,8 +137,9 @@ cat results/celeba/table9_celeba.csv        # the table, refreshed by every DFR 
 | `celeba_train.py` | authors' training loop with checkpoint/resume and a time-limit guard |
 | `celeba_dfr.py` | authors' `dfr_evaluate_spurious.py`, seeded; JSON summary, optional embeddings |
 | `celeba_make_table.py` | CelebA Table 9 next to the paper's (training-weighted mean, mean ± std over seeds) |
-| `celeba_train_dfr.sbatch`, `celeba_submit.sh` | one model per GPU job; train → train → DFR chains; mail on end/failure |
-| `celeba_test.py`, `celeba_test_slurm.sh` | local CPU tests (equivalence with the authors' script, resume, DFR, table, Slurm dry run) |
+| `celeba_train_dfr.sbatch`, `celeba_submit.sh` | one model per GPU job; train → train → DFR chains; DFR only after finished training; mail on end/failure |
+| `celeba_preflight.py`, `celeba_check_env.py` | pre-submission checks (submits nothing); environment version check |
+| `celeba_test.py`, `celeba_test_slurm.py` | local CPU tests: equivalence with the authors' script, resume, DFR, table; fake-Slurm tests of arguments, dependencies, failures, preflight, setup |
 
 ## Use of generative AI
 

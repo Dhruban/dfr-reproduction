@@ -1,28 +1,28 @@
 #!/bin/bash
 # Workstream C (CelebA): one Slurm job = one model on one GPU (one CUDA process). Two stages:
 #   STAGE=train  celeba_train.py: the authors' train_classifier.py loop with full-state checkpoints. It
-#                stops cleanly between epochs before the job's time limit; the next job (same command)
+#                stops cleanly between epochs before the job's time limit; the next job (same settings)
 #                resumes from logs/celeba/<run>/checkpoint.pt. 50 CelebA epochs take about 7-9 h on a V100,
 #                so celeba_submit.sh chains two training jobs per model.
 #   STAGE=dfr    celeba_dfr.py: the authors' unmodified dfr_evaluate_spurious.py, seeded, on
 #                final_checkpoint.pt (Base, DFR_Tr^Tr, DFR_Tr^Val), then celeba_make_table.py.
-# Submit through celeba_submit.sh (it chains train -> train -> dfr); by hand, from the repository root:
-#   NAME=base STAGE=train sbatch --account=$ACCOUNT --job-name=celeba_base_s1 celeba_train_dfr.sbatch
+# Submit through celeba_submit.sh, which passes --account, --partition, --job-name, --time, the
+# dependencies and these variables with --export. No account or partition is hard-coded here.
 #
-# Environment (from `source celeba_env.sh`): CELEBA_DIR, REPO, SEED. Options (environment variables):
-#   NAME        base (default) | basenm (adds --num_minority_groups_remove=1) | pilot (base recipe, 2 epochs)
-#   STAGE       train (default) | dfr
-#   EPOCHS      50 (default; pilot: 2)
-#   STOP_AFTER  optional: stop after this many epochs in this job (the pilot uses 1 to exercise resumption)
-#   EVAL_FREQ   10 (default): test/val evaluation every EVAL_FREQ epochs (the README uses 1; see notes)
-#   DEVICE=cpu PRETRAINED=0  local dry runs of this script only (celeba_test_slurm.sh); never on the cluster
+# Variables (from --export=ALL,... plus `source celeba_env.sh`): CELEBA_DIR, REPO, DFR_ENV, DATA_ROOT, and
+#   NAME            base | basenm (adds --num_minority_groups_remove=1) | pilot (base recipe, 2 epochs)
+#   STAGE           train | dfr
+#   SEED, EPOCHS, EVAL_FREQ
+#   STOP_AFTER      N > 0: stop after N epochs in this job (pilot job 1 uses 1); 0: no such stop
+#   EXPECT_RESUME   1: fail unless this job resumes from an existing checkpoint (pilot job 2)
+#   REQUIRE_FINISH  1: fail unless the model is finished at the end of this job (last job of a chain),
+#                   so the DFR job (afterok) never runs on an incomplete model
+#   DEVICE=cpu PRETRAINED=0   local dry runs of this script only (celeba_test_slurm.py); never on the cluster
 #
 # Outputs: logs/celeba/<NAME>_seed<SEED>/ (log.txt, args.json, command.sh, epoch_times.csv, gpu_usage_<job>.csv,
 #          walltime.txt, checkpoint.pt, final_checkpoint.pt), results/celeba/<NAME>_seed<SEED>_dfr{,_noclassweights}.{pkl,json},
 #          results/celeba/table9_celeba.{csv,tex,json}, slurm_logs/<job name>_<id>.out
 #SBATCH --job-name=celeba
-#SBATCH --account=eecs553f26s001_class
-#SBATCH --partition=gpu
 #SBATCH --gres=gpu:1
 #SBATCH --cpus-per-task=5
 #SBATCH --mem=24G
@@ -32,7 +32,9 @@
 set -euo pipefail
 
 : "${CELEBA_DIR:?run: source celeba_env.sh}"; : "${REPO:?run: source celeba_env.sh}"
-SEED=${SEED:-1}; NAME=${NAME:-base}; STAGE=${STAGE:-train}; EVAL_FREQ=${EVAL_FREQ:-10}
+: "${NAME:?submit with celeba_submit.sh}"; : "${STAGE:?submit with celeba_submit.sh}"
+SEED=${SEED:-1}; EVAL_FREQ=${EVAL_FREQ:-10}; DFR_ENV=${DFR_ENV:-$HOME/dfr_env}
+STOP_AFTER=${STOP_AFTER:-0}; EXPECT_RESUME=${EXPECT_RESUME:-0}; REQUIRE_FINISH=${REQUIRE_FINISH:-0}
 DEVICE=${DEVICE:-cuda}; PRETRAINED=${PRETRAINED:-1}
 case "$NAME" in
   base)   EXTRA=""; EPOCHS=${EPOCHS:-50} ;;
@@ -47,7 +49,7 @@ RESULTS=$SLURM_SUBMIT_DIR/results/celeba
 mkdir -p "$OUT" "$RESULTS"
 
 module load python3.10-anaconda/2023.03
-source ~/dfr_env/bin/activate
+source "$DFR_ENV/bin/activate"
 
 GPU=$(nvidia-smi --query-gpu=name --format=csv,noheader | head -1)
 if [ "$DEVICE" = cuda ]; then
@@ -60,6 +62,13 @@ fi
 test -f "$CELEBA_DIR/metadata.csv" || { echo "no $CELEBA_DIR/metadata.csv: run celeba_get_data.sh on a login node"; exit 1; }
 
 if [ "$STAGE" = train ]; then
+  if [ -f "$OUT/final_checkpoint.pt" ]; then
+    echo "[$(date)] job $SLURM_JOB_ID: $RUN is already finished; nothing to do"; exit 0
+  fi
+  if [ "$EXPECT_RESUME" = 1 ] && [ ! -f "$OUT/checkpoint.pt" ]; then
+    echo "job $SLURM_JOB_ID: expected to resume $RUN, but $OUT/checkpoint.pt does not exist (did the previous job fail? see slurm_logs/)"
+    exit 1
+  fi
   PRE=--pretrained_model; [ "$PRETRAINED" = 1 ] || PRE=""
   if [ "$PRETRAINED" = 1 ]; then
   # Compute nodes have no internet: the ImageNet ResNet-50 weights must already be in the torch cache.
@@ -70,7 +79,8 @@ print("ImageNet weights:", p, "found" if os.path.exists(p) else "MISSING")
 sys.exit(0 if os.path.exists(p) else "run celeba_setup_env.sh on a login node first (it downloads them)")
 EOF
   fi
-  echo "[$(date)] job $SLURM_JOB_ID: train $RUN ($EPOCHS epochs${STOP_AFTER:+, at most $STOP_AFTER in this job}) on $(hostname), GPU: $GPU"
+  STOP_ARG=""; [ "$STOP_AFTER" != 0 ] && STOP_ARG="--stop_after_epochs=$STOP_AFTER"
+  echo "[$(date)] job $SLURM_JOB_ID: train $RUN ($EPOCHS epochs; stop_after=$STOP_AFTER expect_resume=$EXPECT_RESUME require_finish=$REQUIRE_FINISH) on $(hostname), GPU: $GPU"
   nvidia-smi --query-gpu=timestamp,memory.used,utilization.gpu --format=csv,noheader,nounits -l 30 > "$OUT/gpu_usage_$SLURM_JOB_ID.csv" &
   SMI_PID=$!
   trap 'kill $SMI_PID 2>/dev/null || true' EXIT
@@ -80,12 +90,20 @@ EOF
     --output_dir="$OUT" --data_dir="$CELEBA_DIR" --test_wb_dir="$CELEBA_DIR" \
     $PRE --augment_data --device="$DEVICE" \
     --num_epochs="$EPOCHS" --weight_decay=1e-4 --batch_size=128 --init_lr=1e-3 \
-    --eval_freq="$EVAL_FREQ" --seed="$SEED" $EXTRA ${STOP_AFTER:+--stop_after_epochs=$STOP_AFTER}
+    --eval_freq="$EVAL_FREQ" --seed="$SEED" $EXTRA $STOP_ARG
   END=$(date +%s)
   PEAK=$(awk -F', ' '{ if ($2+0 > m) m = $2+0 } END { print m+0 }' "$OUT/gpu_usage_$SLURM_JOB_ID.csv")
-  STATE=$([ -f "$OUT/final_checkpoint.pt" ] && echo "finished" || echo "paused (resumes in the next job)")
+  STATE=$([ -f "$OUT/final_checkpoint.pt" ] && echo "finished" || echo "paused (the next job resumes)")
   echo "[$(date)] job $SLURM_JOB_ID: $RUN $STATE; $(( (END-START)/60 )) min in this job on $GPU, peak GPU memory $PEAK MiB" | tee -a "$OUT/walltime.txt"
   tail -3 "$OUT/epoch_times.csv" 2>/dev/null || true
+  if [ "$EXPECT_RESUME" = 1 ] && ! grep -q "(job $SLURM_JOB_ID)\]" "$OUT/log.txt"; then
+    echo "job $SLURM_JOB_ID: expected a '[resumed from ...]' line from this job in $OUT/log.txt; resumption did not happen"; exit 1
+  fi
+  if [ "$REQUIRE_FINISH" = 1 ] && [ ! -f "$OUT/final_checkpoint.pt" ]; then
+    echo "job $SLURM_JOB_ID: last training job of the chain, but $RUN is not finished; the DFR job will be cancelled."
+    echo "Resubmit the same celeba_submit.sh command: training resumes from $OUT/checkpoint.pt."
+    exit 1
+  fi
 
 elif [ "$STAGE" = dfr ]; then
   CKPT=$OUT/final_checkpoint.pt

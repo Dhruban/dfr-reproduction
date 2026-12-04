@@ -102,7 +102,11 @@ def job_deadline(args):
             left = None
     if not left or left in ("UNLIMITED", "NOT_SET", "INVALID"):
         return None
-    return time.time() + slurm_seconds(left)
+    try:
+        return time.time() + slurm_seconds(left.splitlines()[0].strip())
+    except (ValueError, IndexError):
+        print(f"could not parse the job's time left ({left[:80]!r}); no time guard")
+        return None
 
 
 def save_atomic(obj, path):
@@ -151,6 +155,11 @@ def main(argv=None):
     resuming = os.path.exists(ckpt_path)
     deadline = job_deadline(args)
     t_job = time.time()
+    if deadline is None:
+        print("time guard: off (no time limit known); a job killed at its limit loses at most the current epoch")
+    else:
+        print(f"time guard: {(deadline - t_job) / 60:.0f} min left in this job; stops between epochs "
+              f"{args.safety_minutes:.0f} min early")
 
     # ---- as in train_classifier.py --------------------------------------------------------------------
     print("Preparing directory %s" % out)

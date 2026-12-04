@@ -95,11 +95,12 @@ Problems found:
 | `celeba_train.py` (new) | The authors' training loop, with their dataset, transforms, loaders, minority removal, model, optimiser, metrics and log format, imported from their unmodified repository or copied line for line. Adds a full-state checkpoint after every epoch, automatic resume, `epoch_times.csv`, and a time guard that stops between epochs when the next one wouldn't fit in the job. It refuses to resume with changed settings. Writes `final_checkpoint.pt` in the authors' format. |
 | `celeba_dfr.py` (new) | Runs the unmodified `dfr_evaluate_spurious.py` (via `runpy`) with NumPy, torch and random seeded. Also writes a readable JSON summary and, optionally, the val/test embeddings. |
 | `celeba_make_table.py` (new) | Builds the CelebA Table 9 next to the paper's (CSV, LaTeX, JSON): worst-group, training-weighted mean and per-group accuracy, with mean ± std over seeds. Pilot runs are kept out of the table. |
-| `celeba_submit.sh` (new) | Per model, a chain of GPU training jobs (`afterany`, each resuming) and then a DFR job (`afterok`). Skips finished stages. Supports `DRY_RUN=1`. |
+| `celeba_submit.sh` (new) | Per model, a chain of GPU training jobs (`afterany`, each resuming) and then a DFR job (`afterok`, `--kill-on-invalid-dep=yes`). The last training job fails if the model isn't finished, so DFR never runs on an incomplete model; pilot job 2 fails unless it really resumed. Checks the account and partition against `sacctmgr` and refuses a second chain for a run already in the queue. Job variables are passed with `--export=ALL,VAR=...`. Skips finished stages. Supports `DRY_RUN=1` and `TEST_ONLY=1` (`sbatch --test-only`). |
 | `celeba_train_dfr.sbatch` | Uses the two wrappers. Adds `NAME=pilot`, `--mail-type=END,FAIL`, a check for the ImageNet weights, and per-job GPU-memory logs. Removes `PART`/`RESUME`, which resume handles now. |
-| `celeba_setup_env.sh` | Also caches the ImageNet ResNet-50 weights (98 MB) on the login node. |
-| `celeba_env.sh` | Exports `ACCOUNT`; scratch path `/scratch/${ACCOUNT}_root/${ACCOUNT}/$USER/dfr_data`. |
-| `celeba_test.py`, `celeba_test_slurm.sh` (new) | Local CPU tests (§5). |
+| `celeba_setup_env.sh` | Also caches the ImageNet ResNet-50 weights (98 MB, checksum-verified) on the login node. It never modifies an existing environment (unless `ALLOW_ENV_CHANGES=1`) or an existing authors' checkout. |
+| `celeba_env.sh` | No hard-coded account or paths. `ACCOUNT` is set by the user or detected when `sacctmgr` lists exactly one. `PARTITION`, `SCRATCH_ME`, `DATA_ROOT`, `REPO`, `DFR_ENV` and `MAIL_USER` are all overridable. |
+| `celeba_preflight.py`, `celeba_check_env.py` (new) | Pre-submission checks: Slurm association, partition, `sbatch --test-only`, shared paths, storage, data, versions, authors' commit, weights, outputs. They submit and change nothing. |
+| `celeba_test.py`, `celeba_test_slurm.py` (new) | Local CPU tests (§5). |
 
 Run names are now `<NAME>_seed<SEED>` (`base`, `basenm`, `pilot`), in `logs/celeba/` and `results/celeba/`.
 
@@ -114,9 +115,18 @@ Run names are now `<NAME>_seed<SEED>` (`base`, `basenm`, `pilot`), in `logs/cele
   embeddings are saved.
 - The table's worst-group and weighted means agree with an independent recomputation, and pilots stay out of the table.
 
-`bash celeba_test_slurm.sh <authors' repo> <synthetic data> <scratch>`: runs the real submit and job scripts
-against a fake `sbatch` (pilot: train1 pauses after epoch 1, train2 resumes and finishes, DFR, table). It
-also checks resubmission and the queue for the reproduction chain.
+`python celeba_test_slurm.py --repo <authors' repo> --data <synthetic data> --work_dir <scratch>` uses a fake
+Slurm: `sbatch` parses arguments as Slurm does (options, script, script arguments; `--export`), and a runner
+enforces afterany / afterok / `--kill-on-invalid-dep`. The jobs run through the real job script on CPU. Scenarios:
+- the pilot's exact per-job arguments, with resume and DFR outputs;
+- resubmission;
+- refusing a duplicate chain;
+- refusing a foreign account, a disallowed partition or a missing `ACCOUNT`;
+- stale shell variables not leaking into jobs, and the reproduction chain's arguments;
+- pilot job 1 failing: job 2 fails and DFR is cancelled;
+- incomplete training: the last job fails and DFR is cancelled, then resubmission resumes and finishes;
+- preflight results;
+- setup leaving an existing environment untouched.
 
 Results: see §8 (log).
 
@@ -191,37 +201,32 @@ The pilot measures the real epoch time (`epoch_times.csv`); replace these estima
     the authors' unmodified `train_classifier.py`, for both the standard and the NM model. The resumed run
     is bit-identical to the uninterrupted one. DFR is deterministic per seed and uses the paper's grids
     (C ∈ {1, …, 0.01}, ℓ1). The table's numbers agree with an independent recomputation.
-  - `celeba_test_slurm.sh`: **all checks passed**. Pilot chain: job 1 paused after epoch 1, job 2 resumed
+  - `celeba_test_slurm.sh` (replaced on 2026-12-04 by `celeba_test_slurm.py`): **all checks passed**. Pilot chain: job 1 paused after epoch 1, job 2 resumed
     and finished, the DFR job wrote the pickle, JSON, embeddings and table. Resubmission skips finished
     stages, and the base/basenm chains queue as train → train (afterany) → DFR (afterok).
   - Problems found while testing:
     - The authors' scripts have no `__main__` guard. Under spawn or forkserver multiprocessing, every
       DataLoader worker re-runs the script. `celeba_dfr.py` therefore forces fork, Linux's default on Python 3.10.
     - In the job script, a `grep` in a pipeline could fail the job under `pipefail`; it's now `sed`.
+- **2026-12-04, submission-readiness review** (before handing over to a teammate's account). Findings and fixes:
+  - `submit()` passed its arguments as `--job-name="$@"`. That happened to expand correctly (bash attaches
+    the prefix only to the first word), but it was obscure, and the job variables relied on temporary shell
+    assignments. Rewritten with explicit options and `--export=ALL,VAR=...`.
+  - The fake-sbatch test now parses arguments. It caught a bug in the first rewrite: `--parsable` came after
+    the script path, which would have passed it to the script and broken every dependency. Now all options
+    precede the script, and the submit script checks that a numeric job id came back.
+  - The account (in `celeba_env.sh` and the `#SBATCH` header) and the `~/dfr_env` path were hard-coded. All are
+    configurable now, and the account is verified with `sacctmgr`.
+  - `celeba_setup_env.sh` reinstalled and upgraded packages in an existing `~/dfr_env` and checked out a commit
+    in an existing authors' repo. It now only checks them, unless allowed explicitly.
+  - DFR could start after an unfinished training chain (it would then fail). Now the last training job fails,
+    and `--kill-on-invalid-dep=yes` cancels DFR. Pilot job 2 verifies that it resumed.
+  - `celeba_train.py` crashed on unparsable `squeue` output; it now disables the time guard with a message,
+    and logs whether the guard is on.
+  - `celeba_check_env.py` reported a torch mismatch as WARN when other packages also differed; now FAIL.
+  - Tests: `celeba_test.py` 19/19 (rerun after the changes), `celeba_test_slurm.py` 37/37.
 
-## 9. Great Lakes commands for the validation run (pilot)
+## 9. Great Lakes commands
 
-Use a separate clone, so the Dominoes checkout (`~/dfr-reproduction`, branch `dominoes`) and its jobs are untouched:
-
-```bash
-git clone -b celeba https://github.com/Dhruban/dfr-reproduction ~/dfr-celeba
-cd ~/dfr-celeba && source celeba_env.sh      # ACCOUNT, DATA_ROOT=/scratch/${ACCOUNT}_root/${ACCOUNT}/$USER/dfr_data, CELEBA_DIR, REPO
-bash celeba_setup_env.sh                      # login node: packages (pinned), authors' repo @9d8d5de, ImageNet weights
-bash celeba_get_data.sh                       # login node: ~3.5 GB free needed; ends with "ALL CHECKS PASSED"
-mkdir -p slurm_logs
-DRY_RUN=1 SEED=1 bash celeba_submit.sh pilot  # prints the three sbatch commands only
-SEED=1 bash celeba_submit.sh pilot            # 2 GPU training jobs (1 epoch each) -> 1 GPU DFR job
-```
-
-Check after the pilot:
-- `logs/celeba/pilot_seed1/log.txt` contains `[resumed from ...]`;
-- `epoch_times.csv` gives the real seconds per epoch, which sets `CHAIN` for the reproduction (8 h ÷ epoch time);
-- `walltime.txt` and `gpu_usage_*.csv` give the peak memory;
-- `results/celeba/pilot_seed1_dfr.json` should show the DFR worst-group accuracy far above the base model's,
-  even after 2 epochs.
-
-Then run the reproduction:
-
-```bash
-SEED=1 bash celeba_submit.sh base basenm
-```
+See [`CELEBA_HANDOFF.md`](CELEBA_HANDOFF.md). It's standalone, for whoever runs the jobs on their own account,
+and covers setup, preflight, pilot, monitoring, expected outputs, troubleshooting and returning results.
