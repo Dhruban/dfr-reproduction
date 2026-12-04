@@ -2,7 +2,7 @@
 # Task C2: download CelebA to scratch, unpack it, add the authors' metadata, and verify it.
 # Run on a LOGIN node (compute nodes have no internet).
 #
-#   cd ~/dfr-reproduction && source celeba_env.sh && bash celeba_get_data.sh
+#   cd <this repository> && source celeba_env.sh && bash celeba_get_data.sh
 #
 # Source of the images: the WILDS "celebA" v1.0 archive on Hugging Face (the aligned, cropped Kaggle
 # release of CelebA that Sagawa et al. used), pinned to a commit. The plan allows a mirror when the

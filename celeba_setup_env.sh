@@ -2,13 +2,14 @@
 # Task C1: one-time environment build on a Great Lakes LOGIN node (the plan measured about 6 minutes).
 # Compute nodes have no internet, so this cannot run inside a job.
 #
-#   cd ~/dfr-reproduction && bash celeba_setup_env.sh
+#   cd <this repository> && bash celeba_setup_env.sh   (safe to re-run: it skips what exists)
 #
 # What it does, following the work plan:
 #   1. venv at ~/dfr_env on top of module python3.10-anaconda/2023.03
 #   2. torch 2.14.0 + torchvision 0.29.0 built for CUDA 12.6 (the default build fails on V100s)
 #   3. the other packages, pinned to the versions in environment/requirements_lock.txt
 #   4. the authors' repository at the commit in environment/authors_repo_commit.txt
+#   5. the ImageNet ResNet-50 weights, cached for the compute nodes
 set -euo pipefail
 
 cd "$(dirname "$0")"
@@ -36,6 +37,13 @@ if [ ! -d "$REPO/.git" ]; then
 fi
 git -C "$REPO" checkout --quiet "$COMMIT"
 echo "authors' repo: $(git -C "$REPO" rev-parse HEAD)  ($REPO)"
+
+# Compute nodes have no internet, and resnet50(pretrained=True) downloads the ImageNet weights on first
+# use. Fetch them here into the torch cache the jobs read (~/.cache/torch/hub/checkpoints/
+# resnet50-0676ba61.pth, 98 MB: the IMAGENET1K_V1 weights that pretrained=True selects).
+# celeba_train_dfr.sbatch refuses to start training without them.
+python -c "import torchvision; torchvision.models.resnet50(weights=torchvision.models.ResNet50_Weights.IMAGENET1K_V1)"
+python -c "import os, torch; p = os.path.join(torch.hub.get_dir(), 'checkpoints', 'resnet50-0676ba61.pth'); print('ImageNet ResNet-50 weights:', p, os.path.getsize(p), 'bytes')"
 
 echo "expected (environment/versions.txt): $(cat environment/versions.txt)"
 python -c "import torch, torchvision, sklearn, numpy; print('installed: torch', torch.__version__, '| torchvision', torchvision.__version__, '| sklearn', sklearn.__version__, '| numpy', numpy.__version__)"

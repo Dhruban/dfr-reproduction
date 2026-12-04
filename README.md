@@ -10,6 +10,7 @@ EECS 553 (Fall 2026, University of Michigan) reproducibility project. Team: *(na
 |---|---|---|---|
 | Result 1 | **Table 1** — Waterbirds ERM models trained on Balanced (50%), Original (95%), Original (100%) and FG-Only data, each evaluated on the Original and the FG-Only test set | all four rows, plus an ablation on the resolution of the Places backgrounds used to build the Balanced set | seed 1 done |
 | Result 2 | **Table 2 / Table 9, Waterbirds column** — Base (ERM), DFR_Tr^Tr, DFR_Tr^Val, Base (ERM) trained without minority groups, DFR_Tr-NM^Tr | all five rows with the authors' `dfr_evaluate_spurious.py`, plus a class-weight ablation on the NM row | seed 1 done |
+| Result 2, CelebA | **Table 2 / Table 9, CelebA column**: the same five rows | ERM base models (standard and without the minority group) + the authors' DFR script; see *CelebA* below | implemented and tested locally; no GPU runs yet |
 | Beyond the paper | — | DFR_Tr^Val as a function of the size of the group-labelled validation set (5–133 minority images per group), with the paper's l1 penalty and with l2 | done (base model seed 1) |
 
 All networks are trained with the authors' unmodified `train_classifier.py`; all DFR numbers come from their unmodified `dfr_evaluate_spurious.py`. Our scripts provide what the authors' repository does not: data preparation aligned with the public Waterbirds release, cluster job scripts, a two-test-set evaluator, table builders and the size sweep.
@@ -110,6 +111,33 @@ One V100: Table 1 models ≈ 16 min each (50 epochs); Table 9 base models ≈ 28
 - **Class weights for DFR_Tr-NM^Tr.** The paper describes class-weight tuning for DFR_Tr^Tr only; the README leaves the flag optional for the NM model. We run both: with tuning the result matches the paper's number; without it is ≈ 3 points lower.
 - **Software.** torch 2.14 / CUDA 12.6 / V100, 2026; the authors do not pin versions (repository dated April 2022, notebooks run with Python 3.8.5).
 
+
+## CelebA (workstream C)
+
+Full notes: [`notes/NOTES_C.md`](notes/NOTES_C.md), covering methodology, the problems found and fixed,
+tests, compute estimates and deviations. The CelebA training loop is the authors', made resumable
+(`celeba_train.py`). 50 epochs take about 7–9 h on a V100, so each model runs as a chain of GPU jobs that
+continue from a full-state checkpoint. DFR is the authors' unmodified script, run with a fixed seed (`celeba_dfr.py`).
+
+```bash
+# once, on a login node (compute nodes have no internet)
+cd <this repository> && source celeba_env.sh
+bash celeba_setup_env.sh        # venv packages, the authors' repo, ImageNet ResNet-50 weights
+bash celeba_get_data.sh         # CelebA to $DATA_ROOT/celeba + the authors' metadata + full verification
+mkdir -p slurm_logs
+SEED=1 bash celeba_submit.sh pilot          # validation: 2 epochs over 2 chained jobs, then DFR (~1 GPU-h)
+SEED=1 bash celeba_submit.sh base basenm    # reproduction: per model 2 chained training jobs, then DFR
+cat results/celeba/table9_celeba.csv        # the table, refreshed by every DFR job
+```
+
+| file | what it does |
+|---|---|
+| `celeba_env.sh`, `celeba_setup_env.sh`, `celeba_get_data.sh`, `celeba_verify.py` | environment, data download and verification |
+| `celeba_train.py` | authors' training loop with checkpoint/resume and a time-limit guard |
+| `celeba_dfr.py` | authors' `dfr_evaluate_spurious.py`, seeded; JSON summary, optional embeddings |
+| `celeba_make_table.py` | CelebA Table 9 next to the paper's (training-weighted mean, mean ± std over seeds) |
+| `celeba_train_dfr.sbatch`, `celeba_submit.sh` | one model per GPU job; train → train → DFR chains; mail on end/failure |
+| `celeba_test.py`, `celeba_test_slurm.sh` | local CPU tests (equivalence with the authors' script, resume, DFR, table, Slurm dry run) |
 
 ## Use of generative AI
 
