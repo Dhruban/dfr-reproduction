@@ -5,7 +5,7 @@
 # not resubmitted; their evaluation job is submitted directly (it skips evaluated snapshots).
 #
 #   export DATA_ROOT=/scratch/<...>/dfr_data ACCOUNT=eecs553f26s001_class
-#   SEED=1 bash dominoes/dyn_submit.sh 4 8          # pilot: MNIST-Fashion and MNIST-CIFAR at p = 1.00
+#   SEED=1 bash dominoes/dyn_submit.sh 4 8 9        # pilot: MNIST-Fashion 100%, MNIST-CIFAR 100% and 99%
 #   SEED=2 bash dominoes/dyn_submit.sh 4 5 6 7 8 9 10 11
 #
 # IDs: 0-3 mnist-mnist, 4-7 mnist-fashion, 8-11 mnist-cifar; within each: p100, p99, p95, coreonly.

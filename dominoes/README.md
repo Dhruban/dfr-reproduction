@@ -84,7 +84,9 @@ The Core-Only model is trained, validated and tested on images whose top half is
 | `dyn_stage0.py` / `dyn_stage0.sbatch` | free validation curves from the reproduction logs; epoch-0 baselines |
 | `test_dynamics.py` | local CPU checks (bit-identical trajectory, resume, evaluator agreement) |
 
-### Pilot on Great Lakes: MNIST-Fashion and MNIST-CIFAR at 100%, seed 1 (IDs 4 and 8)
+### Pilot on Great Lakes: MNIST-Fashion 100%, MNIST-CIFAR 100% and 99%, seed 1 (IDs 4, 8, 9)
+
+MNIST-CIFAR 99% (ID 9) is in the pilot because at 100% the untrained network already decodes about as well as the trained one (see the concerns in `notes/EXTENSION_D_training_dynamics.md`). At 99% the trained model decodes well above that level, so it is the pilot setting where "early core learning" can actually be measured.
 
 Run everything from the repository root on a login node:
 
@@ -103,10 +105,10 @@ Then:
    sacctmgr -n show assoc user=$USER account=$ACCOUNT format=partition%30
    ```
 
-2. **Pilot:** two GPU jobs (one model each), each followed by a CPU evaluation job:
+2. **Pilot:** three GPU jobs (one model each, about 15–18 min), each followed by a CPU evaluation job:
 
    ```bash
-   SEED=1 bash dominoes/dyn_submit.sh 4 8
+   SEED=1 bash dominoes/dyn_submit.sh 4 8 9
    ```
 
 3. **Optional, CPU only:** stage-0 epoch-0 baselines for all 36 reproduction runs:
@@ -125,7 +127,7 @@ Then:
 **After the jobs finish, check:**
 
 ```bash
-cat results/dominoes_dynamics/dyn_mnist-*_p100_seed1/final_check.json | grep -E '"(weights_equal|metrics_equal|log_identical_to_reproduction|val_wga_abs_diff_max)"'
+cat results/dominoes_dynamics/dyn_mnist-*_seed1/final_check.json | grep -E '"(weights_equal|metrics_equal|log_identical_to_reproduction|val_wga_abs_diff_max)"'
 ```
 
 ```bash
@@ -145,7 +147,7 @@ column -s, -t results/dominoes_dynamics/dynamics_t90.csv
 **Then commit:**
 
 ```bash
-git add logs/dominoes_dynamics results/dominoes_dynamics slurm_logs && git commit -m "D9 pilot: dyn_mnist-{fashion,cifar}_p100_seed1"
+git add logs/dominoes_dynamics results/dominoes_dynamics slurm_logs && git commit -m "D9 pilot: dyn_mnist-fashion_p100, dyn_mnist-cifar_p100, dyn_mnist-cifar_p99 (seed 1)"
 ```
 
 ```bash
@@ -167,7 +169,7 @@ SEED=1 bash dominoes/dyn_submit.sh 7 11             # Optimal(t) for the pilot p
 ```
 
 ```bash
-SEED=1 bash dominoes/dyn_submit.sh 5 6 9 10         # 99% and 95%
+SEED=1 bash dominoes/dyn_submit.sh 5 6 10           # remaining 99% and 95% runs
 ```
 
 ```bash

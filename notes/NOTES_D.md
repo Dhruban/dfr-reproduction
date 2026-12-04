@@ -105,3 +105,6 @@ The first run failed one check, a bug in the check itself: at p = 1.00 the empty
 **Job scripts.** `dyn_train.sbatch` and `dyn_eval.sbatch` ran end to end locally with cluster stand-ins (2 epochs). A second training submission exited as already finished, and `final_check` gave weights and metrics equal. `dyn_submit.sh`, dry-run with a fake `sbatch`, submits a GPU job, then a CPU job with `--dependency=afterok:<id>` per ID, and rejects IDs outside 0–11.
 
 **Local evaluation cost.** 33–49 s per snapshot on 4 threads when the machine was otherwise idle; up to 12 min when it was heavily loaded (load average about 20).
+
+### 2026-12-03: pilot scope
+- MNIST-CIFAR 99% (ID 9) added to the pilot, so the pilot is IDs 4, 8 and 9, seed 1, about 48 GPU-min. Reason: at p = 1.00 the untrained network already decodes about as well as the trained one, so the 100% runs alone cannot show early core learning.

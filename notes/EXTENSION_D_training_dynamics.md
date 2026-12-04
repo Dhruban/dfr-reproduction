@@ -1,6 +1,6 @@
 # Extension D9: when does the network learn the core feature?
 
-**Status (2026-12-03): implemented and tested locally on CPU; nothing run on Great Lakes yet.** The pilot commands are in §9 and the open concerns in §10. No Figure 2 reproduction file was changed.
+**Status (2026-12-03): implemented and tested locally on CPU; nothing run on Great Lakes yet. Pilot = IDs 4, 8, 9 (MNIST-CIFAR 99% added on 2026-12-03, see §11 item 1).** The pilot commands are in §9 and the open concerns in §10. No Figure 2 reproduction file was changed.
 
 **Research question.** Does a network learn robust (core) features early in training, even while its classifier continues to rely on the spurious feature?
 
@@ -141,22 +141,22 @@ So the classifier's own reliance on the spurious feature changes over hundreds o
 
 **Epoch-0 baselines** (`dyn_stage0.py --epoch0`) must run on the cluster (`dyn_stage0.sbatch`, CPU, about 25–40 min), because the local torch and scikit-learn versions differ from the cluster's (§10).
 
-## 9. Great Lakes commands (pilot: MNIST-Fashion and MNIST-CIFAR at p = 1.00, seed 1)
+## 9. Great Lakes commands (pilot: MNIST-Fashion 100%, MNIST-CIFAR 100% and 99%, seed 1)
 
-See `dominoes/README.md` (section "D9") for the exact commands. Pilot = IDs 4 and 8, seed 1:
-- two GPU jobs (about 18 + 15 min, measured for the same training without snapshots);
-- two dependent CPU jobs;
+See `dominoes/README.md` (section "D9") for the exact commands. Pilot = IDs 4, 8 and 9, seed 1:
+- three GPU jobs (about 18 + 15 + 15 min, measured for the same training without snapshots);
+- three dependent CPU jobs;
 - one optional CPU stage-0 job.
 
 ## 10. Costs (from measured runtimes)
 
-| item | pilot (2 runs) | core matrix: Fashion + CIFAR, 4 models × 3 seeds (24 runs) | all 36 runs |
+| item | pilot (3 runs) | core matrix: Fashion + CIFAR, 4 models × 3 seeds (24 runs) | all 36 runs |
 |---|---|---|---|
-| GPU training (measured times; snapshot overhead about 71 × 1 MB writes, seconds) | about 33 GPU-min | about 6.5 GPU-h | about 10.1 GPU-h |
-| CPU evaluation, all 71 snapshots (estimate from the local per-snapshot time, §11) | about 2 × 40–70 min on 8 cores | about 16–28 CPU-job-h | about 24–42 CPU-job-h |
-| CPU evaluation, 20 primary points | about 2 × 12–20 min | about 5–8 h | about 7–12 h |
-| scratch storage (snapshots) | about 160 MB | about 1.9 GB | about 2.8 GB |
-| git (per-snapshot JSON ≈ 2 KB measured, plus curve CSV) | about 0.4 MB | about 5 MB | about 8 MB |
+| GPU training (measured times; snapshot overhead about 71 × 1 MB writes, seconds) | about 48 GPU-min | about 6.5 GPU-h | about 10.1 GPU-h |
+| CPU evaluation, all 71 snapshots (estimate from the local per-snapshot time, §11) | about 3 × 40–70 min on 8 cores | about 16–28 CPU-job-h | about 24–42 CPU-job-h |
+| CPU evaluation, 20 primary points | about 3 × 12–20 min | about 5–8 h | about 7–12 h |
+| scratch storage (snapshots) | about 240 MB | about 1.9 GB | about 2.8 GB |
+| git (per-snapshot JSON ≈ 2 KB measured, plus curve CSV) | about 0.6 MB | about 5 MB | about 8 MB |
 
 - The evaluation jobs are independent, so their wall-clock time is set by how many CPU jobs the account may run at once, not by the sum.
 - **Optional after the pilot:**
@@ -179,7 +179,7 @@ See `dominoes/README.md` (section "D9") for the exact commands. Pilot = IDs 4 an
 
    But t₉₀ may be undefined. The settings that test the research question best are 99% and 95%, where the reproduction's Decoded(500) is well above the random-feature level. For example MNIST-CIFAR 99% decodes at 86.8 ± 0.9% after training, against about 62% for random features at 100% (the 99% epoch-0 value has not been measured yet).
 
-   **Recommendation:** add MNIST-CIFAR 99% (ID 9) to the pilot, which costs about 15 GPU-min more.
+   **Decision (2026-12-03):** MNIST-CIFAR 99% (ID 9) was added to the pilot, about 15 GPU-min more.
 2. **Single snapshots are noisy at high learning rate.** The stage-0 validation WGA changes by up to 50–90 points between logged epochs 10 apart. Therefore:
    - all 71 snapshots are evaluated;
    - t₉₀,stable is reported next to t₉₀;
