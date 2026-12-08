@@ -1,0 +1,1 @@
+trained dyn_mnist-fashion_p100_seed1: 17.4 min of training (500 epochs)

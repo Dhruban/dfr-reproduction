@@ -1,0 +1,41 @@
+[Thu Dec  3 23:43:32 EST 2026] job 217698 on gl3051.arc-ts.umich.edu, 8 CPUs
+parsed 36 runs, 1836 rows
+wrote results/dominoes_dynamics/stage0/val_curves.pdf/.png
+dom_mnist-cifar_coreonly_seed1: epoch-0 decoded 65.2%
+dom_mnist-cifar_coreonly_seed2: epoch-0 decoded 62.0%
+dom_mnist-cifar_coreonly_seed3: epoch-0 decoded 58.8%
+dom_mnist-cifar_p100_seed1: epoch-0 decoded 62.6%
+dom_mnist-cifar_p100_seed2: epoch-0 decoded 59.0%
+dom_mnist-cifar_p100_seed3: epoch-0 decoded 55.4%
+dom_mnist-cifar_p95_seed1: epoch-0 decoded 61.4%
+dom_mnist-cifar_p95_seed2: epoch-0 decoded 61.2%
+dom_mnist-cifar_p95_seed3: epoch-0 decoded 52.4%
+dom_mnist-cifar_p99_seed1: epoch-0 decoded 64.0%
+dom_mnist-cifar_p99_seed2: epoch-0 decoded 60.4%
+dom_mnist-cifar_p99_seed3: epoch-0 decoded 55.2%
+dom_mnist-fashion_coreonly_seed1: epoch-0 decoded 92.4%
+dom_mnist-fashion_coreonly_seed2: epoch-0 decoded 91.2%
+dom_mnist-fashion_coreonly_seed3: epoch-0 decoded 90.6%
+dom_mnist-fashion_p100_seed1: epoch-0 decoded 86.8%
+dom_mnist-fashion_p100_seed2: epoch-0 decoded 89.8%
+dom_mnist-fashion_p100_seed3: epoch-0 decoded 87.6%
+dom_mnist-fashion_p95_seed1: epoch-0 decoded 88.6%
+dom_mnist-fashion_p95_seed2: epoch-0 decoded 87.6%
+dom_mnist-fashion_p95_seed3: epoch-0 decoded 86.6%
+dom_mnist-fashion_p99_seed1: epoch-0 decoded 88.2%
+dom_mnist-fashion_p99_seed2: epoch-0 decoded 89.6%
+dom_mnist-fashion_p99_seed3: epoch-0 decoded 87.6%
+dom_mnist-mnist_coreonly_seed1: epoch-0 decoded 90.9%
+dom_mnist-mnist_coreonly_seed2: epoch-0 decoded 95.4%
+dom_mnist-mnist_coreonly_seed3: epoch-0 decoded 89.9%
+dom_mnist-mnist_p100_seed1: epoch-0 decoded 88.1%
+dom_mnist-mnist_p100_seed2: epoch-0 decoded 91.7%
+dom_mnist-mnist_p100_seed3: epoch-0 decoded 83.5%
+dom_mnist-mnist_p95_seed1: epoch-0 decoded 88.7%
+dom_mnist-mnist_p95_seed2: epoch-0 decoded 91.7%
+dom_mnist-mnist_p95_seed3: epoch-0 decoded 82.9%
+dom_mnist-mnist_p99_seed1: epoch-0 decoded 88.1%
+dom_mnist-mnist_p99_seed2: epoch-0 decoded 92.9%
+dom_mnist-mnist_p99_seed3: epoch-0 decoded 84.3%
+wrote results/dominoes_dynamics/stage0/epoch0.csv (36 runs)
+[Fri Dec  4 00:06:41 EST 2026] done

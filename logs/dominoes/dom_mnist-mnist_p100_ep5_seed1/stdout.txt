@@ -1,0 +1,8 @@
+[Wed Dec  2 10:46:38 EST 2026] start dom_mnist-mnist_p100_ep5_seed1 (job 99979)
+[2026-12-02 10:46:43] GPU: Tesla V100-PCIE-16GB; torch 2.14.0+cu126
+[2026-12-02 10:46:47] data mnist-mnist corr=1.0 variant=original seed=1: group counts {'train': [5045, 0, 0, 4729], 'val': [610, 610, 610, 610], 'test': [504, 504, 504, 504]}
+[2026-12-02 10:46:51] epoch 1/5 lr 9.05e-03 train loss 0.0655 acc 0.9769 | val worst 0.0131 mean 0.5311 groups [0.979, 0.013, 0.133, 1.0] | 3.59 s/epoch
+[2026-12-02 10:47:00] epoch 5/5 lr 0.00e+00 train loss 0.0011 acc 0.9998 | val worst 0.0000 mean 0.5033 groups [1.0, 0.013, 0.0, 1.0] | 2.31 s/epoch
+[2026-12-02 10:47:00] trained dom_mnist-mnist_p100_ep5_seed1: 0.2 min of training (5 epochs)
+dom_mnist-mnist_p100_ep5_seed1: worst-group test acc (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 89.5}; wrote results/dominoes/short/dom_mnist-mnist_p100_ep5_seed1.json
+[Wed Dec  2 10:47:11 EST 2026] done dom_mnist-mnist_p100_ep5_seed1

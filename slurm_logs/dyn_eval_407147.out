@@ -1,0 +1,11 @@
+[Sun Dec  6 22:08:09 EST 2026] job 407147 on gl3059.arc-ts.umich.edu, 2 CPUs; run=dyn_mnist-cifar_p100_seed3 epochs=e20 extras=light shard=0/4 final=0 device=cpu snapshots=/home/rtiller/dominoes_dynamics_snapshots/dyn_mnist-cifar_p100_seed3
+dyn_mnist-cifar_p100_seed3: 29 snapshots selected, 0 already evaluated, 29 to do, 8 of them in shard 0/4 (device cpu, 2 threads; diagnostics at epochs [0, 100, 260, 500])
+  epoch 0: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 55.4, 'spurious_decoded': 97.4}  [74 s]
+  epoch 20: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 61.4}  [78 s]
+  epoch 100: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 59.8, 'spurious_decoded': 100.0}  [766 s]
+  epoch 180: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 55.8}  [482 s]
+  epoch 260: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 57.6, 'spurious_decoded': 99.6}  [942 s]
+  epoch 340: worst-group (%) {'original': 0.0, 'coreonly': 0.6, 'decoded': 59.4}  [490 s]
+  epoch 420: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 56.8}  [462 s]
+  epoch 500: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 55.8, 'spurious_decoded': 99.8}  [934 s]
+[Sun Dec  6 23:18:46 EST 2026] done dyn_mnist-cifar_p100_seed3 shard 0/4

@@ -1,0 +1,11 @@
+[Sun Dec  6 16:59:41 EST 2026] job 407127 on gl3011.arc-ts.umich.edu, 8 CPUs; mode=npz run= shard=all
+dom_mnist-cifar_p99_seed1: decoded 86.0 (stored match: True); sd val-boot 0.9, total 1.9  [200 s]
+dom_mnist-cifar_p99_seed2: decoded 87.8 (stored match: True); sd val-boot 0.4, total 2.5  [313 s]
+dom_mnist-cifar_p99_seed3: decoded 86.6 (stored match: True); sd val-boot 0.7, total 0.9  [194 s]
+dom_mnist-fashion_p100_seed1: decoded 94.0 (stored match: True); sd val-boot 0.4, total 1.1  [148 s]
+dom_mnist-fashion_p100_seed2: decoded 91.4 (stored match: True); sd val-boot 0.7, total 1.6  [154 s]
+dom_mnist-fashion_p100_seed3: decoded 93.4 (stored match: True); sd val-boot 0.6, total 0.7  [230 s]
+dom_mnist-cifar_p100_seed1: decoded 62.0 (stored match: True); sd val-boot 2.0, total 2.4  [665 s]
+dom_mnist-cifar_p100_seed2: decoded 54.6 (stored match: True); sd val-boot 2.2, total 3.1  [788 s]
+dom_mnist-cifar_p100_seed3: decoded 60.2 (stored match: True); sd val-boot 1.5, total 2.6  [832 s]
+[Sun Dec  6 17:58:57 EST 2026] done

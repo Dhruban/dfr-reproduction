@@ -1,0 +1,16 @@
+pair,corr,variant,seed,run,epochs_evaluated,first_epoch,last_epoch,complete,decoded_0,decoded_last,original_last,gain_last,decoded_peak,epoch_of_peak,peak_gain,original_at_peak,t50,t90,original_at_t90,decoded_at_t90,gap_at_t90,early_core_criterion_met,t90_stable,original_at_t90_stable,gap_at_t90_stable,original_within5_of_last_from,note
+mnist-cifar,0.95,coreonly,1,dyn_mnist-cifar_coreonly_seed1,29,0,500,True,65.2,93.4,91.6,28.2,94.4,240,29.2,94.2,5,20,76.2,90.8,14.6,,100,84.6,7,360,
+mnist-cifar,0.95,coreonly,2,dyn_mnist-cifar_coreonly_seed2,29,0,500,True,62,93.2,92.4,31.2,93.4,280,31.4,93.2,5,10,72.8,90.6,17.8,,10,72.8,17.8,360,
+mnist-cifar,0.95,coreonly,3,dyn_mnist-cifar_coreonly_seed3,29,0,500,True,58.8,93.2,93.2,34.4,93.6,160,34.8,92.8,1,10,86,90.6,4.6,,10,86,4.6,300,
+mnist-cifar,0.95,original,1,dyn_mnist-cifar_p95_seed1,29,0,500,True,61.4,89.8,56.8,28.4,91.2,420,29.8,59.4,5,60,38,87.4,49.4,True,200,45.6,42.2,320,
+mnist-cifar,0.95,original,2,dyn_mnist-cifar_p95_seed2,29,0,500,True,61.2,90.6,53,29.4,90.8,400,29.6,50.6,10,60,33.8,88.2,54.4,True,60,33.8,54.4,460,
+mnist-cifar,0.95,original,3,dyn_mnist-cifar_p95_seed3,29,0,500,True,52.4,88,55.2,35.6,90.6,160,38.2,36,5,40,13.2,85,71.8,True,40,13.2,71.8,400,
+mnist-cifar,0.99,original,1,dyn_mnist-cifar_p99_seed1,29,0,500,True,64,86.4,0.2,22.4,86.8,400,22.8,0.2,60,240,0.2,84.6,84.4,True,360,0.2,85,0,
+mnist-cifar,0.99,original,2,dyn_mnist-cifar_p99_seed2,29,0,500,True,60.4,87.2,0,26.8,88,440,27.6,0,80,240,0.8,86.2,85.4,True,300,0.4,84.2,0,
+mnist-cifar,0.99,original,3,dyn_mnist-cifar_p99_seed3,29,0,500,True,55.2,86.8,0,31.6,86.8,500,31.6,0,20,300,0.8,84.4,83.6,True,300,0.8,83.6,0,
+mnist-cifar,1,original,1,dyn_mnist-cifar_p100_seed1,29,0,500,True,62.6,51.2,0,-11.4,63.6,10,1,0,,,,,,,,,,0,Decoded(last) <= Decoded(0): t90 undefined; see peak_gain
+mnist-cifar,1,original,2,dyn_mnist-cifar_p100_seed2,29,0,500,True,59,61.6,0,2.6,65.8,360,6.8,0,1,1,0,63,63,True,1,0,63,0,
+mnist-cifar,1,original,3,dyn_mnist-cifar_p100_seed3,29,0,500,True,55.4,55.8,0,0.4,63.2,320,7.8,0,1,1,0,59.4,59.4,True,1,0,59.4,0,
+mnist-fashion,1,original,1,dyn_mnist-fashion_p100_seed1,29,0,500,True,86.8,93.4,0,6.6,94,480,7.2,0,40,380,0,93.6,93.6,True,380,0,93.6,0,
+mnist-fashion,1,original,2,dyn_mnist-fashion_p100_seed2,29,0,500,True,89.8,92.2,0,2.4,92.2,500,2.4,0,10,400,0,92,92,True,,,,0,
+mnist-fashion,1,original,3,dyn_mnist-fashion_p100_seed3,29,0,500,True,87.6,93.6,0,6,93.6,500,6,0,20,340,0,93.4,93.4,True,,,,0,

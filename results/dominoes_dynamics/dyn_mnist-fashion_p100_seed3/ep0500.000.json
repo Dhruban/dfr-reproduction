@@ -1,0 +1,122 @@
+{
+  "run": "dyn_mnist-fashion_p100_seed3",
+  "pair": "mnist-fashion",
+  "corr": 1.0,
+  "variant": "original",
+  "seed": 3,
+  "epoch": 500.0,
+  "global_step": 150000,
+  "lr": 0.0,
+  "snapshot": "/home/rtiller/dominoes_dynamics_snapshots/dyn_mnist-fashion_p100_seed3/ep0500.000.pt",
+  "torch": "2.14.0+cu126",
+  "sklearn": "1.7.2",
+  "train": {
+    "wga": 1.0,
+    "mean": 1.0,
+    "group_accs": [
+      1.0,
+      NaN,
+      NaN,
+      1.0
+    ]
+  },
+  "original": {
+    "wga": 0.0,
+    "mean": 0.5,
+    "group_accs": [
+      1.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "coreonly": {
+    "wga": 0.0,
+    "mean": 0.5,
+    "group_accs": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "decoded": {
+    "wga": 0.936,
+    "mean": 0.944,
+    "group_accs": [
+      0.94,
+      0.948,
+      0.936,
+      0.952
+    ],
+    "C": 10.0,
+    "tune_wga": {
+      "0.1": 0.8633333333333333,
+      "10.0": 0.9333333333333333,
+      "100.0": 0.93,
+      "1000.0": 0.92
+    },
+    "nonzero_coefs": 29
+  },
+  "decoded_by_C": {
+    "0.1": {
+      "wga": 0.888,
+      "mean": 0.921,
+      "group_accs": [
+        0.942,
+        0.93,
+        0.888,
+        0.924
+      ]
+    },
+    "10.0": {
+      "wga": 0.936,
+      "mean": 0.944,
+      "group_accs": [
+        0.94,
+        0.948,
+        0.936,
+        0.952
+      ]
+    },
+    "100.0": {
+      "wga": 0.938,
+      "mean": 0.9475,
+      "group_accs": [
+        0.938,
+        0.958,
+        0.95,
+        0.944
+      ]
+    },
+    "1000.0": {
+      "wga": 0.938,
+      "mean": 0.9455,
+      "group_accs": [
+        0.938,
+        0.956,
+        0.946,
+        0.942
+      ]
+    }
+  },
+  "spurious_decoded": {
+    "wga": 1.0,
+    "mean": 1.0,
+    "group_accs": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "C": 0.1,
+    "tune_wga": {
+      "0.1": 0.9966666666666667,
+      "10.0": 0.9966666666666667,
+      "100.0": 0.9966666666666667,
+      "1000.0": 0.9966666666666667
+    },
+    "nonzero_coefs": 17
+  },
+  "eval_seconds": 161.6
+}

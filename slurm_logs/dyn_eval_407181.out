@@ -1,0 +1,5 @@
+[Mon Dec  7 02:18:29 EST 2026] job 407181 on gl3229.arc-ts.umich.edu, 2 CPUs; run=dyn_mnist-cifar_p95_seed3 epochs=e20 extras=light shard=all final=1 device=cpu snapshots=/home/rtiller/dominoes_dynamics_snapshots/dyn_mnist-cifar_p95_seed3
+dyn_mnist-cifar_p95_seed3: 29 snapshots selected, 29 already evaluated, 0 to do (device cpu, 2 threads; diagnostics at epochs [0, 100, 260, 500])
+final check: weights_equal=True, metrics_equal=True, log_identical_to_reproduction=False
+wrote results/dominoes_dynamics/dyn_mnist-cifar_p95_seed3_curve.csv (136 rows)
+[Mon Dec  7 02:19:43 EST 2026] done dyn_mnist-cifar_p95_seed3

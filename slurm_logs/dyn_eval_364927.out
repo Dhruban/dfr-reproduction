@@ -1,0 +1,36 @@
+[Sat Dec  5 16:26:48 EST 2026] job 364927 on gl3018.arc-ts.umich.edu, 8 CPUs; run=dyn_mnist-cifar_p100_seed1 epochs=all device=cpu
+dyn_mnist-cifar_p100_seed1: 71 snapshots selected, 51 already evaluated, 20 to do (device cpu, 8 threads)
+  epoch 310: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 54.6, 'spurious_decoded': 100.0}  [883 s]
+  epoch 320: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 55.4, 'spurious_decoded': 100.0}  [959 s]
+  epoch 330: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 54.6, 'spurious_decoded': 100.0}  [960 s]
+  epoch 340: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 54.4, 'spurious_decoded': 100.0}  [980 s]
+  epoch 350: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 53.8, 'spurious_decoded': 100.0}  [1002 s]
+  epoch 360: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 52.8, 'spurious_decoded': 100.0}  [994 s]
+  epoch 370: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 53.6, 'spurious_decoded': 100.0}  [977 s]
+  epoch 380: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 53.4, 'spurious_decoded': 100.0}  [777 s]
+  epoch 390: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 56.4, 'spurious_decoded': 100.0}  [933 s]
+  epoch 400: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 53.8, 'spurious_decoded': 100.0}  [947 s]
+  epoch 410: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 52.4, 'spurious_decoded': 100.0}  [899 s]
+  epoch 420: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 53.4, 'spurious_decoded': 100.0}  [901 s]
+  epoch 430: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 53.2, 'spurious_decoded': 100.0}  [920 s]
+  epoch 440: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 53.2, 'spurious_decoded': 100.0}  [953 s]
+  epoch 450: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 52.2, 'spurious_decoded': 100.0}  [950 s]
+  epoch 460: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 53.4, 'spurious_decoded': 100.0}  [1019 s]
+  epoch 470: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 52.4, 'spurious_decoded': 100.0}  [923 s]
+  epoch 480: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 53.2, 'spurious_decoded': 100.0}  [1006 s]
+  epoch 490: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 52.6, 'spurious_decoded': 100.0}  [835 s]
+  epoch 500: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 51.2, 'spurious_decoded': 100.0}  [975 s]
+final check: weights_equal=True, metrics_equal=True, log_identical_to_reproduction=False
+wrote results/dominoes_dynamics/dyn_mnist-cifar_p100_seed1_curve.csv (639 rows)
+         pair  corr  seed                          run  epochs_evaluated  last_epoch  decoded_0  decoded_last  original_last  gain_last  decoded_peak  epoch_of_peak  peak_gain  original_at_peak   t90  original_at_t90  decoded_at_t90  gap_at_t90 early_core_criterion_met  t90_stable  original_at_t90_stable  gap_at_t90_stable  original_within5_of_last_from                                                      note
+  mnist-cifar  0.99     1    dyn_mnist-cifar_p99_seed1                71       500.0       64.0          86.4            0.2       22.4          86.8          400.0       22.8               0.2 240.0              0.2            84.6        84.4                     True       350.0                     0.0               85.2                            0.0                                                       NaN
+  mnist-cifar  1.00     1   dyn_mnist-cifar_p100_seed1                71       500.0       62.6          51.2            0.0      -11.4          64.8           30.0        2.2               0.0   NaN              NaN             NaN         NaN                      NaN         NaN                     NaN                NaN                            0.0 Decoded(last) <= Decoded(0): t90 undefined; see peak_gain
+mnist-fashion  1.00     1 dyn_mnist-fashion_p100_seed1                71       500.0       86.8          93.4            0.0        6.6          94.0          480.0        7.2               0.0 370.0              0.0            93.0        93.0                     True       370.0                     0.0               93.0                            0.0                                                       NaN
+Traceback (most recent call last):
+  File "/home/rtiller/dfr-reproduction/dominoes/plot_dynamics.py", line 278, in <module>
+    main()
+  File "/home/rtiller/dfr-reproduction/dominoes/plot_dynamics.py", line 273, in main
+    figure_wga(summ, repro, os.path.join(args.results_dir, "dynamics_wga"))
+  File "/home/rtiller/dfr-reproduction/dominoes/plot_dynamics.py", line 194, in figure_wga
+    nseeds = int(summ[(summ.pair == pair) & np.isclose(summ["corr"], corr)].wga_count.max() or 0)
+ValueError: cannot convert float NaN to integer

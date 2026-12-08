@@ -1,0 +1,123 @@
+{
+  "run": "dyn_mnist-fashion_p100_seed2",
+  "pair": "mnist-fashion",
+  "corr": 1.0,
+  "variant": "original",
+  "seed": 2,
+  "epoch": 0.0,
+  "global_step": 0,
+  "lr": 0.01,
+  "snapshot": "/home/rtiller/dominoes_dynamics_snapshots/dyn_mnist-fashion_p100_seed2/ep0000.000.pt",
+  "torch": "2.14.0+cu126",
+  "sklearn": "1.7.2",
+  "init_matches_seed": true,
+  "train": {
+    "wga": 0.0,
+    "mean": 0.5,
+    "group_accs": [
+      1.0,
+      NaN,
+      NaN,
+      0.0
+    ]
+  },
+  "original": {
+    "wga": 0.0,
+    "mean": 0.5,
+    "group_accs": [
+      1.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "coreonly": {
+    "wga": 0.0,
+    "mean": 0.5,
+    "group_accs": [
+      1.0,
+      1.0,
+      0.0,
+      0.0
+    ]
+  },
+  "decoded": {
+    "wga": 0.898,
+    "mean": 0.914,
+    "group_accs": [
+      0.912,
+      0.94,
+      0.906,
+      0.898
+    ],
+    "C": 10.0,
+    "tune_wga": {
+      "0.1": 0.8,
+      "10.0": 0.8833333333333333,
+      "100.0": 0.8833333333333333,
+      "1000.0": 0.8833333333333333
+    },
+    "nonzero_coefs": 61
+  },
+  "decoded_by_C": {
+    "0.1": {
+      "wga": 0.864,
+      "mean": 0.886,
+      "group_accs": [
+        0.896,
+        0.882,
+        0.864,
+        0.902
+      ]
+    },
+    "10.0": {
+      "wga": 0.898,
+      "mean": 0.914,
+      "group_accs": [
+        0.912,
+        0.94,
+        0.906,
+        0.898
+      ]
+    },
+    "100.0": {
+      "wga": 0.896,
+      "mean": 0.911,
+      "group_accs": [
+        0.906,
+        0.938,
+        0.904,
+        0.896
+      ]
+    },
+    "1000.0": {
+      "wga": 0.896,
+      "mean": 0.9105,
+      "group_accs": [
+        0.904,
+        0.938,
+        0.904,
+        0.896
+      ]
+    }
+  },
+  "spurious_decoded": {
+    "wga": 0.988,
+    "mean": 0.989,
+    "group_accs": [
+      0.988,
+      0.99,
+      0.99,
+      0.988
+    ],
+    "C": 10.0,
+    "tune_wga": {
+      "0.1": 0.9166666666666666,
+      "10.0": 0.9733333333333334,
+      "100.0": 0.9666666666666667,
+      "1000.0": 0.9666666666666667
+    },
+    "nonzero_coefs": 51
+  },
+  "eval_seconds": 79.9
+}

@@ -1,0 +1,1 @@
+trained dyn_mnist-cifar_p100_seed3: 14.6 min of training (500 epochs)

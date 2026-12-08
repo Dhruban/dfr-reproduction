@@ -1,0 +1,122 @@
+{
+  "run": "dyn_mnist-cifar_p99_seed2",
+  "pair": "mnist-cifar",
+  "corr": 0.99,
+  "variant": "original",
+  "seed": 2,
+  "epoch": 100.0,
+  "global_step": 25000,
+  "lr": 0.009045084971874739,
+  "snapshot": "/home/rtiller/dominoes_dynamics_snapshots/dyn_mnist-cifar_p99_seed2/ep0100.000.pt",
+  "torch": "2.14.0+cu126",
+  "sklearn": "1.7.2",
+  "train": {
+    "wga": 1.0,
+    "mean": 1.0,
+    "group_accs": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "original": {
+    "wga": 0.0,
+    "mean": 0.503000020980835,
+    "group_accs": [
+      1.0,
+      0.012000000104308128,
+      0.0,
+      1.0
+    ]
+  },
+  "coreonly": {
+    "wga": 0.0,
+    "mean": 0.5009999871253967,
+    "group_accs": [
+      0.0,
+      0.004000000189989805,
+      1.0,
+      1.0
+    ]
+  },
+  "decoded": {
+    "wga": 0.79,
+    "mean": 0.8285,
+    "group_accs": [
+      0.79,
+      0.836,
+      0.848,
+      0.84
+    ],
+    "C": 10.0,
+    "tune_wga": {
+      "0.1": 0.7,
+      "10.0": 0.764,
+      "100.0": 0.764,
+      "1000.0": 0.76
+    },
+    "nonzero_coefs": 55
+  },
+  "decoded_by_C": {
+    "0.1": {
+      "wga": 0.76,
+      "mean": 0.7965,
+      "group_accs": [
+        0.76,
+        0.776,
+        0.806,
+        0.844
+      ]
+    },
+    "10.0": {
+      "wga": 0.79,
+      "mean": 0.8285,
+      "group_accs": [
+        0.79,
+        0.836,
+        0.848,
+        0.84
+      ]
+    },
+    "100.0": {
+      "wga": 0.8,
+      "mean": 0.832,
+      "group_accs": [
+        0.8,
+        0.844,
+        0.844,
+        0.84
+      ]
+    },
+    "1000.0": {
+      "wga": 0.802,
+      "mean": 0.832,
+      "group_accs": [
+        0.802,
+        0.844,
+        0.842,
+        0.84
+      ]
+    }
+  },
+  "spurious_decoded": {
+    "wga": 1.0,
+    "mean": 1.0,
+    "group_accs": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "C": 100.0,
+    "tune_wga": {
+      "0.1": 0.996,
+      "10.0": 0.996,
+      "100.0": 1.0,
+      "1000.0": 1.0
+    },
+    "nonzero_coefs": 40
+  },
+  "eval_seconds": 85.8
+}

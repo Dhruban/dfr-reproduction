@@ -1,0 +1,1 @@
+trained dom_mnist-mnist_coreonly_seed3: 18.3 min of training (500 epochs)

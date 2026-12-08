@@ -1,0 +1,8 @@
+[Sun Dec  6 16:14:20 EST 2026] job 407122 on gl3222.arc-ts.umich.edu, 8 CPUs; mode=snap run=dyn_mnist-cifar_p99_seed1 shard=1/2
+dyn_mnist-cifar_p99_seed1: 5 P0 epochs in this job (1/2), 5 to do; R=10 val resamples, B=2000 test resamples, 8 workers
+  epoch 1: decoded 62.8 (stored match: True); sd test-boot 1.8, val-boot 1.4, total 1.1; eff. rank 1.9, CKA(init) 0.25; max fit 0.4 s  [11 s]
+  epoch 30: decoded 75.0 (stored match: True); sd test-boot 1.4, val-boot 0.7, total 1.7; eff. rank 1.2, CKA(init) 0.17; max fit 1.1 s  [11 s]
+  epoch 100: decoded 69.2 (stored match: True); sd test-boot 2.1, val-boot 1.4, total 2.2; eff. rank 1.3, CKA(init) 0.24; max fit 5.3 s  [27 s]
+  epoch 300: decoded 84.6 (stored match: True); sd test-boot 1.3, val-boot 0.6, total 1.3; eff. rank 1.0, CKA(init) 0.20; max fit 41.7 s  [126 s]
+  epoch 500: decoded 86.4 (stored match: True); sd test-boot 1.2, val-boot 0.8, total 0.8; eff. rank 1.0, CKA(init) 0.19; max fit 65.9 s  [194 s]
+[Sun Dec  6 16:20:46 EST 2026] done

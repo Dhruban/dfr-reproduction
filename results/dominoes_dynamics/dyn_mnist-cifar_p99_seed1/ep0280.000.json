@@ -1,0 +1,121 @@
+{
+  "run": "dyn_mnist-cifar_p99_seed1",
+  "pair": "mnist-cifar",
+  "corr": 0.99,
+  "variant": "original",
+  "seed": 1,
+  "epoch": 280.0,
+  "global_step": 70000,
+  "lr": 0.004063093427071374,
+  "snapshot": "/home/rtiller/dominoes_dynamics_snapshots/dyn_mnist-cifar_p99_seed1/ep0280.000.pt",
+  "torch": "2.14.0+cu126",
+  "sklearn": "1.7.2",
+  "train": {
+    "wga": 1.0,
+    "mean": 1.0,
+    "group_accs": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "original": {
+    "wga": 0.0,
+    "mean": 0.5019999742507935,
+    "group_accs": [
+      1.0,
+      0.00800000037997961,
+      0.0,
+      1.0
+    ]
+  },
+  "coreonly": {
+    "wga": 0.0,
+    "mean": 0.5,
+    "group_accs": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "decoded": {
+    "wga": 0.824,
+    "mean": 0.8415,
+    "group_accs": [
+      0.842,
+      0.854,
+      0.846,
+      0.824
+    ],
+    "C": 10.0,
+    "tune_wga": {
+      "0.1": 0.536,
+      "10.0": 0.8,
+      "100.0": 0.788,
+      "1000.0": 0.788
+    },
+    "nonzero_coefs": 46
+  },
+  "decoded_by_C": {
+    "0.1": {
+      "wga": 0.73,
+      "mean": 0.7805,
+      "group_accs": [
+        0.73,
+        0.744,
+        0.772,
+        0.876
+      ]
+    },
+    "10.0": {
+      "wga": 0.824,
+      "mean": 0.8415,
+      "group_accs": [
+        0.842,
+        0.854,
+        0.846,
+        0.824
+      ]
+    },
+    "100.0": {
+      "wga": 0.828,
+      "mean": 0.8485,
+      "group_accs": [
+        0.852,
+        0.854,
+        0.86,
+        0.828
+      ]
+    },
+    "1000.0": {
+      "wga": 0.828,
+      "mean": 0.849,
+      "group_accs": [
+        0.852,
+        0.854,
+        0.862,
+        0.828
+      ]
+    }
+  },
+  "spurious_decoded": {
+    "wga": 0.998,
+    "mean": 0.9995,
+    "group_accs": [
+      1.0,
+      1.0,
+      0.998,
+      1.0
+    ],
+    "C": 10.0,
+    "tune_wga": {
+      "0.1": 0.996,
+      "10.0": 1.0,
+      "100.0": 1.0,
+      "1000.0": 1.0
+    },
+    "nonzero_coefs": 31
+  }
+}

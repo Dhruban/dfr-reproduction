@@ -1,0 +1,10 @@
+[Sun Dec  6 22:47:46 EST 2026] job 407149 on gl3034.arc-ts.umich.edu, 2 CPUs; run=dyn_mnist-cifar_p100_seed3 epochs=e20 extras=light shard=2/4 final=0 device=cpu snapshots=/home/rtiller/dominoes_dynamics_snapshots/dyn_mnist-cifar_p100_seed3
+dyn_mnist-cifar_p100_seed3: 29 snapshots selected, 12 already evaluated, 17 to do, 7 of them in shard 2/4 (device cpu, 2 threads; diagnostics at epochs [0, 100, 260, 500])
+  epoch 5: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 60.4}  [75 s]
+  epoch 60: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 60.2}  [166 s]
+  epoch 140: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 59.6}  [327 s]
+  epoch 220: worst-group (%) {'original': 0.0, 'coreonly': 4.8, 'decoded': 59.2}  [480 s]
+  epoch 300: worst-group (%) {'original': 0.0, 'coreonly': 52.4, 'decoded': 62.8}  [480 s]
+  epoch 380: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 54.8}  [454 s]
+  epoch 460: worst-group (%) {'original': 0.0, 'coreonly': 0.4, 'decoded': 55.6}  [499 s]
+[Sun Dec  6 23:29:25 EST 2026] done dyn_mnist-cifar_p100_seed3 shard 2/4

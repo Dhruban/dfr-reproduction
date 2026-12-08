@@ -1,0 +1,8 @@
+[Sun Dec  6 16:21:07 EST 2026] job 407124 on gl3095.arc-ts.umich.edu, 8 CPUs; mode=snap run=dyn_mnist-fashion_p100_seed1 shard=1/2
+dyn_mnist-fashion_p100_seed1: 5 P0 epochs in this job (1/2), 5 to do; R=10 val resamples, B=2000 test resamples, 8 workers
+  epoch 1: decoded 85.8 (stored match: True); sd test-boot 1.5, val-boot 1.6, total 2.3; eff. rank 1.5, CKA(init) 0.46; max fit 0.7 s  [11 s]
+  epoch 30: decoded 90.6 (stored match: True); sd test-boot 1.2, val-boot 1.2, total 1.5; eff. rank 1.2, CKA(init) 0.42; max fit 3.8 s  [20 s]
+  epoch 100: decoded 88.8 (stored match: True); sd test-boot 1.1, val-boot 1.0, total 1.4; eff. rank 1.1, CKA(init) 0.46; max fit 64.4 s  [207 s]
+  epoch 300: decoded 92.0 (stored match: True); sd test-boot 0.9, val-boot 0.7, total 1.2; eff. rank 1.0, CKA(init) 0.39; max fit 115.2 s  [330 s]
+  epoch 500: decoded 93.4 (stored match: True); sd test-boot 0.9, val-boot 0.4, total 1.0; eff. rank 1.0, CKA(init) 0.39; max fit 113.3 s  [202 s]
+[Sun Dec  6 16:34:14 EST 2026] done

@@ -1,0 +1,50 @@
+{
+  "run": "dom_mnist-cifar_coreonly_seed1",
+  "pair": "mnist-cifar",
+  "corr": 0.95,
+  "variant": "coreonly",
+  "seed": 1,
+  "epochs_trained": 500,
+  "epochs_planned": 500,
+  "train_minutes": 14.3,
+  "group_counts": {
+    "train": [
+      3800,
+      200,
+      200,
+      3800
+    ],
+    "val": [
+      500,
+      500,
+      500,
+      500
+    ],
+    "test": [
+      500,
+      500,
+      500,
+      500
+    ]
+  },
+  "train": {
+    "wga": 1.0,
+    "mean": 1.0,
+    "group_accs": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "original": {
+    "wga": 0.9279999732971191,
+    "mean": 0.9409999847412109,
+    "group_accs": [
+      0.9279999732971191,
+      0.9419999718666077,
+      0.9520000219345093,
+      0.9419999718666077
+    ]
+  }
+}

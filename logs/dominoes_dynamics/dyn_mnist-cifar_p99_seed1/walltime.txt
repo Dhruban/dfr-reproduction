@@ -1,0 +1,1 @@
+trained dyn_mnist-cifar_p99_seed1: 15.9 min of training (500 epochs)

@@ -1,0 +1,19 @@
+[Sat Dec  5 11:33:23 EST 2026] job 356408 on gl3131.arc-ts.umich.edu, 8 CPUs; run=dyn_mnist-cifar_p100_seed1 epochs=all device=cpu
+dyn_mnist-cifar_p100_seed1: 71 snapshots selected, 35 already evaluated, 36 to do (device cpu, 8 threads)
+  epoch 150: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 57.2, 'spurious_decoded': 99.8}  [941 s]
+  epoch 160: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 55.6, 'spurious_decoded': 100.0}  [915 s]
+  epoch 170: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 56.0, 'spurious_decoded': 100.0}  [818 s]
+  epoch 180: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 55.2, 'spurious_decoded': 99.8}  [872 s]
+  epoch 190: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 55.4, 'spurious_decoded': 100.0}  [854 s]
+  epoch 200: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 56.6, 'spurious_decoded': 100.0}  [863 s]
+  epoch 210: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 52.8, 'spurious_decoded': 100.0}  [845 s]
+  epoch 220: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 54.4, 'spurious_decoded': 100.0}  [949 s]
+  epoch 230: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 52.8, 'spurious_decoded': 100.0}  [903 s]
+  epoch 240: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 58.2, 'spurious_decoded': 100.0}  [717 s]
+  epoch 250: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 56.2, 'spurious_decoded': 100.0}  [883 s]
+  epoch 260: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 55.8, 'spurious_decoded': 100.0}  [922 s]
+  epoch 270: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 56.2, 'spurious_decoded': 99.8}  [943 s]
+  epoch 280: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 55.4, 'spurious_decoded': 100.0}  [940 s]
+  epoch 290: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 56.8, 'spurious_decoded': 100.0}  [890 s]
+  epoch 300: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 54.6, 'spurious_decoded': 100.0}  [745 s]
+[2026-12-05T15:33:52.006] error: *** JOB 356408 ON gl3131 CANCELLED AT 2026-12-05T15:33:52 DUE TO TIME LIMIT ***

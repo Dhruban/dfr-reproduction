@@ -1,0 +1,5 @@
+[2026-12-02 10:41:50] GPU: Tesla V100-PCIE-16GB; torch 2.14.0+cu126
+[2026-12-02 10:41:58] data mnist-mnist corr=0.99 variant=original seed=1: group counts {'train': [4995, 50, 47, 4682], 'val': [610, 610, 610, 610], 'test': [504, 504, 504, 504]}
+[2026-12-02 10:42:02] epoch 1/5 lr 9.05e-03 train loss 0.0975 acc 0.9661 | val worst 0.1443 mean 0.6955 groups [0.99, 0.144, 0.648, 1.0] | 3.76 s/epoch
+[2026-12-02 10:42:10] epoch 5/5 lr 0.00e+00 train loss 0.0030 acc 0.9996 | val worst 0.8836 mean 0.9488 groups [0.997, 0.915, 0.884, 1.0] | 2.07 s/epoch
+[2026-12-02 10:42:10] trained dom_mnist-mnist_p99_ep5_seed1: 0.2 min of training (5 epochs)

@@ -1,0 +1,1 @@
+trained dyn_mnist-cifar_coreonly_seed2: 14.3 min of training (500 epochs)

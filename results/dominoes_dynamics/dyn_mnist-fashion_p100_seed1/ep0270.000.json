@@ -1,0 +1,121 @@
+{
+  "run": "dyn_mnist-fashion_p100_seed1",
+  "pair": "mnist-fashion",
+  "corr": 1.0,
+  "variant": "original",
+  "seed": 1,
+  "epoch": 270.0,
+  "global_step": 81000,
+  "lr": 0.004373333832178477,
+  "snapshot": "/home/rtiller/dominoes_dynamics_snapshots/dyn_mnist-fashion_p100_seed1/ep0270.000.pt",
+  "torch": "2.14.0+cu126",
+  "sklearn": "1.7.2",
+  "train": {
+    "wga": 1.0,
+    "mean": 1.0,
+    "group_accs": [
+      1.0,
+      NaN,
+      NaN,
+      1.0
+    ]
+  },
+  "original": {
+    "wga": 0.0,
+    "mean": 0.5,
+    "group_accs": [
+      1.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "coreonly": {
+    "wga": 0.0,
+    "mean": 0.5,
+    "group_accs": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "decoded": {
+    "wga": 0.906,
+    "mean": 0.9285,
+    "group_accs": [
+      0.936,
+      0.942,
+      0.93,
+      0.906
+    ],
+    "C": 100.0,
+    "tune_wga": {
+      "0.1": 0.82,
+      "10.0": 0.9166666666666666,
+      "100.0": 0.9233333333333333,
+      "1000.0": 0.92
+    },
+    "nonzero_coefs": 54
+  },
+  "decoded_by_C": {
+    "0.1": {
+      "wga": 0.86,
+      "mean": 0.8865,
+      "group_accs": [
+        0.872,
+        0.888,
+        0.86,
+        0.926
+      ]
+    },
+    "10.0": {
+      "wga": 0.906,
+      "mean": 0.9255,
+      "group_accs": [
+        0.94,
+        0.93,
+        0.926,
+        0.906
+      ]
+    },
+    "100.0": {
+      "wga": 0.906,
+      "mean": 0.9285,
+      "group_accs": [
+        0.936,
+        0.942,
+        0.93,
+        0.906
+      ]
+    },
+    "1000.0": {
+      "wga": 0.904,
+      "mean": 0.9265,
+      "group_accs": [
+        0.936,
+        0.942,
+        0.924,
+        0.904
+      ]
+    }
+  },
+  "spurious_decoded": {
+    "wga": 1.0,
+    "mean": 1.0,
+    "group_accs": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "C": 0.1,
+    "tune_wga": {
+      "0.1": 1.0,
+      "10.0": 0.9966666666666667,
+      "100.0": 0.9966666666666667,
+      "1000.0": 1.0
+    },
+    "nonzero_coefs": 19
+  }
+}
