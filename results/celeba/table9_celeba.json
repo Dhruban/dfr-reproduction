@@ -1,0 +1,173 @@
+{
+  "per_seed": {
+    "base": {
+      "1": {
+        "group_acc": {
+          "nonblond_female": 96.4,
+          "nonblond_male": 99.47,
+          "blond_female": 81.77,
+          "blond_male": 39.44
+        },
+        "worst": 39.44,
+        "mean_adjusted": 95.12,
+        "mean_plain": 95.23
+      }
+    },
+    "dfr_tr": {
+      "1": {
+        "group_acc": {
+          "nonblond_female": 84.81,
+          "nonblond_male": 92.33,
+          "blond_female": 96.49,
+          "blond_male": 81.67
+        },
+        "worst": 81.67,
+        "mean_adjusted": 89.51,
+        "mean_plain": 89.07,
+        "hypers_C_w0_w1": [
+          0.01,
+          1.0,
+          100.0
+        ]
+      }
+    },
+    "dfr_val": {
+      "1": {
+        "group_acc": {
+          "nonblond_female": 88.59,
+          "nonblond_male": 91.51,
+          "blond_female": 95.93,
+          "blond_male": 87.78
+        },
+        "worst": 87.78,
+        "mean_adjusted": 90.81,
+        "mean_plain": 90.6,
+        "hypers_C_w0_w1": [
+          0.1,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "base_nm": {
+      "1": {
+        "group_acc": {
+          "nonblond_female": 96.25,
+          "nonblond_male": 99.91,
+          "blond_female": 82.58,
+          "blond_male": 21.67
+        },
+        "worst": 21.67,
+        "mean_adjusted": 95.2,
+        "mean_plain": 95.26
+      }
+    },
+    "dfr_tr_nm": {
+      "1": {
+        "group_acc": {
+          "nonblond_female": 91.97,
+          "nonblond_male": 91.28,
+          "blond_female": 92.18,
+          "blond_male": 90.56
+        },
+        "worst": 90.56,
+        "mean_adjusted": 91.71,
+        "mean_plain": 91.72,
+        "hypers_C_w0_w1": [
+          0.3,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "dfr_val_nm": {
+      "1": {
+        "group_acc": {
+          "nonblond_female": 89.81,
+          "nonblond_male": 90.76,
+          "blond_female": 94.56,
+          "blond_male": 87.78
+        },
+        "worst": 87.78,
+        "mean_adjusted": 90.85,
+        "mean_plain": 90.74,
+        "hypers_C_w0_w1": [
+          0.3,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "dfr_tr_nm_nocw": {
+      "1": {
+        "group_acc": {
+          "nonblond_female": 92.03,
+          "nonblond_male": 91.37,
+          "blond_female": 92.06,
+          "blond_male": 91.11
+        },
+        "worst": 91.11,
+        "mean_adjusted": 91.76,
+        "mean_plain": 91.78,
+        "hypers_C_w0_w1": [
+          0.3,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "pilots": {
+    "pilot_seed1_dfr.pkl": {
+      "base": {
+        "group_acc": {
+          "nonblond_female": 95.14,
+          "nonblond_male": 99.46,
+          "blond_female": 91.17,
+          "blond_male": 47.22
+        },
+        "worst": 47.22,
+        "mean_adjusted": 95.95,
+        "mean_plain": 95.84
+      },
+      "dfr_tr": {
+        "group_acc": {
+          "nonblond_female": 91.03,
+          "nonblond_male": 92.53,
+          "blond_female": 95.2,
+          "blond_male": 89.44
+        },
+        "worst": 89.44,
+        "mean_adjusted": 92.22,
+        "mean_plain": 92.1,
+        "hypers_C_w0_w1": [
+          0.3,
+          1.0,
+          1.0
+        ]
+      },
+      "dfr_val": {
+        "group_acc": {
+          "nonblond_female": 89.65,
+          "nonblond_male": 92.69,
+          "blond_female": 95.6,
+          "blond_male": 87.22
+        },
+        "worst": 87.22,
+        "mean_adjusted": 91.71,
+        "mean_plain": 91.51,
+        "hypers_C_w0_w1": [
+          0.7,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "train_group_weights": [
+    0.440063,
+    0.41085,
+    0.140566,
+    0.008521
+  ]
+}
