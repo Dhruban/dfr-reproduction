@@ -5,15 +5,15 @@
  & \multicolumn{2}{c}{Original paper (Table 9)} & \multicolumn{2}{c}{Ours} \\
 Method & Worst (\%) & Mean (\%) & Worst (\%) & Mean (\%) \\
 \hline
-Base (ERM) & 46.9 $\pm$ 2.8 & 95.3 $\pm$ 0.0 & 39.4 & 95.1 \\
-$\mathrm{DFR}^{\mathrm{Tr}}_{\mathrm{Tr}}$ & 80.7 $\pm$ 2.4 & 90.6 $\pm$ 0.7 & 81.7 & 89.5 \\
-$\mathrm{DFR}^{\mathrm{Val}}_{\mathrm{Tr}}$ & 88.3 $\pm$ 1.1 & 91.3 $\pm$ 0.3 & 87.8 & 90.8 \\
+Base (ERM) & 46.9 $\pm$ 2.8 & 95.3 $\pm$ 0.0 & 42.2 $\pm$ 2.9 & 95.2 $\pm$ 0.0 \\
+$\mathrm{DFR}^{\mathrm{Tr}}_{\mathrm{Tr}}$ & 80.7 $\pm$ 2.4 & 90.6 $\pm$ 0.7 & 81.3 $\pm$ 1.6 & 90.1 $\pm$ 0.8 \\
+$\mathrm{DFR}^{\mathrm{Val}}_{\mathrm{Tr}}$ & 88.3 $\pm$ 1.1 & 91.3 $\pm$ 0.3 & 88.3 $\pm$ 0.7 & 91.1 $\pm$ 0.3 \\
 \hline
-Base (ERM), trained without the minority group & 21.7 $\pm$ 3.2 & 95.2 $\pm$ 0.1 & 21.7 & 95.2 \\
-$\mathrm{DFR}^{\mathrm{Tr}}_{\mathrm{Tr\text{-}NM}}$ & 89.0 $\pm$ 1.1 & 91.6 $\pm$ 0.4 & 90.6 & 91.7 \\
-\quad same, class weights not tuned & -- & -- & 91.1 & 91.8 \\
+Base (ERM), trained without the minority group & 21.7 $\pm$ 3.2 & 95.2 $\pm$ 0.1 & 21.7 $\pm$ 4.7 & 95.2 $\pm$ 0.2 \\
+$\mathrm{DFR}^{\mathrm{Tr}}_{\mathrm{Tr\text{-}NM}}$ & 89.0 $\pm$ 1.1 & 91.6 $\pm$ 0.4 & 88.4 $\pm$ 1.7 & 91.4 $\pm$ 0.9 \\
+\quad same, class weights not tuned & -- & -- & 88.3 $\pm$ 2.2 & 91.6 $\pm$ 0.6 \\
 \hline
 \end{tabular}
-\caption{CelebA worst-group and mean test accuracy of the ERM base models and the DFR variants. \textbf{Left: Table~9 of the original paper} (mean $\pm$ std over 5 runs). \textbf{Right: ours} (1 seed), with the authors' \texttt{dfr\_evaluate\_spurious.py}. Mean accuracy weights the four groups by their training-set proportions, as in the paper.}
+\caption{CelebA worst-group and mean test accuracy of the ERM base models and the DFR variants. \textbf{Left: Table~9 of the original paper} (mean $\pm$ std over 5 runs). \textbf{Right: ours} (5--5 seeds, mean $\pm$ std), with the authors' \texttt{dfr\_evaluate\_spurious.py}. Mean accuracy weights the four groups by their training-set proportions, as in the paper.}
 \label{tab:table9_celeba}
 \end{table}
