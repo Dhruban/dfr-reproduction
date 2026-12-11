@@ -1,0 +1,1 @@
+trained dom_mnist-cifar_coreonly_seed1: 14.3 min of training (500 epochs)

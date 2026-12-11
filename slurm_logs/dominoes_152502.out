@@ -1,0 +1,21 @@
+[Thu Dec  3 04:57:44 EST 2026] job 152502 on gl1000.arc-ts.umich.edu, GPU: Tesla V100-PCIE-16GB
+SEED=3 EPOCHS=500 IDS="10"
+id 10: ok
+memory.used [MiB], memory.total [MiB]
+0 MiB, 16384 MiB
+== dom_mnist-cifar_p95_seed3
+[2026-12-03 05:11:57] epoch 490/500 lr 9.87e-06 train loss 0.0007 acc 1.0000 | val worst 0.5220 mean 0.7900 groups [0.994, 0.658, 0.522, 0.986] | 1.65 s/epoch
+[2026-12-03 05:12:14] epoch 500/500 lr 0.00e+00 train loss 0.0008 acc 1.0000 | val worst 0.5200 mean 0.7865 groups [0.994, 0.644, 0.52, 0.988] | 1.70 s/epoch
+[2026-12-03 05:12:14] trained dom_mnist-cifar_p95_seed3: 14.4 min of training (500 epochs)
+      dataset  correlation  n_seeds  paper_original  original  paper_coreonly  coreonly  paper_decoded  decoded  paper_optimal  optimal
+  mnist-mnist         1.00        3               0       0.0               0       0.0             99     99.6            100     99.7
+  mnist-mnist         0.99        3              99      99.1              99      99.3             99     99.3            100     99.7
+  mnist-mnist         0.95        3              99      99.5             100      99.7             99     99.5            100     99.7
+mnist-fashion         1.00        3               0       0.0               0       0.0             90     92.9             97     95.9
+mnist-fashion         0.99        3              72      57.1              78      56.9             94     93.1             97     95.9
+mnist-fashion         0.95        3              83      84.7              92      93.4             95     94.9             97     95.9
+  mnist-cifar         1.00        3               0       0.0               0       0.0             62     58.9             90     93.0
+  mnist-cifar         0.99        3               0       0.1              62       0.2             81     86.8             90     93.0
+  mnist-cifar         0.95        3              82      55.5              85      62.7             90     91.1             90     93.0
+wrote results/dominoes/figure2_ours.pdf/.png
+[Thu Dec  3 05:12:33 EST 2026] job finished (fail=0)

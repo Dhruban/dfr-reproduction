@@ -1,0 +1,122 @@
+{
+  "run": "dyn_mnist-cifar_p100_seed2",
+  "pair": "mnist-cifar",
+  "corr": 1.0,
+  "variant": "original",
+  "seed": 2,
+  "epoch": 260.0,
+  "global_step": 65000,
+  "lr": 0.004686047402353432,
+  "snapshot": "/home/rtiller/dominoes_dynamics_snapshots/dyn_mnist-cifar_p100_seed2/ep0260.000.pt",
+  "torch": "2.14.0+cu126",
+  "sklearn": "1.7.2",
+  "train": {
+    "wga": 1.0,
+    "mean": 1.0,
+    "group_accs": [
+      1.0,
+      NaN,
+      NaN,
+      1.0
+    ]
+  },
+  "original": {
+    "wga": 0.0,
+    "mean": 0.5005000233650208,
+    "group_accs": [
+      1.0,
+      0.0020000000949949026,
+      0.0,
+      1.0
+    ]
+  },
+  "coreonly": {
+    "wga": 0.0,
+    "mean": 0.5,
+    "group_accs": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "decoded": {
+    "wga": 0.588,
+    "mean": 0.613,
+    "group_accs": [
+      0.588,
+      0.624,
+      0.606,
+      0.634
+    ],
+    "C": 10.0,
+    "tune_wga": {
+      "0.1": 0.288,
+      "10.0": 0.604,
+      "100.0": 0.6,
+      "1000.0": 0.592
+    },
+    "nonzero_coefs": 23
+  },
+  "decoded_by_C": {
+    "0.1": {
+      "wga": 0.432,
+      "mean": 0.5675,
+      "group_accs": [
+        0.432,
+        0.57,
+        0.698,
+        0.57
+      ]
+    },
+    "10.0": {
+      "wga": 0.588,
+      "mean": 0.613,
+      "group_accs": [
+        0.588,
+        0.624,
+        0.606,
+        0.634
+      ]
+    },
+    "100.0": {
+      "wga": 0.59,
+      "mean": 0.6185,
+      "group_accs": [
+        0.59,
+        0.632,
+        0.622,
+        0.63
+      ]
+    },
+    "1000.0": {
+      "wga": 0.586,
+      "mean": 0.62,
+      "group_accs": [
+        0.586,
+        0.636,
+        0.628,
+        0.63
+      ]
+    }
+  },
+  "spurious_decoded": {
+    "wga": 0.998,
+    "mean": 0.9995,
+    "group_accs": [
+      1.0,
+      0.998,
+      1.0,
+      1.0
+    ],
+    "C": 0.1,
+    "tune_wga": {
+      "0.1": 1.0,
+      "10.0": 1.0,
+      "100.0": 1.0,
+      "1000.0": 1.0
+    },
+    "nonzero_coefs": 26
+  },
+  "eval_seconds": 709.7
+}

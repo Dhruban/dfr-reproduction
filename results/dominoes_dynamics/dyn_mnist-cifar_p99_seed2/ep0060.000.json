@@ -1,0 +1,62 @@
+{
+  "run": "dyn_mnist-cifar_p99_seed2",
+  "pair": "mnist-cifar",
+  "corr": 0.99,
+  "variant": "original",
+  "seed": 2,
+  "epoch": 60.0,
+  "global_step": 15000,
+  "lr": 0.009648882429441261,
+  "snapshot": "/home/rtiller/dominoes_dynamics_snapshots/dyn_mnist-cifar_p99_seed2/ep0060.000.pt",
+  "torch": "2.14.0+cu126",
+  "sklearn": "1.7.2",
+  "train": {
+    "wga": 1.0,
+    "mean": 1.0,
+    "group_accs": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "original": {
+    "wga": 0.0,
+    "mean": 0.5005000233650208,
+    "group_accs": [
+      1.0,
+      0.0020000000949949026,
+      0.0,
+      1.0
+    ]
+  },
+  "coreonly": {
+    "wga": 0.0,
+    "mean": 0.5005000233650208,
+    "group_accs": [
+      0.0,
+      0.0020000000949949026,
+      1.0,
+      1.0
+    ]
+  },
+  "decoded": {
+    "wga": 0.724,
+    "mean": 0.772,
+    "group_accs": [
+      0.724,
+      0.798,
+      0.78,
+      0.786
+    ],
+    "C": 100.0,
+    "tune_wga": {
+      "0.1": 0.664,
+      "10.0": 0.756,
+      "100.0": 0.76,
+      "1000.0": 0.76
+    },
+    "nonzero_coefs": 64
+  },
+  "eval_seconds": 98.3
+}

@@ -1,0 +1,67 @@
+{
+  "final": "logs/dominoes_dynamics/dyn_mnist-cifar_p99_seed3/final_checkpoint.pt",
+  "snapshot": "/home/rtiller/dominoes_dynamics_snapshots/dyn_mnist-cifar_p99_seed3/ep0500.000.pt",
+  "weights_equal": true,
+  "final_metrics": {
+    "train": {
+      "wga": 1.0,
+      "mean": 1.0,
+      "group_accs": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "original": {
+      "wga": 0.0,
+      "mean": 0.5024999976158142,
+      "group_accs": [
+        1.0,
+        0.009999999776482582,
+        0.0,
+        1.0
+      ]
+    },
+    "coreonly": {
+      "wga": 0.00800000037997961,
+      "mean": 0.5040000081062317,
+      "group_accs": [
+        0.00800000037997961,
+        0.00800000037997961,
+        1.0,
+        1.0
+      ]
+    },
+    "decoded": {
+      "wga": 0.868,
+      "mean": 0.884,
+      "group_accs": [
+        0.902,
+        0.868,
+        0.868,
+        0.898
+      ],
+      "C": 100.0,
+      "tune_wga": {
+        "0.1": 0.56,
+        "10.0": 0.848,
+        "100.0": 0.86,
+        "1000.0": 0.86
+      },
+      "nonzero_coefs": 61
+    }
+  },
+  "metrics_equal": true,
+  "log_epochs_compared": 51,
+  "log_identical_to_reproduction": false,
+  "val_wga_abs_diff_max": 0.082,
+  "val_wga_abs_diff_mean": 0.007098039215686274,
+  "reproduction_run": "dom_mnist-cifar_p99_seed3",
+  "wga_this_minus_reproduction": {
+    "original": 0.0,
+    "coreonly": 0.00800000037997961,
+    "decoded": 0.0020000000000000018,
+    "train": 0.0
+  }
+}

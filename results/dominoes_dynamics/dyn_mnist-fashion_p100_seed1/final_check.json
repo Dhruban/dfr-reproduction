@@ -1,0 +1,67 @@
+{
+  "final": "logs/dominoes_dynamics/dyn_mnist-fashion_p100_seed1/final_checkpoint.pt",
+  "snapshot": "/home/rtiller/dominoes_dynamics_snapshots/dyn_mnist-fashion_p100_seed1/ep0500.000.pt",
+  "weights_equal": true,
+  "final_metrics": {
+    "train": {
+      "wga": 1.0,
+      "mean": 1.0,
+      "group_accs": [
+        1.0,
+        NaN,
+        NaN,
+        1.0
+      ]
+    },
+    "original": {
+      "wga": 0.0,
+      "mean": 0.5,
+      "group_accs": [
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "coreonly": {
+      "wga": 0.0,
+      "mean": 0.5,
+      "group_accs": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    "decoded": {
+      "wga": 0.934,
+      "mean": 0.944,
+      "group_accs": [
+        0.95,
+        0.946,
+        0.946,
+        0.934
+      ],
+      "C": 100.0,
+      "tune_wga": {
+        "0.1": 0.8633333333333333,
+        "10.0": 0.9166666666666666,
+        "100.0": 0.93,
+        "1000.0": 0.9266666666666666
+      },
+      "nonzero_coefs": 56
+    }
+  },
+  "metrics_equal": true,
+  "log_epochs_compared": 51,
+  "log_identical_to_reproduction": false,
+  "val_wga_abs_diff_max": 0.0033,
+  "val_wga_abs_diff_mean": 0.0002941176470588235,
+  "reproduction_run": "dom_mnist-fashion_p100_seed1",
+  "wga_this_minus_reproduction": {
+    "original": 0.0,
+    "coreonly": 0.0,
+    "decoded": -0.005999999999999894,
+    "train": 0.0
+  }
+}

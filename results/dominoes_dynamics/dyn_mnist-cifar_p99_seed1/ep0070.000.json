@@ -1,0 +1,121 @@
+{
+  "run": "dyn_mnist-cifar_p99_seed1",
+  "pair": "mnist-cifar",
+  "corr": 0.99,
+  "variant": "original",
+  "seed": 1,
+  "epoch": 70.0,
+  "global_step": 17500,
+  "lr": 0.0095241352623301,
+  "snapshot": "/home/rtiller/dominoes_dynamics_snapshots/dyn_mnist-cifar_p99_seed1/ep0070.000.pt",
+  "torch": "2.14.0+cu126",
+  "sklearn": "1.7.2",
+  "train": {
+    "wga": 1.0,
+    "mean": 1.0,
+    "group_accs": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "original": {
+    "wga": 0.0,
+    "mean": 0.5,
+    "group_accs": [
+      1.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "coreonly": {
+    "wga": 0.0,
+    "mean": 0.5005000233650208,
+    "group_accs": [
+      0.0020000000949949026,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "decoded": {
+    "wga": 0.754,
+    "mean": 0.7725,
+    "group_accs": [
+      0.754,
+      0.776,
+      0.776,
+      0.784
+    ],
+    "C": 1000.0,
+    "tune_wga": {
+      "0.1": 0.652,
+      "10.0": 0.732,
+      "100.0": 0.74,
+      "1000.0": 0.748
+    },
+    "nonzero_coefs": 64
+  },
+  "decoded_by_C": {
+    "0.1": {
+      "wga": 0.72,
+      "mean": 0.7445,
+      "group_accs": [
+        0.746,
+        0.72,
+        0.74,
+        0.772
+      ]
+    },
+    "10.0": {
+      "wga": 0.76,
+      "mean": 0.775,
+      "group_accs": [
+        0.76,
+        0.78,
+        0.778,
+        0.782
+      ]
+    },
+    "100.0": {
+      "wga": 0.756,
+      "mean": 0.7725,
+      "group_accs": [
+        0.756,
+        0.776,
+        0.776,
+        0.782
+      ]
+    },
+    "1000.0": {
+      "wga": 0.754,
+      "mean": 0.7725,
+      "group_accs": [
+        0.754,
+        0.776,
+        0.776,
+        0.784
+      ]
+    }
+  },
+  "spurious_decoded": {
+    "wga": 1.0,
+    "mean": 1.0,
+    "group_accs": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "C": 0.1,
+    "tune_wga": {
+      "0.1": 0.996,
+      "10.0": 0.996,
+      "100.0": 0.996,
+      "1000.0": 0.996
+    },
+    "nonzero_coefs": 15
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "final": "logs/dominoes_dynamics/dyn_mnist-cifar_coreonly_seed1/final_checkpoint.pt",
+  "snapshot": "/home/rtiller/dominoes_dynamics_snapshots/dyn_mnist-cifar_coreonly_seed1/ep0500.000.pt",
+  "weights_equal": true,
+  "final_metrics": {
+    "train": {
+      "wga": 1.0,
+      "mean": 1.0,
+      "group_accs": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "original": {
+      "wga": 0.9160000085830688,
+      "mean": 0.9399999976158142,
+      "group_accs": [
+        0.9160000085830688,
+        0.9419999718666077,
+        0.9620000123977661,
+        0.9399999976158142
+      ]
+    }
+  },
+  "metrics_equal": true,
+  "log_epochs_compared": 51,
+  "log_identical_to_reproduction": false,
+  "val_wga_abs_diff_max": 0.514,
+  "val_wga_abs_diff_mean": 0.03945098039215685,
+  "reproduction_run": "dom_mnist-cifar_coreonly_seed1",
+  "wga_this_minus_reproduction": {
+    "original": -0.011999964714050293,
+    "train": 0.0
+  }
+}

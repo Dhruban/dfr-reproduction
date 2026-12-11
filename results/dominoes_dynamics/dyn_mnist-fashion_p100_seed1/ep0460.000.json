@@ -1,0 +1,121 @@
+{
+  "run": "dyn_mnist-fashion_p100_seed1",
+  "pair": "mnist-fashion",
+  "corr": 1.0,
+  "variant": "original",
+  "seed": 1,
+  "epoch": 460.0,
+  "global_step": 138000,
+  "lr": 0.00015708419435684436,
+  "snapshot": "/home/rtiller/dominoes_dynamics_snapshots/dyn_mnist-fashion_p100_seed1/ep0460.000.pt",
+  "torch": "2.14.0+cu126",
+  "sklearn": "1.7.2",
+  "train": {
+    "wga": 1.0,
+    "mean": 1.0,
+    "group_accs": [
+      1.0,
+      NaN,
+      NaN,
+      1.0
+    ]
+  },
+  "original": {
+    "wga": 0.0,
+    "mean": 0.5,
+    "group_accs": [
+      1.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "coreonly": {
+    "wga": 0.0,
+    "mean": 0.5,
+    "group_accs": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "decoded": {
+    "wga": 0.936,
+    "mean": 0.946,
+    "group_accs": [
+      0.954,
+      0.942,
+      0.952,
+      0.936
+    ],
+    "C": 100.0,
+    "tune_wga": {
+      "0.1": 0.8633333333333333,
+      "10.0": 0.92,
+      "100.0": 0.93,
+      "1000.0": 0.93
+    },
+    "nonzero_coefs": 56
+  },
+  "decoded_by_C": {
+    "0.1": {
+      "wga": 0.864,
+      "mean": 0.8965,
+      "group_accs": [
+        0.91,
+        0.878,
+        0.864,
+        0.934
+      ]
+    },
+    "10.0": {
+      "wga": 0.932,
+      "mean": 0.9375,
+      "group_accs": [
+        0.948,
+        0.934,
+        0.932,
+        0.936
+      ]
+    },
+    "100.0": {
+      "wga": 0.936,
+      "mean": 0.946,
+      "group_accs": [
+        0.954,
+        0.942,
+        0.952,
+        0.936
+      ]
+    },
+    "1000.0": {
+      "wga": 0.938,
+      "mean": 0.9465,
+      "group_accs": [
+        0.95,
+        0.944,
+        0.954,
+        0.938
+      ]
+    }
+  },
+  "spurious_decoded": {
+    "wga": 1.0,
+    "mean": 1.0,
+    "group_accs": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "C": 0.1,
+    "tune_wga": {
+      "0.1": 1.0,
+      "10.0": 1.0,
+      "100.0": 1.0,
+      "1000.0": 1.0
+    },
+    "nonzero_coefs": 22
+  }
+}

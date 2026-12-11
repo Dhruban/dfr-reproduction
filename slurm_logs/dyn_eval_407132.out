@@ -1,0 +1,10 @@
+[Sun Dec  6 18:19:11 EST 2026] job 407132 on gl3138.arc-ts.umich.edu, 2 CPUs; run=dyn_mnist-fashion_p100_seed2 epochs=e20 extras=light shard=3/4 final=0 device=cpu snapshots=/home/rtiller/dominoes_dynamics_snapshots/dyn_mnist-fashion_p100_seed2
+dyn_mnist-fashion_p100_seed2: 29 snapshots selected, 15 already evaluated, 14 to do, 7 of them in shard 3/4 (device cpu, 2 threads; diagnostics at epochs [0, 100, 260, 500])
+  epoch 10: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 91.0}  [73 s]
+  epoch 80: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 89.8}  [108 s]
+  epoch 160: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 90.0}  [251 s]
+  epoch 240: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 91.0}  [175 s]
+  epoch 320: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 90.2}  [202 s]
+  epoch 400: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 92.0}  [180 s]
+  epoch 480: worst-group (%) {'original': 0.0, 'coreonly': 0.0, 'decoded': 91.8}  [216 s]
+[Sun Dec  6 18:39:38 EST 2026] done dyn_mnist-fashion_p100_seed2 shard 3/4

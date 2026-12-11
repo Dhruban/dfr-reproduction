@@ -1,0 +1,121 @@
+{
+  "run": "dyn_mnist-fashion_p100_seed1",
+  "pair": "mnist-fashion",
+  "corr": 1.0,
+  "variant": "original",
+  "seed": 1,
+  "epoch": 190.0,
+  "global_step": 57000,
+  "lr": 0.006840622763423391,
+  "snapshot": "/home/rtiller/dominoes_dynamics_snapshots/dyn_mnist-fashion_p100_seed1/ep0190.000.pt",
+  "torch": "2.14.0+cu126",
+  "sklearn": "1.7.2",
+  "train": {
+    "wga": 1.0,
+    "mean": 1.0,
+    "group_accs": [
+      1.0,
+      NaN,
+      NaN,
+      1.0
+    ]
+  },
+  "original": {
+    "wga": 0.0,
+    "mean": 0.5,
+    "group_accs": [
+      1.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "coreonly": {
+    "wga": 0.0,
+    "mean": 0.5,
+    "group_accs": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "decoded": {
+    "wga": 0.918,
+    "mean": 0.9255,
+    "group_accs": [
+      0.93,
+      0.918,
+      0.922,
+      0.932
+    ],
+    "C": 100.0,
+    "tune_wga": {
+      "0.1": 0.88,
+      "10.0": 0.9166666666666666,
+      "100.0": 0.9266666666666666,
+      "1000.0": 0.92
+    },
+    "nonzero_coefs": 56
+  },
+  "decoded_by_C": {
+    "0.1": {
+      "wga": 0.87,
+      "mean": 0.8895,
+      "group_accs": [
+        0.892,
+        0.886,
+        0.87,
+        0.91
+      ]
+    },
+    "10.0": {
+      "wga": 0.908,
+      "mean": 0.921,
+      "group_accs": [
+        0.928,
+        0.908,
+        0.92,
+        0.928
+      ]
+    },
+    "100.0": {
+      "wga": 0.918,
+      "mean": 0.9255,
+      "group_accs": [
+        0.93,
+        0.918,
+        0.922,
+        0.932
+      ]
+    },
+    "1000.0": {
+      "wga": 0.92,
+      "mean": 0.9265,
+      "group_accs": [
+        0.93,
+        0.92,
+        0.924,
+        0.932
+      ]
+    }
+  },
+  "spurious_decoded": {
+    "wga": 1.0,
+    "mean": 1.0,
+    "group_accs": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "C": 10.0,
+    "tune_wga": {
+      "0.1": 0.9966666666666667,
+      "10.0": 1.0,
+      "100.0": 1.0,
+      "1000.0": 1.0
+    },
+    "nonzero_coefs": 23
+  }
+}

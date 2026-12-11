@@ -1,0 +1,22 @@
+[Wed Dec  2 10:47:38 EST 2026] start dom_mnist-mnist_coreonly_ep5_seed1 (job 99979)
+[2026-12-02 10:47:39] GPU: Tesla V100-PCIE-16GB; torch 2.14.0+cu126
+Traceback (most recent call last):
+  File "/home/rtiller/dfr-reproduction/dominoes/train.py", line 168, in <module>
+    main()
+  File "/home/rtiller/dfr-reproduction/dominoes/train.py", line 104, in main
+    xtr = data["train"]["x"].to(device)
+torch.AcceleratorError: CUDA error: CUDA-capable device(s) is/are busy or unavailable
+Search for `cudaErrorDevicesUnavailable' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+
+[Wed Dec  2 11:36:48 EST 2026] start dom_mnist-mnist_coreonly_ep5_seed1 (job 102939)
+[2026-12-02 11:36:50] GPU: Tesla V100-PCIE-16GB; torch 2.14.0+cu126
+[2026-12-02 11:36:53] data mnist-mnist corr=0.95 variant=coreonly seed=1: group counts {'train': [4793, 252, 236, 4493], 'val': [610, 610, 610, 610], 'test': [504, 504, 504, 504]}
+[2026-12-02 11:36:56] epoch 1/5 lr 9.05e-03 train loss 0.0968 acc 0.9590 | val worst 0.9902 mean 0.9947 groups [0.99, 0.998, 0.993, 0.997] | 2.94 s/epoch
+[2026-12-02 11:37:05] epoch 5/5 lr 0.00e+00 train loss 0.0053 acc 0.9988 | val worst 0.9967 mean 0.9984 groups [0.997, 1.0, 0.998, 0.998] | 2.14 s/epoch
+[2026-12-02 11:37:05] trained dom_mnist-mnist_coreonly_ep5_seed1: 0.2 min of training (5 epochs)
+dom_mnist-mnist_coreonly_ep5_seed1: worst-group test acc (%) {'original': 99.4}; wrote results/dominoes/short/dom_mnist-mnist_coreonly_ep5_seed1.json
+[Wed Dec  2 11:37:13 EST 2026] done dom_mnist-mnist_coreonly_ep5_seed1
+[Wed Dec  2 11:37:20 EST 2026] start dom_mnist-mnist_coreonly_ep5_seed1 (job 103030)
+logs/dominoes/dom_mnist-mnist_coreonly_ep5_seed1/final_checkpoint.pt exists: training already finished, nothing to do
+dom_mnist-mnist_coreonly_ep5_seed1: worst-group test acc (%) {'original': 99.4}; wrote results/dominoes/short/dom_mnist-mnist_coreonly_ep5_seed1.json
+[Wed Dec  2 11:37:30 EST 2026] done dom_mnist-mnist_coreonly_ep5_seed1

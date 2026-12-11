@@ -1,0 +1,17 @@
+{
+  "data_root": "/scratch/eecs553f26s001_class_root/eecs553f26s001_class/rtiller/dfr_data/dominoes_src",
+  "pair": "mnist-cifar",
+  "corr": 0.95,
+  "variant": "original",
+  "seed": 3,
+  "out_dir": "logs/dominoes_dynamics/dyn_mnist-cifar_p95_seed3",
+  "epochs": 500,
+  "batch_size": 32,
+  "lr": 0.01,
+  "weight_decay": 0.001,
+  "momentum": 0.9,
+  "ckpt_every": 10,
+  "device": "auto",
+  "snapshot_epochs": "dense",
+  "snapshot_dir": "/home/rtiller/dominoes_dynamics_snapshots/dyn_mnist-cifar_p95_seed3"
+}

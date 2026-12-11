@@ -1,0 +1,5 @@
+[Sun Dec  6 18:39:44 EST 2026] job 407133 on gl3024.arc-ts.umich.edu, 2 CPUs; run=dyn_mnist-fashion_p100_seed2 epochs=e20 extras=light shard=all final=1 device=cpu snapshots=/home/rtiller/dominoes_dynamics_snapshots/dyn_mnist-fashion_p100_seed2
+dyn_mnist-fashion_p100_seed2: 29 snapshots selected, 29 already evaluated, 0 to do (device cpu, 2 threads; diagnostics at epochs [0, 100, 260, 500])
+final check: weights_equal=True, metrics_equal=True, log_identical_to_reproduction=False
+wrote results/dominoes_dynamics/dyn_mnist-fashion_p100_seed2_curve.csv (136 rows)
+[Sun Dec  6 18:42:59 EST 2026] done dyn_mnist-fashion_p100_seed2

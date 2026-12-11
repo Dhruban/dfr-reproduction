@@ -1,0 +1,1 @@
+python dominoes/train.py --data_root /scratch/eecs553f26s001_class_root/eecs553f26s001_class/rtiller/dfr_data/dominoes_src --pair mnist-cifar --corr 0.99 --variant original --seed 2 --epochs 500 --out_dir logs/dominoes/dom_mnist-cifar_p99_seed2

@@ -1,0 +1,62 @@
+{
+  "run": "dyn_mnist-fashion_p100_seed3",
+  "pair": "mnist-fashion",
+  "corr": 1.0,
+  "variant": "original",
+  "seed": 3,
+  "epoch": 200.0,
+  "global_step": 60000,
+  "lr": 0.006545084971874738,
+  "snapshot": "/home/rtiller/dominoes_dynamics_snapshots/dyn_mnist-fashion_p100_seed3/ep0200.000.pt",
+  "torch": "2.14.0+cu126",
+  "sklearn": "1.7.2",
+  "train": {
+    "wga": 1.0,
+    "mean": 1.0,
+    "group_accs": [
+      1.0,
+      NaN,
+      NaN,
+      1.0
+    ]
+  },
+  "original": {
+    "wga": 0.0,
+    "mean": 0.5,
+    "group_accs": [
+      1.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "coreonly": {
+    "wga": 0.0,
+    "mean": 0.5,
+    "group_accs": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ]
+  },
+  "decoded": {
+    "wga": 0.926,
+    "mean": 0.9375,
+    "group_accs": [
+      0.944,
+      0.948,
+      0.926,
+      0.932
+    ],
+    "C": 100.0,
+    "tune_wga": {
+      "0.1": 0.7933333333333333,
+      "10.0": 0.9133333333333333,
+      "100.0": 0.93,
+      "1000.0": 0.9266666666666666
+    },
+    "nonzero_coefs": 56
+  },
+  "eval_seconds": 136.5
+}

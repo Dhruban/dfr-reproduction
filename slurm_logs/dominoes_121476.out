@@ -1,0 +1,21 @@
+[Wed Dec  2 18:25:42 EST 2026] job 121476 on gl1000.arc-ts.umich.edu, GPU: Tesla V100-PCIE-16GB
+SEED=1 EPOCHS=500 IDS="9"
+id 9: ok
+memory.used [MiB], memory.total [MiB]
+0 MiB, 16384 MiB
+== dom_mnist-cifar_p99_seed1
+[2026-12-02 18:39:51] epoch 490/500 lr 9.87e-06 train loss 0.0006 acc 1.0000 | val worst 0.0020 mean 0.5020 groups [1.0, 0.006, 0.002, 1.0] | 1.69 s/epoch
+[2026-12-02 18:40:08] epoch 500/500 lr 0.00e+00 train loss 0.0007 acc 1.0000 | val worst 0.0020 mean 0.5010 groups [1.0, 0.002, 0.002, 1.0] | 1.69 s/epoch
+[2026-12-02 18:40:08] trained dom_mnist-cifar_p99_seed1: 14.2 min of training (500 epochs)
+      dataset  correlation  n_seeds  paper_original  original  paper_coreonly  coreonly  paper_decoded  decoded  paper_optimal  optimal
+  mnist-mnist         1.00        1               0       0.0               0       0.0             99     99.4            100     99.6
+  mnist-mnist         0.99        1              99      99.0              99      98.8             99     99.2            100     99.6
+  mnist-mnist         0.95        1              99      99.6             100      99.6             99     99.6            100     99.6
+mnist-fashion         1.00        1               0       0.0               0       0.0             90     94.0             97     96.8
+mnist-fashion         0.99        1              72      50.0              78      21.2             94     92.4             97     96.8
+mnist-fashion         0.95        1              83      84.6              92      94.0             95     94.4             97     96.8
+  mnist-cifar         1.00        1               0       0.0               0       0.0             62     62.0             90      NaN
+  mnist-cifar         0.99        1               0       0.2              62       0.6             81     86.0             90      NaN
+  mnist-cifar         0.95        0              82       NaN              85       NaN             90      NaN             90      NaN
+wrote results/dominoes/figure2_ours.pdf/.png
+[Wed Dec  2 18:41:42 EST 2026] job finished (fail=0)
