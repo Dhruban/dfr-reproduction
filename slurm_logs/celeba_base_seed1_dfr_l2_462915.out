@@ -1,0 +1,27 @@
+torch 2.14.0+cu126 | CUDA available: True
+[Mon Dec  7 15:21:37 EST 2026] job 462915: DFR on /home/himak/dfr-reproduction/logs/celeba/base_seed1/final_checkpoint.pt on gl1016.arc-ts.umich.edu, GPU: Tesla V100-PCIE-16GB
+0.01 {0: 1, 1: 300.0} 0.7789103690685413 [0.77891037 0.8942726  0.9822547  0.85164835]
+0.01 {0: 1, 1: 1000.0} 0.7771528998242531 [0.7771529  0.89475592 0.9815588  0.86813187]
+0.01 {0: 1.0, 1: 1} 0.6153846153846154 [0.90720562 0.97124215 0.9217119  0.61538462]
+0.01 {0: 2.0, 1: 1} 0.5384615384615384 [0.93087288 0.98368777 0.8855254  0.53846154]
+0.01 {0: 3.0, 1: 1} 0.4945054945054945 [0.94048037 0.98658772 0.87056367 0.49450549]
+0.01 {0: 10.0, 1: 1} 0.4065934065934066 [0.95840656 0.99130014 0.8315936  0.40659341]
+0.01 {0: 100.0, 1: 1} 0.3076923076923077 [0.97422378 0.99468342 0.76617954 0.30769231]
+0.01 {0: 300.0, 1: 1} 0.24725274725274726 [0.97738723 0.99649589 0.73590814 0.24725275]
+0.01 {0: 1000.0, 1: 1} 0.2032967032967033 [0.9811365  0.99685839 0.70285317 0.2032967 ]
+Hypers: (0.01, 1, 100.0)
+{'best_hypers': (0.01, 1, 100.0), 'test_accs': [np.float64(0.8480597931811201), np.float64(0.9232913072329131), np.float64(0.9649193548387097), np.float64(0.8166666666666667)], 'train_accs': [np.float64(0.8918529199711608), np.float64(0.943042537851478), np.float64(1.0), np.float64(1.0)], 'test_worst_acc': np.float64(0.8166666666666667), 'test_mean_acc': np.float64(0.8906923153992586)}
+
+{'base_model_results': {'test': {'accuracy_0_0': 0.9639602743933654, 'accuracy_0_1': 0.9946914399469144, 'accuracy_1_0': 0.817741935483871, 'accuracy_1_1': 0.39444444444444443, 'mean_accuracy': 0.9522592926560465, 'worst_accuracy': 0.39444444444444443}, 'val': {'accuracy_0_0': 0.9581722319859403, 'accuracy_0_1': 0.9937167713871435, 'accuracy_1_0': 0.8455114822546973, 'accuracy_1_1': 0.31868131868131866, 'mean_accuracy': 0.9508229727689133, 'worst_accuracy': 0.31868131868131866}, 'train': {'accuracy_0_0': 0.9995951360482486, 'accuracy_0_1': 0.9999252325268415, 'accuracy_1_0': 0.9963723776223776, 'accuracy_1_1': 0.9848594087959625, 'mean_accuracy': 0.9991521779197641, 'worst_accuracy': 0.9848594087959625}}, 'dfr_val_results': {'best_hypers': (0.1, 1.0, 1.0), 'test_accs': [np.float64(0.8859424593017303), np.float64(0.9150630391506304), np.float64(0.959274193548387), np.float64(0.8777777777777778)], 'train_accs': [np.float64(0.8791208791208791), np.float64(0.9395604395604396), np.float64(0.9835164835164835), np.float64(0.967032967032967)], 'test_worst_acc': np.float64(0.8777777777777778), 'test_mean_acc': np.float64(0.9059713455565575)}, 'dfr_train_results': {'best_hypers': (0.01, 1, 100.0), 'test_accs': [np.float64(0.8480597931811201), np.float64(0.9232913072329131), np.float64(0.9649193548387097), np.float64(0.8166666666666667)], 'train_accs': [np.float64(0.8918529199711608), np.float64(0.943042537851478), np.float64(1.0), np.float64(1.0)], 'test_worst_acc': np.float64(0.8166666666666667), 'test_mean_acc': np.float64(0.8906923153992586)}}
+wrote /home/himak/dfr-reproduction/results/celeba/base_seed1_dfr.pkl and /home/himak/dfr-reproduction/results/celeba/base_seed1_dfr.json
+wrote /home/himak/dfr_data/celeba_embeddings/base_seed1_valtest.npz (val, test)
+[Mon Dec  7 15:30:25 EST 2026] job 462915: DFR for base_seed1 on Tesla V100-PCIE-16GB: 8 min
+method                                                paper worst   ours worst   paper mean    ours mean  seeds
+Base (ERM)                                             46.9 ± 2.8         39.4   95.3 ± 0.0         95.1  [1]
+DFR_Tr^Tr                                              80.7 ± 2.4         81.7   90.6 ± 0.7         89.5  [1]
+DFR_Tr^Val                                             88.3 ± 1.1         87.8   91.3 ± 0.3         90.8  [1]
+Base (ERM), trained without the minority group         21.7 ± 3.2         21.7   95.2 ± 0.1         95.2  [1]
+DFR_Tr-NM^Tr                                           89.0 ± 1.1         90.6   91.6 ± 0.4         91.7  [1]
+DFR_Tr-NM^Tr, class weights not tuned (ablation)               --         91.1           --         91.8  [1]
+pilot pilot_seed1_dfr.pkl: base worst 47.22, DFR_Tr^Tr worst 89.44, DFR_Tr^Val worst 87.22 (not in the table)
+wrote /home/himak/dfr-reproduction/results/celeba/table9_celeba.csv, .tex, .json

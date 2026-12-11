@@ -1,0 +1,2 @@
+torch 2.14.0+cu126 | CUDA available: True
+no /scratch/eecs553f26s001_class_root/eecs553f26s001_class/himak/dfr_data/celeba/metadata.csv: run celeba_get_data.sh on a login node

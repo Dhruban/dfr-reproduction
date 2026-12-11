@@ -1,0 +1,1 @@
+celeba_train.py --repo /home/himak/deep_feature_reweighting --output_dir=/home/himak/dfr-reproduction/logs/celeba/base_seed4 --data_dir=/home/himak/dfr_data/celeba --test_wb_dir=/home/himak/dfr_data/celeba --pretrained_model --augment_data --device=cuda --num_epochs=50 --weight_decay=1e-4 --batch_size=128 --init_lr=1e-3 --eval_freq=10 --seed=4

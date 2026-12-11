@@ -1,0 +1,2 @@
+torch 2.14.0+cu126 | CUDA available: True
+[Thu Dec 10 07:51:16 EST 2026] job 481360: basenm_seed5 is already finished; nothing to do

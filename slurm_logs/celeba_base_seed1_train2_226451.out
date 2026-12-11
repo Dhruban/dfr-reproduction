@@ -1,0 +1,8 @@
+torch 2.14.0+cu126 | CUDA available: True
+ImageNet weights: /home/himak/.cache/torch/hub/checkpoints/resnet50-0676ba61.pth found
+[Fri Dec  4 11:36:14 EST 2026] job 226451: train base_seed1 (50 epochs) on gl1019.arc-ts.umich.edu, GPU: Tesla V100-PCIE-16GB
+/home/himak/dfr-reproduction/logs/celeba/base_seed1/final_checkpoint.pt exists: training already finished, nothing to do
+[Fri Dec  4 11:36:20 EST 2026] job 226451: base_seed1 finished; 0 min in this job on Tesla V100-PCIE-16GB, peak GPU memory 0 MiB
+47,510.1,0.0,511.0,226450,2026-12-04 11:18:37
+48,510.8,0.0,511.8,226450,2026-12-04 11:27:09
+49,510.1,0.0,511.1,226450,2026-12-04 11:35:40

@@ -1,0 +1,22 @@
+Training Data (total 162770)
+    Group 0 (y=0, p=0): n = 71629
+    Group 1 (y=0, p=1): n = 66874
+    Group 2 (y=1, p=0): n = 22880
+    Group 3 (y=1, p=1): n = 1387
+Test Data (total 19962)
+    Group 0 (y=0, p=0): n = 9767
+    Group 1 (y=0, p=1): n = 7535
+    Group 2 (y=1, p=0): n = 2480
+    Group 3 (y=1, p=1): n = 180
+Epoch 0	 Loss: 0.13272419571876526
+Train results 
+{'accuracy_0_0': 0.9551159446592861, 'accuracy_0_1': 0.9945569279540629, 'accuracy_1_0': 0.8162587412587412, 'accuracy_1_1': 0.3294881038211968, 'mean_accuracy': 0.9464704798181484, 'worst_accuracy': 0.3294881038211968}
+Test results 
+{'accuracy_0_0': 0.9660079860755606, 'accuracy_0_1': 0.9962840079628401, 'accuracy_1_0': 0.8625, 'accuracy_1_1': 0.3888888888888889, 'mean_accuracy': 0.959372808335838, 'worst_accuracy': 0.3888888888888889}Test results 
+{'accuracy_0_0': 0.957469244288225, 'accuracy_0_1': 0.9962542290961818, 'accuracy_1_0': 0.860473208072373, 'accuracy_1_1': 0.34615384615384615, 'mean_accuracy': 0.9539940605023406, 'worst_accuracy': 0.34615384615384615}
+[resumed from /home/himak/dfr-reproduction/logs/celeba/pilot_seed1/checkpoint.pt at epoch 1 (job 224905)]
+Epoch 1	 Loss: 0.1076565682888031
+Train results 
+{'accuracy_0_0': 0.9588853676583506, 'accuracy_0_1': 0.9947513233842749, 'accuracy_1_0': 0.867263986013986, 'accuracy_1_1': 0.39149242970439796, 'mean_accuracy': 0.9559071081894698, 'worst_accuracy': 0.39149242970439796}
+
+[finished 2 epochs; this job ran 1 epoch(s) in 9 min]

@@ -1,0 +1,42 @@
+torch 2.14.0+cu126 | CUDA available: True
+[Thu Dec 10 07:24:26 EST 2026] job 481349: DFR (penalty=l1) on /home/himak/dfr-reproduction/logs/celeba/basenm_seed3/final_checkpoint.pt on gl1008.arc-ts.umich.edu, GPU: Tesla V100-PCIE-16GB
+0.01 {0: 1, 1: 300.0} 0.4606089898501692 [0.7178676  0.46060899 0.99095338 0.99450549]
+0.01 {0: 1, 1: 1000.0} 0.42955534074432095 [0.70943175 0.42955534 0.99060543 0.99450549]
+0.01 {0: 1.0, 1: 1} 0.8661980082015232 [0.86619801 0.90635573 0.95615866 0.87362637]
+0.01 {0: 2.0, 1: 1} 0.7967032967032966 [0.90357352 0.94707588 0.93249826 0.7967033 ]
+0.01 {0: 3.0, 1: 1} 0.7527472527472527 [0.92044523 0.96193813 0.91544885 0.75274725]
+0.01 {0: 10.0, 1: 1} 0.5659340659340659 [0.95301699 0.98562107 0.85316632 0.56593407]
+0.01 {0: 100.0, 1: 1} 0.32967032967032966 [0.9751611  0.99504592 0.75956855 0.32967033]
+0.01 {0: 300.0, 1: 1} 0.29120879120879123 [0.97785589 0.99637506 0.73347251 0.29120879]
+0.01 {0: 1000.0, 1: 1} 0.2087912087912088 [0.98230814 0.99794587 0.70250522 0.20879121]
+Hypers: (0.07, 1, 1.0)
+{'best_hypers': (0.07, 1, 1.0), 'test_accs': [np.float64(0.9169652912869868), np.float64(0.9191771731917717), np.float64(0.9358870967741936), np.float64(0.8888888888888888)], 'train_accs': [np.float64(0.9473684210526315), np.float64(0.9178082191780822), np.float64(1.0), np.float64(0.9084354722422494)], 'test_worst_acc': np.float64(0.8888888888888888), 'test_mean_acc': np.float64(0.919897805831079)}
+
+{'base_model_results': {'test': {'accuracy_0_0': 0.9594553086925361, 'accuracy_0_1': 0.9992037159920372, 'accuracy_1_0': 0.8528225806451613, 'accuracy_1_1': 0.2611111111111111, 'mean_accuracy': 0.9549143372407575, 'worst_accuracy': 0.2611111111111111}, 'val': {'accuracy_0_0': 0.9492677211482132, 'accuracy_0_1': 0.9985500241662639, 'accuracy_1_0': 0.8768267223382046, 'accuracy_1_1': 0.12087912087912088, 'mean_accuracy': 0.9517289978356068, 'worst_accuracy': 0.12087912087912088}, 'train': {'accuracy_0_0': 0.9989529380558154, 'accuracy_0_1': 0.9999700930107366, 'accuracy_1_0': 0.9990384615384615, 'accuracy_1_1': 0.1665465032444124, 'mean_accuracy': 0.9922897339804633, 'worst_accuracy': 0.1665465032444124}}, 'dfr_val_results': {'best_hypers': (0.7, 1.0, 1.0), 'test_accs': [np.float64(0.9103102283198525), np.float64(0.9120106171201062), np.float64(0.9379032258064516), np.float64(0.9)], 'train_accs': [np.float64(0.8901098901098901), np.float64(0.9065934065934066), np.float64(0.9230769230769231), np.float64(1.0)], 'test_worst_acc': np.float64(0.9), 'test_mean_acc': np.float64(0.9142871455765955)}, 'dfr_train_results': {'best_hypers': (0.07, 1, 1.0), 'test_accs': [np.float64(0.9169652912869868), np.float64(0.9191771731917717), np.float64(0.9358870967741936), np.float64(0.8888888888888888)], 'train_accs': [np.float64(0.9473684210526315), np.float64(0.9178082191780822), np.float64(1.0), np.float64(0.9084354722422494)], 'test_worst_acc': np.float64(0.8888888888888888), 'test_mean_acc': np.float64(0.919897805831079)}}
+wrote /home/himak/dfr-reproduction/results/celeba/basenm_seed3_dfr.pkl and /home/himak/dfr-reproduction/results/celeba/basenm_seed3_dfr.json
+wrote /home/himak/dfr_data/celeba_embeddings/basenm_seed3_valtest.npz (val, test)
+{'best_hypers': (0.7, 1.0, 1.0), 'test_accs': [np.float64(0.9103102283198525), np.float64(0.9120106171201062), np.float64(0.9379032258064516), np.float64(0.9)], 'train_accs': [np.float64(0.8901098901098901), np.float64(0.9065934065934066), np.float64(0.9230769230769231), np.float64(1.0)], 'test_worst_acc': np.float64(0.9), 'test_mean_acc': np.float64(0.9142871455765955)}
+
+DFR on train subsampled
+1.0 {0: 1.0, 1: 1.0} 0.8626373626373627 [0.89548916 0.89040599 0.92693111 0.86263736]
+0.7 {0: 1.0, 1: 1.0} 0.8736263736263736 [0.8970123  0.88980184 0.92658316 0.87362637]
+0.3 {0: 1.0, 1: 1.0} 0.8791208791208791 [0.89841828 0.90236829 0.93319415 0.87912088]
+0.1 {0: 1.0, 1: 1.0} 0.8681318681318682 [0.89478617 0.91179314 0.94224078 0.86813187]
+0.07 {0: 1.0, 1: 1.0} 0.8901098901098901 [0.89314587 0.91239729 0.94084899 0.89010989]
+0.03 {0: 1.0, 1: 1.0} 0.8791208791208791 [0.88365554 0.91469309 0.94711204 0.87912088]
+0.01 {0: 1.0, 1: 1.0} 0.8659636789689513 [0.86596368 0.9062349  0.95581072 0.87362637]
+Hypers: (0.07, 1.0, 1.0)
+{'best_hypers': (0.07, 1.0, 1.0), 'test_accs': [np.float64(0.9177843759598648), np.float64(0.919442601194426), np.float64(0.9354838709677419), np.float64(0.8888888888888888)], 'train_accs': [np.float64(0.9502523431867339), np.float64(0.9178082191780822), np.float64(1.0), np.float64(0.9091564527757751)], 'test_worst_acc': np.float64(0.8888888888888888), 'test_mean_acc': np.float64(0.9203486624586715)}
+
+{'base_model_results': {'test': {'accuracy_0_0': 0.9594553086925361, 'accuracy_0_1': 0.9992037159920372, 'accuracy_1_0': 0.8528225806451613, 'accuracy_1_1': 0.2611111111111111, 'mean_accuracy': 0.9549143372407575, 'worst_accuracy': 0.2611111111111111}, 'val': {'accuracy_0_0': 0.9492677211482132, 'accuracy_0_1': 0.9985500241662639, 'accuracy_1_0': 0.8768267223382046, 'accuracy_1_1': 0.12087912087912088, 'mean_accuracy': 0.9517289978356068, 'worst_accuracy': 0.12087912087912088}, 'train': {'accuracy_0_0': 0.9989529380558154, 'accuracy_0_1': 0.9999700930107366, 'accuracy_1_0': 0.9990384615384615, 'accuracy_1_1': 0.1665465032444124, 'mean_accuracy': 0.9922897339804633, 'worst_accuracy': 0.1665465032444124}}, 'dfr_val_results': {'best_hypers': (0.7, 1.0, 1.0), 'test_accs': [np.float64(0.9103102283198525), np.float64(0.9120106171201062), np.float64(0.9379032258064516), np.float64(0.9)], 'train_accs': [np.float64(0.8901098901098901), np.float64(0.9065934065934066), np.float64(0.9230769230769231), np.float64(1.0)], 'test_worst_acc': np.float64(0.9), 'test_mean_acc': np.float64(0.9142871455765955)}, 'dfr_train_results': {'best_hypers': (0.07, 1.0, 1.0), 'test_accs': [np.float64(0.9177843759598648), np.float64(0.919442601194426), np.float64(0.9354838709677419), np.float64(0.8888888888888888)], 'train_accs': [np.float64(0.9502523431867339), np.float64(0.9178082191780822), np.float64(1.0), np.float64(0.9091564527757751)], 'test_worst_acc': np.float64(0.8888888888888888), 'test_mean_acc': np.float64(0.9203486624586715)}}
+wrote /home/himak/dfr-reproduction/results/celeba/basenm_seed3_dfr_noclassweights.pkl and /home/himak/dfr-reproduction/results/celeba/basenm_seed3_dfr_noclassweights.json
+[Thu Dec 10 07:41:41 EST 2026] job 481349: DFR (penalty=l1) for basenm_seed3 on Tesla V100-PCIE-16GB: 17 min
+method                                                paper worst   ours worst   paper mean    ours mean  seeds
+Base (ERM)                                             46.9 ± 2.8   42.6 ± 3.7   95.3 ± 0.0   95.2 ± 0.1  [1, 2, 3]
+DFR_Tr^Tr                                              80.7 ± 2.4   80.7 ± 1.2   90.6 ± 0.7   90.2 ± 1.0  [1, 2, 3]
+DFR_Tr^Val                                             88.3 ± 1.1   88.3 ± 1.0   91.3 ± 0.3   91.0 ± 0.2  [1, 2, 3]
+Base (ERM), trained without the minority group         21.7 ± 3.2   20.6 ± 6.2   95.2 ± 0.1   95.2 ± 0.3  [1, 2, 3]
+DFR_Tr-NM^Tr                                           89.0 ± 1.1   89.0 ± 1.5   91.6 ± 0.4   91.2 ± 1.2  [1, 2, 3]
+DFR_Tr-NM^Tr, class weights not tuned (ablation)               --   88.9 ± 2.2           --   91.5 ± 0.7  [1, 2, 3]
+pilot pilot_seed1_dfr.pkl: base worst 47.22, DFR_Tr^Tr worst 89.44, DFR_Tr^Val worst 87.22 (not in the table)
+wrote /home/himak/dfr-reproduction/results/celeba/table9_celeba.csv, .tex, .json

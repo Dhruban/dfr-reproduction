@@ -1,0 +1,19 @@
+torch 2.14.0+cu126 | CUDA available: True
+[Mon Dec  7 16:09:19 EST 2026] job 464714: DFR (penalty=l2) on /home/himak/dfr-reproduction/logs/celeba/base_seed1/final_checkpoint.pt on gl1008.arc-ts.umich.edu, GPU: Tesla V100-PCIE-16GB
+0.01 {0: 1, 1: 300.0} 0.7637362637362637 [0.8208553  0.92472209 0.97007655 0.76373626]
+0.01 {0: 1, 1: 1000.0} 0.6459285295840657 [0.64592853 0.81077815 0.9940849  0.91758242]
+0.01 {0: 1.0, 1: 1} 0.6098901098901099 [0.88717047 0.96785887 0.94084899 0.60989011]
+0.01 {0: 2.0, 1: 1} 0.5659340659340659 [0.90556532 0.97643789 0.92658316 0.56593407]
+0.01 {0: 3.0, 1: 1} 0.5494505494505495 [0.91411834 0.97909618 0.91927627 0.54945055]
+0.01 {0: 10.0, 1: 1} 0.5 [0.93122437 0.98429193 0.89909534 0.5       ]
+0.01 {0: 100.0, 1: 1} 0.41208791208791207 [0.94821324 0.98876269 0.86395268 0.41208791]
+0.01 {0: 300.0, 1: 1} 0.38461538461538464 [0.95418864 0.99045433 0.85212248 0.38461538]
+0.01 {0: 1000.0, 1: 1} 0.35714285714285715 [0.95887522 0.99166264 0.83959638 0.35714286]
+Hypers: (0.01, 1, 300.0)
+{'best_hypers': (0.01, 1, 300.0), 'test_accs': [np.float64(0.8601412921060715), np.float64(0.9348374253483742), np.float64(0.9536290322580645), np.float64(0.7833333333333333)], 'train_accs': [np.float64(0.9178082191780822), np.float64(0.9646719538572458), np.float64(1.0), np.float64(1.0)], 'test_worst_acc': np.float64(0.7833333333333333), 'test_mean_acc': np.float64(0.8992585913235147)}
+
+{'base_model_results': {'test': {'accuracy_0_0': 0.9639602743933654, 'accuracy_0_1': 0.9946914399469144, 'accuracy_1_0': 0.817741935483871, 'accuracy_1_1': 0.39444444444444443, 'mean_accuracy': 0.9522592926560465, 'worst_accuracy': 0.39444444444444443}, 'val': {'accuracy_0_0': 0.9581722319859403, 'accuracy_0_1': 0.9937167713871435, 'accuracy_1_0': 0.8455114822546973, 'accuracy_1_1': 0.31868131868131866, 'mean_accuracy': 0.9508229727689133, 'worst_accuracy': 0.31868131868131866}, 'train': {'accuracy_0_0': 0.9995951360482486, 'accuracy_0_1': 0.9999252325268415, 'accuracy_1_0': 0.9963723776223776, 'accuracy_1_1': 0.9848594087959625, 'mean_accuracy': 0.9991521779197641, 'worst_accuracy': 0.9848594087959625}}, 'dfr_val_results': {'best_hypers': (0.1, 1.0, 1.0), 'test_accs': [np.float64(0.835875908672059), np.float64(0.8621101526211016), np.float64(0.9758064516129032), np.float64(0.9111111111111111)], 'train_accs': [np.float64(0.8296703296703297), np.float64(0.9065934065934066), np.float64(0.9835164835164835), np.float64(1.0)], 'test_worst_acc': np.float64(0.835875908672059), 'test_mean_acc': np.float64(0.8638412984670875)}, 'dfr_train_results': {'best_hypers': (0.01, 1, 300.0), 'test_accs': [np.float64(0.8601412921060715), np.float64(0.9348374253483742), np.float64(0.9536290322580645), np.float64(0.7833333333333333)], 'train_accs': [np.float64(0.9178082191780822), np.float64(0.9646719538572458), np.float64(1.0), np.float64(1.0)], 'test_worst_acc': np.float64(0.7833333333333333), 'test_mean_acc': np.float64(0.8992585913235147)}}
+wrote /home/himak/dfr-reproduction/results/celeba/base_seed1_dfr_l2.pkl and /home/himak/dfr-reproduction/results/celeba/base_seed1_dfr_l2.json
+wrote /home/himak/dfr_data/celeba_embeddings/base_seed1_valtest_l2.npz (val, test)
+[Mon Dec  7 16:21:52 EST 2026] job 464714: DFR (penalty=l2) for base_seed1 on Tesla V100-PCIE-16GB: 12 min
+skipped celeba_make_table.py (PENALTY=l2; table uses the paper's l1 pickles only)

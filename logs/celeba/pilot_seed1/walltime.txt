@@ -1,0 +1,3 @@
+[Fri Dec  4 03:47:55 EST 2026] job 224904: pilot_seed1 paused (resumes in the next job); 9 min in this job on Tesla V100-PCIE-16GB, peak GPU memory 12316 MiB
+[Fri Dec  4 03:57:11 EST 2026] job 224905: pilot_seed1 finished; 8 min in this job on Tesla V100-PCIE-16GB, peak GPU memory 12818 MiB
+[Fri Dec  4 04:08:49 EST 2026] job 224906: DFR for pilot_seed1 on Tesla V100-PCIE-16GB: 11 min

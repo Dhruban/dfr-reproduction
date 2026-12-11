@@ -1,0 +1,2 @@
+[Wed Dec  9 23:37:09 EST 2026] job 481356: base_seed5 finished; 431 min in this job on Tesla V100-PCIE-16GB, peak GPU memory 12316 MiB
+[Thu Dec 10 08:18:51 EST 2026] job 481358: DFR (penalty=l1) for base_seed5 on Tesla V100-PCIE-16GB: 8 min

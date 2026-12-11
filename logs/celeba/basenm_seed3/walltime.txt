@@ -1,0 +1,2 @@
+[Wed Dec  9 02:06:51 EST 2026] job 481347: basenm_seed3 finished; 427 min in this job on Tesla V100-PCIE-16GB, peak GPU memory 12316 MiB
+[Thu Dec 10 07:41:41 EST 2026] job 481349: DFR (penalty=l1) for basenm_seed3 on Tesla V100-PCIE-16GB: 17 min

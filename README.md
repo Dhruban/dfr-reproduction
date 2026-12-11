@@ -223,4 +223,4 @@ All networks were trained on one NVIDIA V100 at a time.
 
 ## Use of generative AI
 
-For the Waterbirds part, Anthropic's Claude wrote most of our own code and job scripts; we ran every job on the cluster ourselves and checked the reported numbers against the result files. The use of generative AI across the whole project is described in the "Use of Gen AI" section of the report.
+Anthropic's Claude wrote most of our job scripts, assisted in debugging, and helped with adapting the authors' code when necessary; we ran every job on the cluster ourselves and checked the reported numbers against the result files. The use of generative AI across the whole project is described in the "Use of Gen AI" section of the report.
