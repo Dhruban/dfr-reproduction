@@ -1,0 +1,20 @@
+\begin{table}[h]
+\centering
+\begin{tabular}{r cc cc }
+\hline
+Examples per group $n$ & \multicolumn{2}{c}{$\ell_1$ penalty} & \multicolumn{2}{c}{$\ell_2$ penalty} \\
+ & Worst (\%) & Mean (\%) & Worst (\%) & Mean (\%) \\
+\hline
+5 (545 images available) & 80.5 $\pm$ 5.5 & 89.6 $\pm$ 2.6 & 83.8 $\pm$ 2.8 & 90.3 $\pm$ 1.9 \\
+10 (1092 images available) & 85.2 $\pm$ 2.8 & 90.1 $\pm$ 1.1 & 85.5 $\pm$ 2.6 & 90.3 $\pm$ 1.0 \\
+20 (2183 images available) & 85.5 $\pm$ 4.2 & 90.8 $\pm$ 1.0 & 85.5 $\pm$ 2.1 & 90.8 $\pm$ 0.9 \\
+35 (3821 images available) & 84.7 $\pm$ 2.5 & 91.0 $\pm$ 0.8 & 87.1 $\pm$ 1.1 & 90.4 $\pm$ 0.5 \\
+50 (5459 images available) & 87.1 $\pm$ 1.4 & 90.6 $\pm$ 0.5 & 87.0 $\pm$ 1.6 & 91.1 $\pm$ 0.7 \\
+75 (8186 images available) & 87.1 $\pm$ 1.6 & 90.4 $\pm$ 0.6 & 87.4 $\pm$ 1.0 & 91.1 $\pm$ 0.3 \\
+100 (10916 images available) & 87.5 $\pm$ 1.1 & 90.6 $\pm$ 0.6 & 87.6 $\pm$ 0.9 & 90.9 $\pm$ 0.4 \\
+182 (19867 images available) & 87.3 $\pm$ 1.5 & 91.2 $\pm$ 0.3 & 88.1 $\pm$ 1.1 & 91.2 $\pm$ 0.2 \\
+\hline
+\end{tabular}
+\caption{Worst-group and training-weighted mean test accuracy of $\mathrm{DFR}^{\mathrm{Val}}_{\mathrm{Tr}}$ on Waterbirds as a function of the size of the group-labelled validation set, shrunk at random to $n$ minority-group images per group while keeping its composition; the full Appendix~C procedure (C tuned on half, 20 averaged refits) is run on each shrunken set. Mean $\pm$ std over 10 random shrinkages (ours; the paper uses the full set, $n=133$). ERM base model: 76.8 / 98.2.}
+\label{tab:size_sweep}
+\end{table}
