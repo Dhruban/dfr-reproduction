@@ -30,6 +30,26 @@ set -euo pipefail
 module load python3.10-anaconda/2023.03
 source ~/dfr_env/bin/activate
 
+# ---- stage the images on the node's local disk (LOCAL_COPY=0 to read from scratch instead) -------------
+# Scratch can be slow for many small files; one parallel copy at the start avoids re-reading it every epoch.
+# The image files are identical, only their location changes.  Falls back to scratch if the copy is incomplete.
+if [ "${LOCAL_COPY:-1}" = 1 ]; then
+  LOCAL=${TMPDIR:-/tmp}/dfr_${USER:-user}_${SLURM_JOB_ID}
+  trap 'rm -rf "$LOCAL"' EXIT
+  T0=$(date +%s); mkdir -p "$LOCAL"; : > "$LOCAL/dirs.txt"; : > "$LOCAL/files.txt"
+  ( cd "$DATA_ROOT" && find waterbirds waterbirds_fg -type d > "$LOCAL/dirs.txt" ) || true
+  ( cd "$DATA_ROOT" && find waterbirds waterbirds_fg \( -type f -o -type l \) > "$LOCAL/files.txt" ) || true
+  ( cd "$LOCAL" && xargs -r -d '\n' mkdir -p < dirs.txt ) || true
+  ( cd "$DATA_ROOT" && xargs -r -d '\n' -P 32 -n 100 cp --parents -t "$LOCAL" < "$LOCAL/files.txt" ) || true
+  n_src=$(wc -l < "$LOCAL/files.txt")
+  n_dst=$( { find "$LOCAL/waterbirds" "$LOCAL/waterbirds_fg" -type f 2>/dev/null || true; } | wc -l )
+  if [ "$n_src" -gt 20000 ] && [ "$n_src" = "$n_dst" ]; then
+    echo "[$(date)] staged $n_dst files to $LOCAL in $(( $(date +%s) - T0 )) s"; DATA_ROOT=$LOCAL
+  else
+    echo "[$(date)] staging incomplete ($n_dst of $n_src files): reading from scratch instead"
+  fi
+fi
+
 NAMES=(base basenm)
 EXTRA=("" "--num_minority_groups_remove=2")
 
@@ -45,6 +65,11 @@ START=$(date +%s)
 
 # ---- 1. base model, Appendix C recipe (the README's Waterbirds command) ------------------------------
 cd "$REPO"
+# A finished model is reused (e.g. after a job that hit its time limit during DFR); RETRAIN=1 trains again.
+if [ -f "$OUT/final_checkpoint.pt" ] && [ "${RETRAIN:-0}" != 1 ]; then
+  T1=$(date +%s)
+  echo "[$(date)] found $OUT/final_checkpoint.pt: training skipped" | tee -a "$OUT/walltime.txt"
+else
 python train_classifier.py \
   --output_dir="$OUT" \
   --data_dir="$DATA_ROOT/waterbirds" \
@@ -55,6 +80,7 @@ python train_classifier.py \
   --eval_freq=100 --seed="$SEED" ${EXTRA[$i]}
 T1=$(date +%s)
 echo "[$(date)] trained ${RUN}: $(( (T1-START)/60 )) min wall-clock" | tee "$OUT/walltime.txt"
+fi
 
 # ---- 2. DFR (authors' script): base-model evaluation, embedding extraction, DFR_Tr^Val and DFR_Tr^Tr ---
 # --tune_class_weights_dfr_train is the Appendix C setting for DFR_Tr^Tr.  For the no-minority-group

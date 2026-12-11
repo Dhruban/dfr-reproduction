@@ -1,0 +1,6 @@
+key,label,n_models,reps,worst,worst_sd,mean,mean_sd
+l1_paper,"l1 logistic (DFR, the paper's method)",5,10,92.66,0.45,95.55,0.70
+l2_wide,l2 logistic,5,10,93.08,0.41,94.94,0.81
+svm_l2,"Linear SVM, l2 penalty",5,10,93.08,0.42,95.04,0.99
+svm_l1,"Linear SVM, l1 penalty",5,10,92.70,0.68,95.33,0.90
+lda,Regularised LDA,5,10,92.82,0.40,96.10,0.41

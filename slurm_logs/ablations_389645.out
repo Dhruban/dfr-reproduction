@@ -1,0 +1,58 @@
+[Sun Dec  6 06:55:15 EST 2026] start on gl3014.arc-ts.umich.edu with 8 CPUs
+standardisation of the final fits: statistics of each balanced draw (paper's text); outputs in results/ablations_draw
+5 base model(s): seeds [1, 2, 3, 4, 5]; validation groups [467, 466, 133, 133], test groups [2255, 2255, 642, 642]
+32 settings x 5 models x 10 repetitions = 1600 runs on 8 processes
+done in 477 s
+
+--- Paper Table 10 (number of refits): worst_pm / mean_pm are mean +- std over all 5 x 10 runs
+                 setting         paper    worst_pm     mean_pm  worst_sd_models  worst_sd_draws chosen_median  nnz_per_fit
+ l1 logistic, 1 refit(s) 91.21 +- 1.82 91.8 +- 0.7 94.9 +- 1.2             0.28            0.64           0.1        82.50
+ l1 logistic, 3 refit(s) 92.88 +- 0.45 92.4 +- 0.6 95.4 +- 0.8             0.24            0.51           0.1        83.59
+ l1 logistic, 5 refit(s) 91.73 +- 1.25 92.6 +- 0.5 95.5 +- 0.7             0.15            0.50           0.1        84.05
+l1 logistic, 10 refit(s) 93.13 +- 0.29 92.6 +- 0.5 95.5 +- 0.7             0.21            0.44           0.1        83.86
+l1 logistic, 20 refit(s) 92.89 +- 0.19 92.7 +- 0.5 95.5 +- 0.7             0.15            0.42           0.1        83.95 
+
+--- Other last-layer classifiers: worst_pm / mean_pm are mean +- std over all 5 x 10 runs
+                                          setting    worst_pm     mean_pm  worst_sd_models  worst_sd_draws chosen_median  nnz_per_fit
+l1 logistic, paper's C grid (DFR as in the paper) 92.7 +- 0.5 95.5 +- 0.7             0.15            0.42           0.1        83.95
+                        l1 logistic, wider C grid 92.8 +- 0.4 95.2 +- 0.8             0.18            0.40           0.3       148.51
+                        l2 logistic, wider C grid 93.1 +- 0.4 94.9 +- 0.8             0.23            0.36          0.03      2048.00
+  l2 logistic, C = 1 fixed (scikit-learn default) 93.1 +- 0.3 94.3 +- 0.3             0.29            0.22             1      2048.00
+   l2 logistic, C = 100 fixed (almost no penalty) 93.0 +- 0.4 94.0 +- 0.3             0.40            0.19           100      2048.00
+                           linear SVM, l2 penalty 93.1 +- 0.4 95.0 +- 1.0             0.20            0.40         0.001      2048.00
+                           linear SVM, l1 penalty 92.7 +- 0.7 95.3 +- 0.9             0.29            0.59          0.03        80.87
+                           LDA, shrunk covariance 92.8 +- 0.4 96.1 +- 0.4             0.33            0.26           0.9      2048.00
+       ridge classifier (penalised least squares) 92.8 +- 0.5 95.9 +- 0.6             0.30            0.45          1000      2048.00
+           difference of class means (no fitting) 85.5 +- 0.8 97.8 +- 0.0             0.86            0.11           nan      2048.00 
+
+--- Fixed C, no tuning: worst_pm / mean_pm are mean +- std over all 5 x 10 runs
+                      setting    worst_pm     mean_pm  worst_sd_models  worst_sd_draws chosen_median  nnz_per_fit
+   l1 logistic, C = 100 fixed 92.9 +- 0.4 94.1 +- 0.3             0.39            0.26           100       532.79
+    l1 logistic, C = 10 fixed 93.0 +- 0.4 94.3 +- 0.3             0.31            0.24            10       320.04
+     l1 logistic, C = 1 fixed 92.9 +- 0.3 94.7 +- 0.2             0.29            0.22             1       145.98
+   l1 logistic, C = 0.3 fixed 93.0 +- 0.3 95.1 +- 0.2             0.21            0.23           0.3        99.99
+   l1 logistic, C = 0.1 fixed 92.5 +- 0.5 95.9 +- 0.3             0.48            0.20           0.1        58.65
+  l1 logistic, C = 0.03 fixed 92.2 +- 0.4 96.3 +- 0.3             0.40            0.24          0.03        31.09
+  l1 logistic, C = 0.01 fixed 88.3 +- 0.6 96.1 +- 0.2             0.47            0.43          0.01         9.86
+ l1 logistic, C = 0.003 fixed  0.0 +- 0.0 76.8 +- 0.0             0.00            0.00         0.003         0.00
+   l2 logistic, C = 100 fixed 93.0 +- 0.4 94.0 +- 0.3             0.40            0.19           100      2048.00
+    l2 logistic, C = 10 fixed 93.0 +- 0.4 94.1 +- 0.3             0.34            0.21            10      2048.00
+     l2 logistic, C = 1 fixed 93.1 +- 0.3 94.3 +- 0.3             0.29            0.22             1      2048.00
+   l2 logistic, C = 0.1 fixed 93.2 +- 0.3 94.6 +- 0.3             0.27            0.22           0.1      2048.00
+  l2 logistic, C = 0.01 fixed 93.4 +- 0.3 95.3 +- 0.2             0.25            0.22          0.01      2048.00
+ l2 logistic, C = 0.001 fixed 92.5 +- 0.4 96.5 +- 0.2             0.45            0.17         0.001      2048.00
+l2 logistic, C = 0.0001 fixed 89.3 +- 0.5 97.5 +- 0.1             0.57            0.12        0.0001      2048.00
+ l2 logistic, C = 1e-05 fixed 86.5 +- 0.5 97.8 +- 0.0             0.59            0.10         1e-05      2048.00
+ l2 logistic, C = 1e-06 fixed 85.6 +- 0.7 97.8 +- 0.0             0.80            0.10         1e-06      2048.00 
+
+--- check: DFR_Tr^Val worst-group accuracy, this script (over repetitions) vs one run of the authors' script
+ model_seed  ours_worst_mean  ours_worst_min  ours_worst_max           ours_C_values  authors_script_worst  authors_script_C
+          1            92.60           92.15           93.08 0.03 0.07 0.1 0.3 0.7 1                 92.33              0.10
+          2            92.74           91.59           93.61          0.03 0.1 0.3 1                 93.15              1.00
+          3            92.81           92.21           93.48 0.03 0.07 0.1 0.3 0.7 1                 92.51              0.10
+          4            92.43           91.66           93.15      0.07 0.1 0.3 0.7 1                 93.35              1.00
+          5            92.73           92.52           92.99     0.03 0.07 0.1 0.7 1                 92.52              0.70 
+
+
+outputs in results/ablations_draw and results/beyond
+[Sun Dec  6 07:03:26 EST 2026] done

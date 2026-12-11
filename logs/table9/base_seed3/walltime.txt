@@ -1,0 +1,3 @@
+[Fri Dec  4 21:40:31 EST 2026] trained base_seed3: 145 min wall-clock
+[Sat Dec  5 00:37:48 EST 2026] found /home/dnandi/dfr-reproduction/logs/table9/base_seed3/final_checkpoint.pt: training skipped
+[Sat Dec  5 00:38:41 EST 2026] DFR for base_seed3: 0 min wall-clock

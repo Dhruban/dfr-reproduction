@@ -1,0 +1,129 @@
+{
+  "l1_paper": {
+    "label": "l1 logistic, paper's C grid (DFR as in the paper)",
+    "classifier": "logreg_l1",
+    "hyperparameter": "C",
+    "grid": [
+      1.0,
+      0.7,
+      0.3,
+      0.1,
+      0.07,
+      0.03,
+      0.01
+    ]
+  },
+  "l1_wide": {
+    "label": "l1 logistic, wider C grid",
+    "classifier": "logreg_l1",
+    "hyperparameter": "C",
+    "grid": [
+      10.0,
+      3.0,
+      1.0,
+      0.3,
+      0.1,
+      0.03,
+      0.01,
+      0.003,
+      0.001,
+      0.0003,
+      0.0001
+    ]
+  },
+  "l2_wide": {
+    "label": "l2 logistic, wider C grid",
+    "classifier": "logreg_l2",
+    "hyperparameter": "C",
+    "grid": [
+      10.0,
+      3.0,
+      1.0,
+      0.3,
+      0.1,
+      0.03,
+      0.01,
+      0.003,
+      0.001,
+      0.0003,
+      0.0001
+    ]
+  },
+  "l2_c1": {
+    "label": "l2 logistic, C = 1 fixed (scikit-learn default)",
+    "classifier": "logreg_l2",
+    "hyperparameter": "C",
+    "grid": [
+      1.0
+    ]
+  },
+  "l2_c100": {
+    "label": "l2 logistic, C = 100 fixed (almost no penalty)",
+    "classifier": "logreg_l2",
+    "hyperparameter": "C",
+    "grid": [
+      100.0
+    ]
+  },
+  "svm_l2": {
+    "label": "linear SVM, l2 penalty",
+    "classifier": "svm_l2",
+    "hyperparameter": "C",
+    "grid": [
+      1.0,
+      0.1,
+      0.01,
+      0.001,
+      0.0001,
+      1e-05
+    ]
+  },
+  "svm_l1": {
+    "label": "linear SVM, l1 penalty",
+    "classifier": "svm_l1",
+    "hyperparameter": "C",
+    "grid": [
+      1.0,
+      0.3,
+      0.1,
+      0.03,
+      0.01,
+      0.003,
+      0.001
+    ]
+  },
+  "lda": {
+    "label": "LDA, shrunk covariance",
+    "classifier": "lda",
+    "hyperparameter": "shrinkage",
+    "grid": [
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      0.6,
+      0.9
+    ]
+  },
+  "ridge": {
+    "label": "ridge classifier (penalised least squares)",
+    "classifier": "ridge",
+    "hyperparameter": "alpha",
+    "grid": [
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0,
+      100000.0
+    ]
+  },
+  "centroid": {
+    "label": "difference of class means (no fitting)",
+    "classifier": "centroid",
+    "hyperparameter": "-",
+    "grid": [
+      null
+    ]
+  }
+}

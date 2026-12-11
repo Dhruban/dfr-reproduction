@@ -32,6 +32,14 @@ def fmt(vals):
     return f"{np.mean(vals):.1f} $\\pm$ {np.std(vals, ddof=1):.1f}"
 
 
+def sd(vals):  # "mean +- std" for the CSV, in the same form as the paper columns of Table 9
+    if not vals:
+        return ""
+    if len(vals) == 1:
+        return f"{vals[0]:.1f}"
+    return f"{np.mean(vals):.1f} +- {np.std(vals, ddof=1):.1f}"
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--results_dir", default="results/table1")
@@ -58,7 +66,7 @@ def main():
     for prefix, label, p_o, p_fg in ROWS:
         o, fg = ours[prefix]["original_test"], ours[prefix]["fg_only_test"]
         lines.append(f"{label} & {p_o:.1f} & {p_fg:.1f} & {fmt(o)} & {fmt(fg)} \\\\")
-        csv.append(f"{prefix},{p_o},{p_fg},{np.mean(o) if o else ''},{np.mean(fg) if fg else ''},"
+        csv.append(f"{prefix},{p_o},{p_fg},{sd(o)},{sd(fg)},"
                    f"{len(o)},{' '.join(ours[prefix]['names'])}")
     n_seeds = sorted({len(ours[r[0]]["original_test"]) for r in ROWS if ours[r[0]]["original_test"]})
     if not n_seeds:

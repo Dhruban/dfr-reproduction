@@ -1,0 +1,2 @@
+[Fri Dec  4 22:56:35 EST 2026] trained base_seed4: 28 min wall-clock
+[Fri Dec  4 22:57:17 EST 2026] DFR for base_seed4: 0 min wall-clock

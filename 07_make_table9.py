@@ -57,6 +57,14 @@ def fmt(vals):
     return f"{np.mean(vals):.1f} $\\pm$ {np.std(vals, ddof=1):.1f}"
 
 
+def sd(vals):  # (mean, sample std) as strings for the CSV; std is empty for a single seed
+    if not vals:
+        return ""
+    if len(vals) == 1:
+        return f"{vals[0]:.1f}"
+    return f"{np.mean(vals):.1f} +- {np.std(vals, ddof=1):.1f}"
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--results_dir", default="results/table9")
@@ -104,7 +112,7 @@ def main():
         mean = [seeds[s]["mean_adjusted"] for s in sorted(seeds)]
         lines.append(f"{label} & {pw} & {pm} & {fmt(worst)} & {fmt(mean)} \\\\")
         csv.append(f"{key},{pw.replace('$', '').replace(chr(92) + 'pm', '+-')},{pm.replace('$', '').replace(chr(92) + 'pm', '+-')},"
-                   f"{np.mean(worst) if worst else ''},{np.mean(mean) if mean else ''},{len(worst)}")
+                   f"{sd(worst)},{sd(mean)},{len(worst)}")
     n = sorted({len(v) for v in per_seed.values() if v})
     seed_note = "" if not n else (f" ({n[0]} seed)" if n == [1] else f" ({n[0]}--{n[-1]} seeds, mean $\\pm$ std)")
     lines += [r"\hline", r"\end{tabular}",

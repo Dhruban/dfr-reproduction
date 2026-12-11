@@ -1,0 +1,12 @@
+row  1  landbird on land    180.Wilson_Warbler/Wilson_Warbler_0002_175571.jpg  background: not found
+row  2  landbird on land    128.Seaside_Sparrow/Seaside_Sparrow_0026_120798.jpg  background: not found
+row  3  landbird on land    076.Dark_eyed_Junco/Dark_Eyed_Junco_0037_66321.jpg  background: not found
+row  4  landbird on water   032.Mangrove_Cuckoo/Mangrove_Cuckoo_0049_794631.jpg  background: not found
+row  5  landbird on water   135.Bank_Swallow/Bank_Swallow_0043_129685.jpg  background: not found
+row  6  landbird on water   040.Olive_sided_Flycatcher/Olive_Sided_Flycatcher_0031_30502.jpg  background: not found
+row  7  waterbird on land   001.Black_footed_Albatross/Black_Footed_Albatross_0026_796095.jpg  background: not found
+row  8  waterbird on land   064.Ring_billed_Gull/Ring_Billed_Gull_0085_51292.jpg  background: not found
+row  9  waterbird on land   063.Ivory_Gull/Ivory_Gull_0023_49385.jpg  background: not found
+row 10  waterbird on water  145.Elegant_Tern/Elegant_Tern_0030_151067.jpg  background: not found
+row 11  waterbird on water  064.Ring_billed_Gull/Ring_Billed_Gull_0083_51407.jpg  background: not found
+row 12  waterbird on water  008.Rhinoceros_Auklet/Rhinoceros_Auklet_0025_797508.jpg  background: not found

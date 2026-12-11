@@ -1,0 +1,1 @@
+train_classifier.py --output_dir=/home/dnandi/dfr-reproduction/logs/table1/balanced_hires_seed3 --data_dir=/tmp/dfr_dnandi_352028/waterbirds_balanced_hires --test_wb_dir=/tmp/dfr_dnandi_352028/waterbirds --test_grey_dir=/tmp/dfr_dnandi_352028/waterbirds_fg --pretrained_model --augment_data --num_epochs=50 --weight_decay=1e-2 --batch_size=32 --init_lr=1e-3 --eval_freq=50 --seed=3

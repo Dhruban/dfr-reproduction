@@ -10,6 +10,50 @@
       "worst": 76.79,
       "mean_adjusted": 98.15,
       "mean_plain": 90.85
+    },
+    "2": {
+      "group_acc": {
+        "landbird_on_land": 99.91,
+        "landbird_on_water": 87.36,
+        "waterbird_on_land": 67.45,
+        "waterbird_on_water": 96.11
+      },
+      "worst": 67.45,
+      "mean_adjusted": 98.21,
+      "mean_plain": 91.01
+    },
+    "3": {
+      "group_acc": {
+        "landbird_on_land": 99.6,
+        "landbird_on_water": 81.73,
+        "waterbird_on_land": 75.08,
+        "waterbird_on_water": 96.73
+      },
+      "worst": 75.08,
+      "mean_adjusted": 98.0,
+      "mean_plain": 89.61
+    },
+    "4": {
+      "group_acc": {
+        "landbird_on_land": 99.6,
+        "landbird_on_water": 84.79,
+        "waterbird_on_land": 74.77,
+        "waterbird_on_water": 96.42
+      },
+      "worst": 74.77,
+      "mean_adjusted": 98.04,
+      "mean_plain": 90.73
+    },
+    "5": {
+      "group_acc": {
+        "landbird_on_land": 99.82,
+        "landbird_on_water": 84.88,
+        "waterbird_on_land": 70.25,
+        "waterbird_on_water": 96.11
+      },
+      "worst": 70.25,
+      "mean_adjusted": 98.08,
+      "mean_plain": 90.32
     }
   },
   "dfr_tr": {
@@ -25,6 +69,70 @@
       "mean_plain": 94.32,
       "hypers_C_w0_w1": [
         0.03,
+        3.0,
+        1.0
+      ]
+    },
+    "2": {
+      "group_acc": {
+        "landbird_on_land": 98.0,
+        "landbird_on_water": 89.89,
+        "waterbird_on_land": 92.68,
+        "waterbird_on_water": 96.42
+      },
+      "worst": 89.89,
+      "mean_adjusted": 97.28,
+      "mean_plain": 94.08,
+      "hypers_C_w0_w1": [
+        0.1,
+        300.0,
+        1.0
+      ]
+    },
+    "3": {
+      "group_acc": {
+        "landbird_on_land": 98.54,
+        "landbird_on_water": 88.96,
+        "waterbird_on_land": 88.94,
+        "waterbird_on_water": 95.95
+      },
+      "worst": 88.94,
+      "mean_adjusted": 97.49,
+      "mean_plain": 93.46,
+      "hypers_C_w0_w1": [
+        1.0,
+        3.0,
+        1.0
+      ]
+    },
+    "4": {
+      "group_acc": {
+        "landbird_on_land": 97.21,
+        "landbird_on_water": 90.69,
+        "waterbird_on_land": 90.97,
+        "waterbird_on_water": 94.7
+      },
+      "worst": 90.69,
+      "mean_adjusted": 96.33,
+      "mean_plain": 93.7,
+      "hypers_C_w0_w1": [
+        0.03,
+        3.0,
+        1.0
+      ]
+    },
+    "5": {
+      "group_acc": {
+        "landbird_on_land": 97.87,
+        "landbird_on_water": 91.66,
+        "waterbird_on_land": 90.65,
+        "waterbird_on_water": 94.24
+      },
+      "worst": 90.65,
+      "mean_adjusted": 96.75,
+      "mean_plain": 94.25,
+      "hypers_C_w0_w1": [
+        0.07,
         3.0,
         1.0
       ]
@@ -46,6 +154,70 @@
         1.0,
         1.0
       ]
+    },
+    "2": {
+      "group_acc": {
+        "landbird_on_land": 93.3,
+        "landbird_on_water": 93.61,
+        "waterbird_on_land": 93.61,
+        "waterbird_on_water": 93.15
+      },
+      "worst": 93.15,
+      "mean_adjusted": 93.28,
+      "mean_plain": 93.44,
+      "hypers_C_w0_w1": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "3": {
+      "group_acc": {
+        "landbird_on_land": 95.25,
+        "landbird_on_water": 92.51,
+        "waterbird_on_land": 93.77,
+        "waterbird_on_water": 94.7
+      },
+      "worst": 92.51,
+      "mean_adjusted": 95.01,
+      "mean_plain": 93.96,
+      "hypers_C_w0_w1": [
+        0.1,
+        1.0,
+        1.0
+      ]
+    },
+    "4": {
+      "group_acc": {
+        "landbird_on_land": 94.19,
+        "landbird_on_water": 93.35,
+        "waterbird_on_land": 93.46,
+        "waterbird_on_water": 93.46
+      },
+      "worst": 93.35,
+      "mean_adjusted": 93.99,
+      "mean_plain": 93.7,
+      "hypers_C_w0_w1": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "5": {
+      "group_acc": {
+        "landbird_on_land": 94.1,
+        "landbird_on_water": 93.48,
+        "waterbird_on_land": 94.08,
+        "waterbird_on_water": 92.52
+      },
+      "worst": 92.52,
+      "mean_adjusted": 93.73,
+      "mean_plain": 93.68,
+      "hypers_C_w0_w1": [
+        0.7,
+        1.0,
+        1.0
+      ]
     }
   },
   "base_nm": {
@@ -59,6 +231,50 @@
       "worst": 26.39,
       "mean_adjusted": 95.93,
       "mean_plain": 65.14
+    },
+    "2": {
+      "group_acc": {
+        "landbird_on_land": 99.78,
+        "landbird_on_water": 39.69,
+        "waterbird_on_land": 35.2,
+        "waterbird_on_water": 96.88
+      },
+      "worst": 35.2,
+      "mean_adjusted": 96.08,
+      "mean_plain": 68.92
+    },
+    "3": {
+      "group_acc": {
+        "landbird_on_land": 99.56,
+        "landbird_on_water": 27.98,
+        "waterbird_on_land": 49.69,
+        "waterbird_on_water": 98.6
+      },
+      "worst": 27.98,
+      "mean_adjusted": 96.02,
+      "mean_plain": 66.07
+    },
+    "4": {
+      "group_acc": {
+        "landbird_on_land": 99.6,
+        "landbird_on_water": 33.44,
+        "waterbird_on_land": 40.97,
+        "waterbird_on_water": 97.82
+      },
+      "worst": 33.44,
+      "mean_adjusted": 95.98,
+      "mean_plain": 67.16
+    },
+    "5": {
+      "group_acc": {
+        "landbird_on_land": 99.51,
+        "landbird_on_water": 28.91,
+        "waterbird_on_land": 43.15,
+        "waterbird_on_water": 98.29
+      },
+      "worst": 28.91,
+      "mean_adjusted": 95.87,
+      "mean_plain": 65.65
     }
   },
   "dfr_tr_nm": {
@@ -75,6 +291,70 @@
       "hypers_C_w0_w1": [
         0.7,
         2.0,
+        1.0
+      ]
+    },
+    "2": {
+      "group_acc": {
+        "landbird_on_land": 95.3,
+        "landbird_on_water": 90.2,
+        "waterbird_on_land": 91.28,
+        "waterbird_on_water": 92.21
+      },
+      "worst": 90.2,
+      "mean_adjusted": 94.38,
+      "mean_plain": 92.53,
+      "hypers_C_w0_w1": [
+        0.7,
+        2.0,
+        1.0
+      ]
+    },
+    "3": {
+      "group_acc": {
+        "landbird_on_land": 95.7,
+        "landbird_on_water": 94.24,
+        "waterbird_on_land": 90.97,
+        "waterbird_on_water": 88.94
+      },
+      "worst": 88.94,
+      "mean_adjusted": 94.1,
+      "mean_plain": 93.86,
+      "hypers_C_w0_w1": [
+        0.7,
+        10.0,
+        1.0
+      ]
+    },
+    "4": {
+      "group_acc": {
+        "landbird_on_land": 96.67,
+        "landbird_on_water": 93.39,
+        "waterbird_on_land": 89.56,
+        "waterbird_on_water": 88.94
+      },
+      "worst": 88.94,
+      "mean_adjusted": 94.76,
+      "mean_plain": 93.75,
+      "hypers_C_w0_w1": [
+        0.1,
+        2.0,
+        1.0
+      ]
+    },
+    "5": {
+      "group_acc": {
+        "landbird_on_land": 91.44,
+        "landbird_on_water": 89.27,
+        "waterbird_on_land": 93.3,
+        "waterbird_on_water": 91.59
+      },
+      "worst": 89.27,
+      "mean_adjusted": 91.41,
+      "mean_plain": 90.82,
+      "hypers_C_w0_w1": [
+        0.7,
+        1.0,
         1.0
       ]
     }
@@ -95,6 +375,70 @@
         1.0,
         1.0
       ]
+    },
+    "2": {
+      "group_acc": {
+        "landbird_on_land": 91.44,
+        "landbird_on_water": 90.78,
+        "waterbird_on_land": 93.61,
+        "waterbird_on_water": 90.65
+      },
+      "worst": 90.65,
+      "mean_adjusted": 91.27,
+      "mean_plain": 91.34,
+      "hypers_C_w0_w1": [
+        0.7,
+        1.0,
+        1.0
+      ]
+    },
+    "3": {
+      "group_acc": {
+        "landbird_on_land": 92.11,
+        "landbird_on_water": 90.78,
+        "waterbird_on_land": 91.12,
+        "waterbird_on_water": 90.34
+      },
+      "worst": 90.34,
+      "mean_adjusted": 91.66,
+      "mean_plain": 91.28,
+      "hypers_C_w0_w1": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "4": {
+      "group_acc": {
+        "landbird_on_land": 91.35,
+        "landbird_on_water": 91.22,
+        "waterbird_on_land": 93.46,
+        "waterbird_on_water": 90.5
+      },
+      "worst": 90.5,
+      "mean_adjusted": 91.18,
+      "mean_plain": 91.44,
+      "hypers_C_w0_w1": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "5": {
+      "group_acc": {
+        "landbird_on_land": 90.11,
+        "landbird_on_water": 89.58,
+        "waterbird_on_land": 92.83,
+        "waterbird_on_water": 92.06
+      },
+      "worst": 89.58,
+      "mean_adjusted": 90.55,
+      "mean_plain": 90.42,
+      "hypers_C_w0_w1": [
+        1.0,
+        1.0,
+        1.0
+      ]
     }
   },
   "dfr_tr_nm_nocw": {
@@ -110,6 +454,70 @@
       "mean_plain": 90.52,
       "hypers_C_w0_w1": [
         1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "2": {
+      "group_acc": {
+        "landbird_on_land": 93.79,
+        "landbird_on_water": 88.2,
+        "waterbird_on_land": 92.37,
+        "waterbird_on_water": 92.83
+      },
+      "worst": 88.2,
+      "mean_adjusted": 93.35,
+      "mean_plain": 91.35,
+      "hypers_C_w0_w1": [
+        0.3,
+        1.0,
+        1.0
+      ]
+    },
+    "3": {
+      "group_acc": {
+        "landbird_on_land": 93.17,
+        "landbird_on_water": 86.56,
+        "waterbird_on_land": 92.83,
+        "waterbird_on_water": 93.46
+      },
+      "worst": 86.56,
+      "mean_adjusted": 92.98,
+      "mean_plain": 90.59,
+      "hypers_C_w0_w1": [
+        0.3,
+        1.0,
+        1.0
+      ]
+    },
+    "4": {
+      "group_acc": {
+        "landbird_on_land": 93.84,
+        "landbird_on_water": 89.98,
+        "waterbird_on_land": 92.83,
+        "waterbird_on_water": 91.28
+      },
+      "worst": 89.98,
+      "mean_adjusted": 93.11,
+      "mean_plain": 91.94,
+      "hypers_C_w0_w1": [
+        0.3,
+        1.0,
+        1.0
+      ]
+    },
+    "5": {
+      "group_acc": {
+        "landbird_on_land": 92.2,
+        "landbird_on_water": 89.62,
+        "waterbird_on_land": 92.37,
+        "waterbird_on_water": 92.21
+      },
+      "worst": 89.62,
+      "mean_adjusted": 92.1,
+      "mean_plain": 91.22,
+      "hypers_C_w0_w1": [
+        0.7,
         1.0,
         1.0
       ]

@@ -1,6 +1,6 @@
 train_data,paper_original,paper_fg_only,ours_original,ours_fg_only,n_seeds,runs
-balanced,91.9,94.7,83.02,83.8,1,balanced_seed1
-balanced_hires,91.9,94.7,90.19,89.88,1,balanced_hires_seed1
-original95,73.8,93.7,59.97,91.74,1,original95_seed1
-original100,38.4,94.0,35.65,90.02,1,original100_seed1
-fgonly,75.2,95.5,73.52,91.12,1,fgonly_seed1
+balanced,91.9,94.7,87.5 +- 2.9,90.4 +- 4.3,5,balanced_seed1 balanced_seed2 balanced_seed3 balanced_seed4 balanced_seed5
+balanced_hires,91.9,94.7,89.1 +- 1.4,90.2 +- 1.4,5,balanced_hires_seed1 balanced_hires_seed2 balanced_hires_seed3 balanced_hires_seed4 balanced_hires_seed5
+original95,73.8,93.7,70.5 +- 6.6,93.1 +- 0.9,5,original95_seed1 original95_seed2 original95_seed3 original95_seed4 original95_seed5
+original100,38.4,94.0,36.4 +- 2.0,91.9 +- 1.6,5,original100_seed1 original100_seed2 original100_seed3 original100_seed4 original100_seed5
+fgonly,75.2,95.5,69.4 +- 11.1,93.3 +- 1.2,5,fgonly_seed1 fgonly_seed2 fgonly_seed3 fgonly_seed4 fgonly_seed5

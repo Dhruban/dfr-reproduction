@@ -1,0 +1,2 @@
+[Sat Dec  5 00:35:16 EST 2026] trained basenm_seed5: 27 min wall-clock
+[Sat Dec  5 00:36:35 EST 2026] DFR for basenm_seed5: 1 min wall-clock

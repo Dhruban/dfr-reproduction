@@ -1,0 +1,61 @@
+{
+  "name": "basenm_seed3",
+  "checkpoint": "/home/dnandi/dfr-reproduction/logs/table9/basenm_seed3/final_checkpoint.pt",
+  "sets": {
+    "original_test": {
+      "group_acc": {
+        "landbird_on_land": 99.56,
+        "landbird_on_water": 27.98,
+        "waterbird_on_land": 49.69,
+        "waterbird_on_water": 98.6
+      },
+      "group_n": {
+        "landbird_on_land": 2255,
+        "landbird_on_water": 2255,
+        "waterbird_on_land": 642,
+        "waterbird_on_water": 642
+      },
+      "worst_group_acc": 27.98,
+      "worst_class_acc": 63.77,
+      "mean_acc": 66.07,
+      "adjusted_mean_acc": 96.02
+    },
+    "fg_only_test": {
+      "group_acc": {
+        "landbird_on_land": 95.65,
+        "landbird_on_water": 95.17,
+        "waterbird_on_land": 95.02,
+        "waterbird_on_water": 93.3
+      },
+      "group_n": {
+        "landbird_on_land": 2255,
+        "landbird_on_water": 2255,
+        "waterbird_on_land": 642,
+        "waterbird_on_water": 642
+      },
+      "worst_group_acc": 93.3,
+      "worst_class_acc": 94.16,
+      "mean_acc": 95.13,
+      "adjusted_mean_acc": 95.11
+    },
+    "original_val": {
+      "group_acc": {
+        "landbird_on_land": 99.57,
+        "landbird_on_water": 29.4,
+        "waterbird_on_land": 45.86,
+        "waterbird_on_water": 99.25
+      },
+      "group_n": {
+        "landbird_on_land": 467,
+        "landbird_on_water": 466,
+        "waterbird_on_land": 133,
+        "waterbird_on_water": 133
+      },
+      "worst_group_acc": 29.4,
+      "worst_class_acc": 64.52,
+      "mean_acc": 66.31,
+      "adjusted_mean_acc": 96.18
+    }
+  },
+  "eval_seconds": 20.9
+}

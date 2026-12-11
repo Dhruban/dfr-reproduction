@@ -41,6 +41,32 @@ set -euo pipefail
 module load python3.10-anaconda/2023.03
 source ~/dfr_env/bin/activate
 
+# ---- stage the images on the node's local disk (LOCAL_COPY=0 to read from scratch instead) -------------
+# Scratch can be slow for many small files; one parallel copy at the start avoids re-reading it every epoch.
+# The image files are identical, only their location changes (symlinked images are copied as real files).
+# Falls back to scratch if the copy is incomplete.
+if [ "${LOCAL_COPY:-1}" = 1 ]; then
+  STAGE_DIRS="waterbirds waterbirds_fg"
+  case "${SLURM_ARRAY_TASK_ID}" in
+    2) STAGE_DIRS="$STAGE_DIRS waterbirds_balanced" ;;
+    4) STAGE_DIRS="$STAGE_DIRS waterbirds_balanced_hires" ;;
+  esac
+  LOCAL=${TMPDIR:-/tmp}/dfr_${USER:-user}_${SLURM_JOB_ID}
+  trap 'rm -rf "$LOCAL"' EXIT
+  T0=$(date +%s); mkdir -p "$LOCAL"; : > "$LOCAL/dirs.txt"; : > "$LOCAL/files.txt"
+  ( cd "$DATA_ROOT" && find $STAGE_DIRS -type d > "$LOCAL/dirs.txt" ) || true
+  ( cd "$DATA_ROOT" && find $STAGE_DIRS \( -type f -o -type l \) > "$LOCAL/files.txt" ) || true
+  ( cd "$LOCAL" && xargs -r -d '\n' mkdir -p < dirs.txt ) || true
+  ( cd "$DATA_ROOT" && xargs -r -d '\n' -P 32 -n 100 cp --parents -t "$LOCAL" < "$LOCAL/files.txt" ) || true
+  n_src=$(wc -l < "$LOCAL/files.txt")
+  n_dst=$( { cd "$LOCAL" && find $STAGE_DIRS -type f 2>/dev/null || true; } | wc -l )
+  if [ "$n_src" -gt 20000 ] && [ "$n_src" = "$n_dst" ]; then
+    echo "[$(date)] staged $n_dst files ($STAGE_DIRS) to $LOCAL in $(( $(date +%s) - T0 )) s"; DATA_ROOT=$LOCAL
+  else
+    echo "[$(date)] staging incomplete ($n_dst of $n_src files): reading from scratch instead"
+  fi
+fi
+
 NAMES=(original95 original100 balanced fgonly balanced_hires)
 TRAIN_DIRS=("$DATA_ROOT/waterbirds" "$DATA_ROOT/waterbirds" "$DATA_ROOT/waterbirds_balanced" "$DATA_ROOT/waterbirds_fg" "$DATA_ROOT/waterbirds_balanced_hires")
 EXTRA=("" "--num_minority_groups_remove=2" "" "" "")
@@ -61,6 +87,10 @@ START=$(date +%s)
 # --eval_freq=50 skips the in-training test evaluation (only epoch 0 is evaluated); the final
 # checkpoint is scored below instead.
 cd "$REPO"
+# A finished model is reused (e.g. after a job that hit its time limit during evaluation); RETRAIN=1 trains again.
+if [ -f "$OUT/final_checkpoint.pt" ] && [ "${RETRAIN:-0}" != 1 ]; then
+  echo "[$(date)] found $OUT/final_checkpoint.pt: training skipped" | tee -a "$OUT/walltime.txt"
+else
 python train_classifier.py \
   --output_dir="$OUT" \
   --data_dir="${TRAIN_DIRS[$i]}" \
@@ -72,6 +102,7 @@ python train_classifier.py \
 
 END=$(date +%s)
 echo "[$(date)] trained ${RUN}: $(( (END-START)/60 )) min wall-clock" | tee "$OUT/walltime.txt"
+fi
 
 # ---- 2. evaluate this model on the Original and FG-Only test sets -----------------------------
 cd "$SLURM_SUBMIT_DIR"
