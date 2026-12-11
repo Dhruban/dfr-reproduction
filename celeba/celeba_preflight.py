@@ -177,7 +177,7 @@ def check_python(py, repo):
 
 
 def check_authors(repo):
-    want = open(os.path.join(HERE, "environment", "authors_repo_commit.txt")).read().strip()
+    want = open(os.path.join(HERE, "..", "environment", "authors_repo_commit.txt")).read().strip()    
     rc, out, _ = sh(["git", "-C", repo, "rev-parse", "HEAD"])
     if rc != 0:
         report("FAIL", "authors", f"{repo} is not a git checkout: run celeba_setup_env.sh")
