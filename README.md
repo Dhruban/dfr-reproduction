@@ -109,7 +109,7 @@ Each job rewrites its table when it finishes, and the table scripts average all 
 
 ### CelebA
 
-See [`celeba/README.md`](celeba/README.md).
+The steps and their options are documented at the top of each script in `celeba/`. In order: `celeba_env.sh` (sourced in every session), `celeba_setup_env.sh` (environment and the authors' repository), `celeba_get_data.sh` and `celeba_verify.py` (data), `celeba_preflight.py` (checks before submitting), `celeba_submit.sh base basenm` with `SEED` set (training chain and DFR for one seed) and `celeba_make_table.py` (the table). The scripts were moved into `celeba/` when the branches were merged, and the paths in their headers still refer to the earlier layout.
 
 ### Dominoes
 
